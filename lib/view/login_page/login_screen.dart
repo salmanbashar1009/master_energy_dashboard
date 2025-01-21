@@ -200,6 +200,13 @@ class LoginScreen extends StatelessWidget {
                             color: Color(0xFFE11E1B),
                             textColor: Color(0xFFFFFFFF)),
                         //--------------------------------------------------------------------
+
+                        MyTilecard(
+                          imgpath: ("assets/images/user1.png"),
+                          titleName: "safrid",
+                          titleDiscription: "hekllo",
+                          TimeUpdate: "1 days ago ",
+                        ),
                       ]),
                     ),
                   ),
