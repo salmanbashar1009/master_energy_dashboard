@@ -11,14 +11,14 @@ class AdminOverviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final dashboardrovider = context.watch<DashboardMenuProvider>();
     return Scaffold(
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 353.w,
-            child: Padding(
-              padding: EdgeInsets.all(32.0.r),
+      body: Padding(
+        padding: const EdgeInsets.all(32.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 353.w,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,20 +59,16 @@ class AdminOverviewScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-          Column(
-            children: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width - 353.w,
-                child: AppBar(
-                  backgroundColor: Colors.transparent,
-                  toolbarHeight: 112,
-                  title: DashboardHeader(),),
+            Expanded(
+              child: Column(
+                children: [
+                  DashboardHeader(),
+                  Expanded(child: dashboardrovider.screens[dashboardrovider.selectedIndex]),
+                ],
               ),
-              Expanded(child: dashboardrovider.screens[dashboardrovider.selectedIndex]),
-            ],
-          )
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

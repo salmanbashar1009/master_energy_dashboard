@@ -13,11 +13,10 @@ class DashboardHeader extends StatelessWidget {
         Container(
             width: 250,
             height: 48,
-            padding: EdgeInsets.only(left: 16,top: 8,right: 8,bottom: 8),
+            padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
             decoration: BoxDecoration(
-              border: Border.all(color: Color(0xFFDFE1E7)),
-              borderRadius: BorderRadius.circular(10)
-            ),
+                border: Border.all(color: Color(0xFFDFE1E7)),
+                borderRadius: BorderRadius.circular(10)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -26,33 +25,47 @@ class DashboardHeader extends StatelessWidget {
                     width: 20,
                     height: 20,
                     decoration: BoxDecoration(
-                      image: DecorationImage(image: AssetImage("assets/images/search.png"))
-                    )
-                ),
+                      image: DecorationImage(
+                          image: AssetImage(
+                            "assets/images/search.png",
+                          ),
+                          fit: BoxFit.contain),
+                    )),
                 Expanded(
-                  child: TextFormField(
-                      decoration: InputDecoration(
-                    hintText: "Search anything…",
-                    hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.w400),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(color:Colors.transparent,),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(color: Colors.transparent,),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(color: Colors.transparent,),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide(color: Colors.transparent,),
-                    ),
-                  )),
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: TextFormField(
+                        decoration: InputDecoration(
+                      hintText: "Search anything…",
+                      hintStyle: Theme.of(context)
+                          .textTheme
+                          .bodyMedium!
+                          .copyWith(
+                              fontSize: 14,
+                              color: Colors.grey,
+                              fontWeight: FontWeight.w400),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                    )),
+                  ),
                 ),
               ],
             )),
@@ -72,7 +85,7 @@ class DashboardHeader extends StatelessWidget {
             Icons.person,
             size: 18,
           ),
-        )
+        ),
       ],
     );
   }
