@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/Utils/tileCard.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_utils/customTextfield.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_utils/login_button.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
@@ -150,26 +151,35 @@ class LoginScreen extends StatelessWidget {
                           obsecureText: obs.obsText,
                           suffixIcon: GestureDetector(
                               onTap: obs.toggle,
-                              child: Icon(obs.obsText
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined)),
+                              child: Consumer<ObscureProvider>(
+                                builder: (obs, value, child) => Icon(
+                                    value.obsText
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined),
+                              )),
                         ),
 
                         //-------------------------------------------------------------------
                         //forget paasword
                         Align(
                             alignment: Alignment.bottomRight,
-                            child: Text(
-                              "forgot Password?",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                      color: const Color(0xffE11E1B),
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: const Color(0xffE11E1B)),
+                            child: GestureDetector(
+                              onTap: () {
+                                //use the forgot pass logics
+                              },
+                              child: Text(
+                                "forgot Password?",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: const Color(0xffE11E1B),
+                                        decoration: TextDecoration.underline,
+                                        decorationColor:
+                                            const Color(0xffE11E1B)),
+                              ),
                             )),
 
                         //--------------------------------------------------------------------
@@ -183,7 +193,9 @@ class LoginScreen extends StatelessWidget {
                         //login Button
                         //--------------------------------------------------------------------
                         LoginButton(
-                            onTap: () {},
+                            onTap: () {
+                              //use the login methods
+                            },
                             text: "log in",
                             color: Color(0xFFE11E1B),
                             textColor: Color(0xFFFFFFFF)),
