@@ -1,4 +1,5 @@
-import 'package:battary_warranty_dashboard/view/home_screen.dart';
+import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
+import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -30,8 +31,11 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
 
       providers: [
-        ChangeNotifierProvider(
+        ChangeNotifierProvider<HomeScreenProvider>(
             create: (_) => HomeScreenProvider(),
+        ),
+        ChangeNotifierProvider<DashboardMenuProvider>(
+          create: (_) => DashboardMenuProvider(),
         )
       ],
 
@@ -122,7 +126,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
 
-            home: const HomeScreen(),
+            home:  AdminOverviewScreen(),
           );
         }
       ),
