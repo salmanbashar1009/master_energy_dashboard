@@ -108,7 +108,7 @@ class MyApp extends StatelessWidget {
                     color: Colors.black,
                   ),
                   bodyMedium: GoogleFonts.inter(
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     color: Colors.black,
                     fontWeight: FontWeight.w500,
                   ),
