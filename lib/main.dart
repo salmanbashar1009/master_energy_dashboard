@@ -1,5 +1,7 @@
 import 'package:battary_warranty_dashboard/view/home_screen.dart';
+import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,14 +9,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
 
   // Set device orientation to portrait
 
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
-
 
   runApp(const MyApp());
 }
@@ -28,23 +28,22 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-
       providers: [
         ChangeNotifierProvider(
-            create: (_) => HomeScreenProvider(),
+          create: (_) => HomeScreenProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ObscureProvider(),
         )
       ],
-
       child: ScreenUtilInit(
           designSize: const Size(deviceWidth, deviceHeight),
           minTextAdapt: true,
-        builder: (context, child) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'Dashboard',
-
+          builder: (context, child) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: 'Dashboard',
               theme: ThemeData(
-
                 scaffoldBackgroundColor: Colors.white,
 
                 bottomNavigationBarTheme: const BottomNavigationBarThemeData(
@@ -121,12 +120,9 @@ class MyApp extends StatelessWidget {
                       color: Colors.black),
                 ),
               ),
-
-            home: const HomeScreen(),
-          );
-        }
-      ),
+              home: LoginScreen(),
+            );
+          }),
     );
   }
 }
-
