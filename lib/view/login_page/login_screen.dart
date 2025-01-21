@@ -40,7 +40,6 @@ class LoginScreen extends StatelessWidget {
                       height: 230.h,
                       child: Image.asset(
                         "assets/images/logo.png",
-                        fit: BoxFit.fitHeight,
                       ),
                     ),
                   ),
@@ -201,12 +200,12 @@ class LoginScreen extends StatelessWidget {
                             textColor: Color(0xFFFFFFFF)),
                         //--------------------------------------------------------------------
 
-                        MyTilecard(
-                          imgpath: ("assets/images/user1.png"),
-                          titleName: "safrid",
-                          titleDiscription: "hekllo",
-                          TimeUpdate: "1 days ago ",
-                        ),
+                        // MyTilecard(
+                        //   imgpath: ("assets/images/user1.png"),
+                        //   titleName: "safrid",
+                        //   titleDiscription: "hekllo",
+                        //   TimeUpdate: "1 days ago ",
+                        // ),
                       ]),
                     ),
                   ),
