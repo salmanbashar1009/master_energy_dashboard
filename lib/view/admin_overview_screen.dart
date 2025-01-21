@@ -42,6 +42,10 @@ class AdminOverviewScreen extends StatelessWidget {
                       itemCount: dashboardrovider.menuList.length,
                       itemBuilder: (context, index) {
                         return InkWell(
+                          onHover:(isHovering){
+                            dashboardrovider.onHover(index, isHovering);
+                          },
+                            hoverColor: Colors.transparent,
                             onTap: (){
                               dashboardrovider.onTapMenuItem(index);
                             },
