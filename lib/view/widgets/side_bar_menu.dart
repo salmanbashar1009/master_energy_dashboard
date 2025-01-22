@@ -19,19 +19,12 @@ class SideBarMenu extends StatelessWidget {
         return Consumer<DashboardMenuProvider>(
           builder: (context, menuProvider, child) {
             final isSelected = menuProvider.selectedIndex == index;
-            final isHovered = menuProvider.hoverIndex == index;
-            final isActive = isSelected || isHovered;
 
             return InkWell(
               onTap: () {
                 menuProvider.setSelectedIndex(index);
               },
-              onHover: (isHovering){
-                   if(isHovering){
-                     menuProvider.setHoveredIndex(index);
-                   }
-              },
-              hoverColor: Colors.transparent,
+              hoverColor: Colors.red.withOpacity(0.1),
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
                 child: ListTile(
@@ -39,7 +32,7 @@ class SideBarMenu extends StatelessWidget {
                     menuItems[index].imagePath,
                     width: 24,
                     height: 24,
-                    color: isSelected ||  isActive ? Color(0xFFE11E1B) : Color(0xFFDFE1E7),
+                    color: isSelected ? Color(0xFFE11E1B) : Color(0xFFDFE1E7),
                   ),
                   title: Text(
                     menuItems[index].title,
