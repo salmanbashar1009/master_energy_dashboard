@@ -2,6 +2,7 @@
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../view/dashboard/dashboard_screen.dart';
 import '../view/warranty_management/all_warranty_screen.dart';
 import '../view/warranty_management/warranty_managment_screen.dart';
 import 'all_warranty_provider.dart';
@@ -14,7 +15,7 @@ class DashboardMenuProvider with ChangeNotifier {
   int? get hoverIndex => _hoverIndex;
 
   final List<Widget> _screens = [
-    Home(),
+    DashboardScreen(),
     UserManagement(),
     WarrantyManagementScreen()
   ];
