@@ -23,7 +23,7 @@ class AdminOverviewScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.only(left: 32.w, top: 32.h),
+                padding: EdgeInsets.only(left: 32, top: 32, right: 32),
                 child: SizedBox(
                   width: 353.w,
                   child: Column(

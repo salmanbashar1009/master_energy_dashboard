@@ -24,7 +24,7 @@ class AdminProfileScreen extends StatelessWidget {
 
             Container(
               width: double.infinity,
-              height: 482.h,
+              height: 482,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
                 color: CupertinoColors.white,
@@ -108,30 +108,12 @@ class AdminProfileScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 48),
-                    TextFormField(
-                      cursorHeight: 32.h,
-                      decoration: InputDecoration(
-                        labelText: "Name",
-                        hintText: "",
-                        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 10.sp,fontWeight: FontWeight.w400),
-                        floatingLabelAlignment: FloatingLabelAlignment.start,
-                        floatingLabelBehavior: FloatingLabelBehavior.always,
-                        enabledBorder: UnderlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xFF777E90))
-                        ),
-                          focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(color: Color(0xFF777E90))
-                          ),
-                        suffixIcon: Container(
-                          width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFECFAF2),
-                              borderRadius: BorderRadius.circular(8.r)
-                            ),
-                            child: Icon(Icons.done_outline,color: Color(0xFF067647),size: 16,))
-                      ),
-                    )
+                    buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
+                    const SizedBox(height: 16),
+
+                    buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
+                    const SizedBox(height: 16),
+                    buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
 
                   ],
                 ),
@@ -139,6 +121,47 @@ class AdminProfileScreen extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class buildTextField extends StatelessWidget {
+   buildTextField({
+    super.key, required this.label, required this.icon, required this.iconColor, this.iconBoxColor,
+  });
+
+  // final TextEditingController controller;
+  final String label;
+  final IconData icon;
+  final Color iconColor;
+  final iconBoxColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+
+      cursorHeight: 32.h,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: "",
+        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 10.sp,fontWeight: FontWeight.w400),
+        floatingLabelAlignment: FloatingLabelAlignment.start,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        enabledBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: Color(0xFF777E90))
+        ),
+          focusedBorder: UnderlineInputBorder(
+              borderSide: BorderSide(color: Color(0xFF777E90))
+          ),
+        suffixIcon: Container(
+          width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: iconBoxColor,
+              borderRadius: BorderRadius.circular(8.r)
+            ),
+            child: Icon(icon,color: Color(0xFF067647),size: 16,))
       ),
     );
   }
