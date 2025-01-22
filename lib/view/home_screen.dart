@@ -1,4 +1,4 @@
-import 'package:battary_warranty_dashboard/Utils/tileCard.dart';
+import 'package:battary_warranty_dashboard/Utils/tile_card.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -8,11 +8,11 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Colors.white,
-        body: MyTilecard(
-          imgpath: ("assets/images/user1.png"),
+        body: MyTileCard(
+          imgPath: ("assets/images/user1.png"),
           titleName: "safrid",
-          titleDiscription: "hekllo",
-          TimeUpdate: "1 days ago ",
+          titleDescription: "hekllo",
+          timeUpdate: "1 days ago ",
         ));
   }
 }
