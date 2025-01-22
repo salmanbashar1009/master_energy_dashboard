@@ -17,9 +17,9 @@ class WarrantyManagementScreen extends StatelessWidget {
       child: Scaffold(
         body: Column(
           children: [
-            SizedBox(height: 6.h),
+            SizedBox(height: 34.h),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 9.w),
+              padding: EdgeInsets.symmetric(horizontal: 1.w),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

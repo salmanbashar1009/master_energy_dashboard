@@ -107,23 +107,27 @@ class AllWarrantyScreen extends StatelessWidget {
           ):Text(""),
 
           // Header Row
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 10),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.r),
-                color: const Color(0xffE9E9EA),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: const [
-                  Text("Product Name"),
-                  Text("Serial Number"),
-                  Text("Warranty Left"),
-                  Text("Status"),
-                  Text("Action"),
-                ],
+          Transform.translate(
+            offset: Offset(-1, 0),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.h,),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 5,horizontal: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: const Color(0xffE9E9EA),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: const [
+                    Text("Product Name"),
+                    Text("Serial Number"),
+                    Text("Warranty Left"),
+                    Text("Status"),
+
+                    Text("          Action"),
+                  ],
+                ),
               ),
             ),
           ),
@@ -136,7 +140,7 @@ class AllWarrantyScreen extends StatelessWidget {
                 final battery = allWarrantyProvider.batteryData[index];
 
                 return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(vertical: 6.h),
                   child: Container(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                     decoration: BoxDecoration(
@@ -149,11 +153,12 @@ class AllWarrantyScreen extends StatelessWidget {
                       ),
                     ),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(battery["Product Name"] ?? "N/A"),
-                        Text(battery["Serial Number"] ?? "N/A"),
-                        Text("${battery["Warranty Left"]} months"),
+                        Text(battery["Product Name"] ?? "N/A",  textAlign: TextAlign.start, // or TextAlign.left, TextAlign.right, etc.
+                        ),
+                        Text(battery["Serial Number"] ?? "N/A", textAlign: TextAlign.start,),
+                        Text("${battery["Warranty Left"]} months", textAlign: TextAlign.start,),
                         Row(
                           children: [
                             ClipOval(
