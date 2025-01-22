@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view/widgets/dashboard_header.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,14 @@ import 'package:provider/provider.dart';
 
 class AdminOverviewScreen extends StatelessWidget {
   const AdminOverviewScreen({super.key});
+  void showlogout(BuildContext, context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Logout();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +39,19 @@ class AdminOverviewScreen extends StatelessWidget {
                         image: DecorationImage(
                             image: AssetImage("assets/images/logo.png"))),
                   ),
-                  SizedBox(height: 36.h,),
-                  Text("Main Menu",style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: const Color(0xFF777980)
-                  ),),
-                  SizedBox(height: 16.h,),
+                  SizedBox(
+                    height: 36.h,
+                  ),
+                  Text(
+                    "Main Menu",
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium!
+                        .copyWith(color: const Color(0xFF777980)),
+                  ),
+                  SizedBox(
+                    height: 16.h,
+                  ),
                   // Menu items
                   Expanded(
                     child: ListView.builder(
@@ -42,11 +59,11 @@ class AdminOverviewScreen extends StatelessWidget {
                       itemCount: dashboardrovider.menuList.length,
                       itemBuilder: (context, index) {
                         return InkWell(
-                          onHover:(isHovering){
-                            dashboardrovider.onHover(index, isHovering);
-                          },
+                            onHover: (isHovering) {
+                              dashboardrovider.onHover(index, isHovering);
+                            },
                             hoverColor: Colors.transparent,
-                            onTap: (){
+                            onTap: () {
                               dashboardrovider.onTapMenuItem(index);
                             },
                             child: dashboardrovider.menuList[index]);
@@ -55,11 +72,21 @@ class AdminOverviewScreen extends StatelessWidget {
                   ),
                   Spacer(),
                   ListTile(
-                      leading: SizedBox(width:24,height: 24, child: Image.asset("assets/images/logout.png",fit: BoxFit.contain,)),
-                      title: Text("Logout",style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: const Color(0xFF1F1F1F)
-                      ),))
-
+                      onTap: () => showlogout(BuildContext, context),
+                      leading: SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: Image.asset(
+                            "assets/images/logout.png",
+                            fit: BoxFit.contain,
+                          )),
+                      title: Text(
+                        "Logout",
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .copyWith(color: const Color(0xFF1F1F1F)),
+                      ))
                 ],
               ),
             ),
@@ -67,7 +94,9 @@ class AdminOverviewScreen extends StatelessWidget {
               child: Column(
                 children: [
                   DashboardHeader(),
-                  Expanded(child: dashboardrovider.screens[dashboardrovider.selectedIndex]),
+                  Expanded(
+                      child: dashboardrovider
+                          .screens[dashboardrovider.selectedIndex]),
                 ],
               ),
             ),
@@ -77,11 +106,6 @@ class AdminOverviewScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
 
 // Container(
 // margin: const EdgeInsets.symmetric(
@@ -125,13 +149,14 @@ class AdminOverviewScreen extends StatelessWidget {
 // ),
 // );
 
-
 class Home extends StatelessWidget {
-   Home({super.key});
+  Home({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("home"),);
+    return Center(
+      child: Text("home"),
+    );
   }
 }
 
@@ -140,16 +165,19 @@ class UserManagement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("User Management"),);
+    return Center(
+      child: Text("User Management"),
+    );
   }
 }
 
 class Warranty extends StatelessWidget {
-   Warranty({super.key});
+  Warranty({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Warranty"),);
+    return Center(
+      child: Text("Warranty"),
+    );
   }
 }
-
