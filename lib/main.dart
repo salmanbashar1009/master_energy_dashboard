@@ -4,6 +4,7 @@ import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -42,6 +43,9 @@ class MyApp extends StatelessWidget {
           create: (_) => ObscureProvider(),
         )    , ChangeNotifierProvider(
           create: (_) => AllWarrantyProvider(),
+        ),
+        ChangeNotifierProvider<NotificationProvider>(
+          create: (_) => NotificationProvider(),
         )
       ],
       child: ScreenUtilInit(
@@ -129,7 +133,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
               // home: AdminOverviewScreen(),
-              home: AdminOverviewScreen(),
+              home: LoginScreen(),
               // home: Logout(),
             );
           }),
