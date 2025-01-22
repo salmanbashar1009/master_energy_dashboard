@@ -1,11 +1,14 @@
 import 'package:flutter/cupertino.dart';
 
 class UserProfileProvider extends ChangeNotifier {
+
+  UserProfileProvider(){
+  countTotalUser();
+}
   final List<Map<String, dynamic>> _userData = [
     {
       "name": "Shamim",
       "email": "shamim@gmail.com",
-      "name": "Shamim",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -38,9 +41,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "name": "Shamim",
+      "name": "wahab",
+      "email": "wahab@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -73,9 +75,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "name": "Shamim",
+      "name": "sohan",
+      "email": "sohan@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -108,9 +109,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "name": "Shamim",
+      "name": "rohan",
+      "email": "rohan@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -146,6 +146,13 @@ class UserProfileProvider extends ChangeNotifier {
 
   ];
 
+
+  int _totalUser =0;
+  int get totalUser => _totalUser;
+
+  void countTotalUser(){
+    _totalUser=userData.length;
+  }
   List<Map<String, dynamic>> get userData => _userData;
 
   void addNotification(Map<String, dynamic> notification) {
