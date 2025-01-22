@@ -1,5 +1,6 @@
 import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view/widgets/dashboard_header.dart';
+import 'package:battary_warranty_dashboard/view/widgets/side_bar_menu.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,21 +55,7 @@ class AdminOverviewScreen extends StatelessWidget {
                   ),
                   // Menu items
                   Expanded(
-                    child: ListView.builder(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      itemCount: dashboardrovider.menuList.length,
-                      itemBuilder: (context, index) {
-                        return InkWell(
-                            onHover: (isHovering) {
-                              dashboardrovider.onHover(index, isHovering);
-                            },
-                            hoverColor: Colors.transparent,
-                            onTap: () {
-                              dashboardrovider.onTapMenuItem(index);
-                            },
-                            child: dashboardrovider.menuList[index]);
-                      },
-                    ),
+                    child: SideBarMenu(),
                   ),
                   Spacer(),
                   ListTile(
@@ -106,48 +93,6 @@ class AdminOverviewScreen extends StatelessWidget {
     );
   }
 }
-
-// Container(
-// margin: const EdgeInsets.symmetric(
-// horizontal: 8,
-// vertical: 2,
-// ),
-// child: Material(
-// color: Colors.transparent,
-// borderRadius: BorderRadius.circular(8),
-// child: InkWell(
-// onTap: () {},
-// borderRadius: BorderRadius.circular(8),
-// child: Container(
-// padding: const EdgeInsets.symmetric(
-// horizontal: 16,
-// vertical: 12,
-// ),
-// child: Row(
-// mainAxisSize: MainAxisSize.min,
-// children: [
-// Icon(
-// item['icon'],
-// size: 24,
-// color: Colors.grey[700],
-// ),
-// if (!isCollapsed) ...[
-// const SizedBox(width: 16),
-// Text(
-// item['label'],
-// style: TextStyle(
-// fontSize: 16,
-// color: Colors.grey[700],
-// fontWeight: FontWeight.w500,
-// ),
-// ),
-// ],
-// ],
-// ),
-// ),
-// ),
-// ),
-// );
 
 class Home extends StatelessWidget {
   Home({super.key});
