@@ -7,10 +7,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child:Text("Dash board"),
-        ),
+
+      body: Center(
+        child: Text("Dash board"),
       ),
     );
   }

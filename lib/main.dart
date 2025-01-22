@@ -1,4 +1,6 @@
 import 'package:battary_warranty_dashboard/view/home_screen.dart';
+import 'package:battary_warranty_dashboard/view/temp_tabbar/parent_tab_screen.dart';
+import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +34,9 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(
             create: (_) => HomeScreenProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => AllWarrantyProvider(),
         )
       ],
 
@@ -122,7 +127,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
 
-            home: const HomeScreen(),
+            home:  VerticalTabs(),
           );
         }
       ),
