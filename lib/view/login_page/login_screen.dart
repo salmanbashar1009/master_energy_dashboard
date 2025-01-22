@@ -1,4 +1,5 @@
-import 'package:battary_warranty_dashboard/Utils/tile_card.dart';
+import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
+import 'package:battary_warranty_dashboard/view/home_screen.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_utils/customTextfield.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_utils/login_button.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
@@ -194,6 +195,11 @@ class LoginScreen extends StatelessWidget {
                         LoginButton(
                             onTap: () {
                               //use the login methods
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          AdminOverviewScreen()));
                             },
                             text: "log in",
                             color: Color(0xFFE11E1B),
