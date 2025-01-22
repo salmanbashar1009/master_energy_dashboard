@@ -1,7 +1,6 @@
-  import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 
 class AllWarrantyProvider extends ChangeNotifier {
-
   final List<Map<String, dynamic>> _battaryData = [
     {
       "Product Name": "Battery-1",
@@ -112,7 +111,6 @@ class AllWarrantyProvider extends ChangeNotifier {
 
   //clear input field
 
-
   String _productSerial = '';
   TextEditingController productSerialController = TextEditingController();
 
@@ -147,24 +145,24 @@ class AllWarrantyProvider extends ChangeNotifier {
 
   // clear input field
 
-
-
-
   //List<Map<String, dynamic>> get battaryData => _battaryData;
   List<Map<String, dynamic>> get batteryData {
     if (_productName.isEmpty) {
       return _battaryData;
     } else {
-      return _battaryData.where((battery) =>
-          battery["Product Name"].toString().toLowerCase().contains(_productName.toLowerCase())  &&
+      return _battaryData
+          .where((battery) =>
+              battery["Product Name"]
+                  .toString()
+                  .toLowerCase()
+                  .contains(_productName.toLowerCase()) &&
               battery["Serial Number"]
                   .toString()
                   .toLowerCase()
-                  .contains(_productSerial.toLowerCase())
-      ).toList();  // Convert the result to a list
+                  .contains(_productSerial.toLowerCase()))
+          .toList(); // Convert the result to a list
     }
   }
-
 
   void addNotification(Map<String, dynamic> notification) {
     _battaryData.add(notification);
@@ -180,8 +178,6 @@ class AllWarrantyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
   bool _isDetailsShow = false;
   bool get isDetailsShow => _isDetailsShow;
 
@@ -189,6 +185,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     _isDetailsShow = !_isDetailsShow;
     notifyListeners();
   }
+
   void deleteBattery(int index) {
     if (index >= 0 && index < _battaryData.length) {
       _battaryData.removeAt(index);
@@ -196,16 +193,11 @@ class AllWarrantyProvider extends ChangeNotifier {
     }
   }
 
-
   Map<String, dynamic> _singleBattery = {};
   Map<String, dynamic> get singleBattery => _singleBattery;
 
-  void setBattery(int index){
-
+  void setBattery(int index) {
     _singleBattery = _battaryData[index];
     notifyListeners();
-
   }
-
-
 }
