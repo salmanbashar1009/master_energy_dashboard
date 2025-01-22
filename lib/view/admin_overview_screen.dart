@@ -10,14 +10,14 @@ class AdminOverviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dashboardrovider = context.watch<DashboardMenuProvider>();
+    final dashboardProvider = context.watch<DashboardMenuProvider>();
     return Scaffold(
       body: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding:  EdgeInsets.all(32.r),
+            padding:  EdgeInsets.only(left:32.w,top: 32.h),
             child: SizedBox(
               width: 353.w,
               child: Column(
@@ -59,7 +59,7 @@ class AdminOverviewScreen extends StatelessWidget {
                   padding:  EdgeInsets.all(32.r),
                   child: DashboardHeader(),
                 ),
-                Expanded(child: dashboardrovider.screens[dashboardrovider.selectedIndex]),
+                Expanded(child:  dashboardProvider.screens[dashboardProvider.showNotificationContent ? 3 : dashboardProvider.selectedIndex]),
               ],
             ),
           ),

@@ -1,16 +1,19 @@
-import 'package:battary_warranty_dashboard/view/notification_screen.dart';
+
+import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class CustomNotificationIcon extends StatelessWidget {
-  const CustomNotificationIcon({super.key});
+  const CustomNotificationIcon({super.key,});
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<DashboardMenuProvider>();
     return GestureDetector(
       onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>const NotificationScreen()));
+        provider.toggleNotificationContent();
       },
       child: Container(
           width: 30,
