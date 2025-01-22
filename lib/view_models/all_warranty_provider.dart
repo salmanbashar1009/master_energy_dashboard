@@ -2,6 +2,10 @@
 
 class AllWarrantyProvider extends ChangeNotifier {
 
+  AllWarrantyProvider(){
+    countActiveBatteries();
+  }
+
   final List<Map<String, dynamic>> _battaryData = [
     {
       "Product Name": "Battery-1",
@@ -110,7 +114,25 @@ class AllWarrantyProvider extends ChangeNotifier {
     },
   ];
 
+
+  //total active battary
+  int _allActiveBatteries = 0;
+
+  int get allActiveBatteries => _allActiveBatteries;
+
+  void countActiveBatteries() {
+    final activeBatteries = _battaryData.where((battery) {
+
+      return battery["Status"] == "Active";
+    }).toList();
+
+    _allActiveBatteries = activeBatteries.length;
+
+
+    notifyListeners();
+  }
   //clear input field
+
 
 
   String _productSerial = '';
