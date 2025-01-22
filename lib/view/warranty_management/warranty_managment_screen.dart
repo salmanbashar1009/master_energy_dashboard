@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -11,7 +12,7 @@ class WarrantyManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    return DefaultTabController(
+    return allWarrantyProvider.isDetailsShow ?WarrantyDetailScreen(): DefaultTabController(
       length: 3, // Number of tabs
       child: Scaffold(
         body: Column(

@@ -1,7 +1,10 @@
-import 'package:battary_warranty_dashboard/view/home_screen.dart';
-import 'package:battary_warranty_dashboard/view/temp_tabbar/parent_tab_screen.dart';
+import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
+import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
+import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,14 +12,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
 
   // Set device orientation to portrait
 
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
-
 
   runApp(const MyApp());
 }
@@ -30,26 +31,27 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-
       providers: [
-        ChangeNotifierProvider(
-            create: (_) => HomeScreenProvider(),
+        ChangeNotifierProvider<HomeScreenProvider>(
+          create: (_) => HomeScreenProvider(),
+        ),
+        ChangeNotifierProvider<DashboardMenuProvider>(
+          create: (_) => DashboardMenuProvider(),
         ),
         ChangeNotifierProvider(
+          create: (_) => ObscureProvider(),
+        )    , ChangeNotifierProvider(
           create: (_) => AllWarrantyProvider(),
         )
       ],
-
       child: ScreenUtilInit(
           designSize: const Size(deviceWidth, deviceHeight),
           minTextAdapt: true,
-        builder: (context, child) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'Dashboard',
-
+          builder: (context, child) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: 'Dashboard',
               theme: ThemeData(
-
                 scaffoldBackgroundColor: Colors.white,
 
                 bottomNavigationBarTheme: const BottomNavigationBarThemeData(
@@ -126,12 +128,11 @@ class MyApp extends StatelessWidget {
                       color: Colors.black),
                 ),
               ),
-
-            home:  VerticalTabs(),
-          );
-        }
-      ),
+              // home: AdminOverviewScreen(),
+              home: AdminOverviewScreen(),
+              // home: Logout(),
+            );
+          }),
     );
   }
 }
-
