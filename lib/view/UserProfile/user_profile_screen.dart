@@ -69,7 +69,7 @@ class UserProfileScreen extends StatelessWidget {
                             icon1: Icons.visibility_outlined,
                             iconColor1: Color(0xFF4A4C56),
                             icon2: Icons.delete_forever_outlined,
-                            iconColor2: Color(0xFFEB3D4D));
+                            iconColor2: Color(0xFFEB3D4D), onTapView: () {  }, onTapDelete: () {  },);
                       },
                     ),
                   )
