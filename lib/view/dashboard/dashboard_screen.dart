@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
+import '../../view_models/user_profile_provider.dart';
+import '../UserProfile/user_profile_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -10,6 +12,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+    final userProfileProvider = context.watch<UserProfileProvider>();
 
 
     return Scaffold(
@@ -18,6 +21,7 @@ class DashboardScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 20,vertical: 15),
         child: Column(
           children: [
+
             SizedBox(
               height: 20.h,
             ),
@@ -104,7 +108,7 @@ class DashboardScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
-                      Text("34",style:Theme.of(context).textTheme.bodySmall?.copyWith(
+                      Text("${userProfileProvider.totalUser}",style:Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 32,
                           color: Color(0xff1F1F1F)
                       ),),
@@ -128,11 +132,12 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 )
               ],
-            ),
+            ),   SizedBox(height: 20,),
+            Expanded(child: UserProfileScreen()),
             SizedBox(height:32.h ,),
             Align(
                 alignment: Alignment.topLeft,
-                child: Text("User Management",style:TextStyle(fontSize: 20,color: Color(0xff070707)),)),
+                child: Text("Warranty Management",style:TextStyle(fontSize: 20,color: Color(0xff070707)),)),
             Transform.translate(
               offset: Offset(-1, 0),
               child: Padding(
@@ -147,27 +152,27 @@ class DashboardScreen extends StatelessWidget {
                     color: const Color(0xffE9E9EA),
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Expanded(
-                        child: Text("Product Name",
-                        textAlign: TextAlign.center,),
-                      ),
-                      Expanded(
-                        child: Text("Serial Number",
-                          textAlign: TextAlign.center,),
-                      ),
-                      Expanded(
-                        child: Text("Warranty Left",
-                          textAlign: TextAlign.center,),
-                      ),
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                       Expanded(
+                         child: Text("Product Name",
+                         textAlign: TextAlign.left,),
+                       ),
+                       Expanded(
+                         child: Text("Serial Number",
+                           textAlign: TextAlign.left,),
+                       ),
+                       Expanded(
+                         child: Text("Warranty Left",
+                           textAlign: TextAlign.center,),
+                       ),
                       Expanded(
                         child: Text("Status",
-                          textAlign: TextAlign.center,),
+                          textAlign: TextAlign.right,),
                       ),
                       Expanded(
                         child: Text("Action",
-                          textAlign: TextAlign.center,),
+                          textAlign: TextAlign.right,),
                       ),
                     ],
                   ),
@@ -176,6 +181,8 @@ class DashboardScreen extends StatelessWidget {
             ),
             Expanded(
                 child: ListView.builder(
+                  shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
                     itemCount: 5,
                     itemBuilder: (context, index) {
                       final battery = allWarrantyProvider.batteryData[index];
@@ -193,7 +200,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
                                 child: Text(
@@ -273,7 +280,9 @@ class DashboardScreen extends StatelessWidget {
                           ),
                         ),
                       );
-                    }))
+                    })),
+
+
           ],
         ),
       ),
