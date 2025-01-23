@@ -148,7 +148,7 @@ class AllWarrantyScreen extends StatelessWidget {
 
           child: Column(
             children: [
-              BodyHeader(text1: "Product Name",
+              ProductDetailsHeader(text1: "Product Name",
                   widget: Text("Action"),
                   text2: "Serial Number",
                   text3: "Issue Date",
@@ -160,7 +160,7 @@ class AllWarrantyScreen extends StatelessWidget {
                   itemCount:  allWarrantyProvider.batteryData.length,
                   itemBuilder: (context, index) {
                     final battery = allWarrantyProvider.batteryData[index];
-                    return ProductInfo(text1:  battery["Product Name"],
+                    return ProductDetails(text1:  battery["Product Name"],
                         text2:  battery["Serial Number"],
                         text3: battery["Serial Number"],
                         text4: battery["Warranty Left"],

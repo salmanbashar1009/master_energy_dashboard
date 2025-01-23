@@ -21,136 +21,132 @@ void main() async {
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
 
-  runApp( MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-   MyApp({super.key});
+  MyApp({super.key});
 
-   double deviceWidth = 1440.0;
+  double deviceWidth = 1440.0;
   static const double deviceHeight = 1383.0;
 
   @override
   Widget build(BuildContext context) {
-
-   // final demoDeviceHeight = MediaQuery.of(context).size.height;
+    // final demoDeviceHeight = MediaQuery.of(context).size.height;
     final demoDeviceWidth = MediaQuery.of(context).size.width;
-    if(demoDeviceWidth < 600){
+    if (demoDeviceWidth < 600) {
       deviceWidth = 375.0;
-    }
-    else{
+    } else {
       deviceWidth = 1440.0;
     }
 
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider<HomeScreenProvider>(
-          create: (_) => HomeScreenProvider(),
-        ),
-        ChangeNotifierProvider<DashboardMenuProvider>(
-          create: (_) => DashboardMenuProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => ObscureProvider(),
-        )    , ChangeNotifierProvider(
-          create: (_) => AllWarrantyProvider(),
-        ),
-        ChangeNotifierProvider<NotificationProvider>(
-          create: (_) => NotificationProvider(),
-        ),
-        ChangeNotifierProvider<UserProfileProvider>(
-          create: (_) => UserProfileProvider(),
-        ),
-      ],
-      child: ScreenUtilInit(
-          designSize:  Size(deviceWidth, deviceHeight),
-          minTextAdapt: true,
-          builder: (context, child) {
-            return MaterialApp(
-              debugShowCheckedModeBanner: false,
-              title: 'Dashboard',
-              theme: ThemeData(
-                scaffoldBackgroundColor: Colors.white,
+        providers: [
+          ChangeNotifierProvider<HomeScreenProvider>(
+            create: (_) => HomeScreenProvider(),
+          ),
+          ChangeNotifierProvider<DashboardMenuProvider>(
+            create: (_) => DashboardMenuProvider(),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => ObscureProvider(),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => AllWarrantyProvider(),
+          ),
+          ChangeNotifierProvider<NotificationProvider>(
+            create: (_) => NotificationProvider(),
+          ),
+          ChangeNotifierProvider<UserProfileProvider>(
+            create: (_) => UserProfileProvider(),
+          ),
+        ],
+        child: ScreenUtilInit(
+            designSize: Size(deviceWidth, deviceHeight),
+            minTextAdapt: true,
+            builder: (context, child) {
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
+                title: 'Dashboard',
+                theme: ThemeData(
+                  scaffoldBackgroundColor: Colors.white,
 
-                bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-                  backgroundColor: Colors.white,
-                  selectedItemColor: Color(0xFFE11E1B),
-                  unselectedItemColor: Colors.grey,
-                  showUnselectedLabels: false,
-                  showSelectedLabels: false,
-                  // Dark background color
-                  type: BottomNavigationBarType.fixed,
-                  selectedLabelStyle: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white,
-                  ),
-                  unselectedLabelStyle: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: Colors
-                        .grey, // Explicitly set grey for unselected labels
-                  ),
-                ),
-
-                //  setting-up textTheme globally according to figma and use screen_util feature for responsiveness
-                textTheme: TextTheme(
-                  headlineLarge: TextStyle(
-                    fontFamily: 'Menseal',
-                    fontSize: 48,
-                    //height: 45.h,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                  headlineMedium: TextStyle(
-                    fontFamily: 'Menseal',
-                    fontSize: 24,
-                    //height: 40.h,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                  headlineSmall: TextStyle(
-                    fontFamily: 'Menseal',
-                    fontSize: 20,
-                    //height: 30.h,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black,
-                  ),
-                  titleLarge: GoogleFonts.inter(
-                    fontSize: 18,
-                    //height: 30.h,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.black,
-                  ),
-                  bodyLarge: GoogleFonts.inter(
-                    fontSize: 16,
-                    //height: 22.h,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black,
-                  ),
-                  bodyMedium: GoogleFonts.inter(
-                    fontSize: 14,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  bodySmall: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
-                  ),
-                  labelLarge: TextStyle(
-                      fontFamily: 'Menseal',
+                  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+                    backgroundColor: Colors.white,
+                    selectedItemColor: Color(0xFFE11E1B),
+                    unselectedItemColor: Colors.grey,
+                    showUnselectedLabels: false,
+                    showSelectedLabels: false,
+                    // Dark background color
+                    type: BottomNavigationBarType.fixed,
+                    selectedLabelStyle: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                    unselectedLabelStyle: TextStyle(
                       fontSize: 10,
-                      // height: 11.h,
+                      fontWeight: FontWeight.w500,
+                      color: Colors
+                          .grey, // Explicitly set grey for unselected labels
+                    ),
+                  ),
+
+                  //  setting-up textTheme globally according to figma and use screen_util feature for responsiveness
+                  textTheme: TextTheme(
+                    headlineLarge: TextStyle(
+                      fontFamily: 'Menseal',
+                      fontSize: 48,
+                      //height: 45.h,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    headlineMedium: TextStyle(
+                      fontFamily: 'Menseal',
+                      fontSize: 24,
+                      //height: 40.h,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    headlineSmall: TextStyle(
+                      fontFamily: 'Menseal',
+                      fontSize: 20,
+                      //height: 30.h,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black,
+                    ),
+                    titleLarge: GoogleFonts.inter(
+                      fontSize: 18,
+                      //height: 30.h,
                       fontWeight: FontWeight.normal,
-                      color: Colors.black),
+                      color: Colors.black,
+                    ),
+                    bodyLarge: GoogleFonts.inter(
+                      fontSize: 16,
+                      //height: 22.h,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black,
+                    ),
+                    bodyMedium: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    bodySmall: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                    labelLarge: TextStyle(
+                        fontFamily: 'Menseal',
+                        fontSize: 10,
+                        // height: 11.h,
+                        fontWeight: FontWeight.normal,
+                        color: Colors.black),
+                  ),
                 ),
-              ),
-              // home: AdminOverviewScreen(),
-              home: LoginScreen(),
-              // home: Logout(),
-            );
-          }),
-    );
+                home: LoginScreen(),
+              );
+            }));
   }
 }

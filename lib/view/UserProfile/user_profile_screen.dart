@@ -41,7 +41,7 @@ class UserProfileScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20)),
               child: Column(
                 children: [
-                  BodyHeader(
+                  ProductDetailsHeader(
                       text1: "User Name",
                       widget: Text("Action"),
                       text2: "E-mail",
@@ -61,7 +61,7 @@ class UserProfileScreen extends StatelessWidget {
                         final inactiveBatteries = batteries
                             .where((b) => b['Status'] != 'Active')
                             .length;
-                        return ProductInfo(
+                        return ProductDetails(
                             text1: user['name'],
                             text2: user['email'],
                             text3: "$activeBatteries",
