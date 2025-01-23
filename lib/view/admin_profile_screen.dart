@@ -40,8 +40,8 @@ class AdminProfileScreen extends StatelessWidget {
                       children: [
                         // Logo Container
                         Container(
-                          width: 100,
-                          height: 100,
+                          width: 80,
+                          height: 80,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: Colors.white,
@@ -59,8 +59,8 @@ class AdminProfileScreen extends StatelessWidget {
                               Center(
                                 child: Image.asset(
                                   'assets/images/user1.png',
-                                  width: 100,
-                                  height: 100,// Add your logo asset
+                                  width: 80,
+                                  height: 80,// Add your logo asset
                                   fit: BoxFit.contain,
                                 ),
                               ),
@@ -111,9 +111,9 @@ class AdminProfileScreen extends StatelessWidget {
                     buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
                     const SizedBox(height: 16),
 
-                    buildTextField(label: "Name",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
+                    buildTextField(label: "Email",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
                     const SizedBox(height: 16),
-                    buildTextField(label: "Name",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
+                    buildTextField(label: "Password",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
 
                   ],
                 ),
@@ -145,7 +145,7 @@ class buildTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: "",
-        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 10,fontWeight: FontWeight.w400),
+        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 12,fontWeight: FontWeight.w400),
         floatingLabelAlignment: FloatingLabelAlignment.start,
         floatingLabelBehavior: FloatingLabelBehavior.always,
         enabledBorder: UnderlineInputBorder(

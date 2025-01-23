@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/user_profile_provider.dart';
@@ -75,7 +76,8 @@ class UserProfileScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                // Handle view details
+                                Provider.of<DashboardMenuProvider>(context, listen: false)
+                                    .setSelectedIndex(5);
                               },
                               child: Container(
                                 padding: const EdgeInsets.all(5),
