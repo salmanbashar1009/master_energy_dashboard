@@ -5,7 +5,7 @@ class UserProfileProvider extends ChangeNotifier {
   UserProfileProvider(){
   countTotalUser();
 }
-  final List<Map<String, dynamic>> _userData = [
+  late List<Map<String, dynamic>> _userData = [
     {
       "name": "Shamim",
       "email": "shamim@gmail.com",
@@ -831,6 +831,25 @@ class UserProfileProvider extends ChangeNotifier {
 
 
   ];
+
+  //user management pagination toggle
+
+
+  bool _userManagementSelect =false;
+  bool get userManagementSelect => _userManagementSelect;
+
+  void paginationToggle(){
+    _userManagementSelect = ! _userManagementSelect;
+  }
+  void setUserManagementSelect(bool value) {
+    _userManagementSelect = value;
+    notifyListeners();
+  }
+
+  //user management pagination toggle
+
+
+  // List<Map<String, dynamic>> _userData = [];
   int _currentPage = 1;
   int _itemsPerPage = 8;
 
@@ -842,10 +861,10 @@ class UserProfileProvider extends ChangeNotifier {
   int get totalItems => _userData.length;
 
   // Setters
-  // void setUserData(List<Map<String, dynamic>> data) {
-  //   _userData = data;
-  //   notifyListeners();
-  // }
+  void setUserData(List<Map<String, dynamic>> data) {
+    _userData = data;
+    notifyListeners();
+  }
 
   void setCurrentPage(int page) {
     _currentPage = page;
@@ -871,6 +890,7 @@ class UserProfileProvider extends ChangeNotifier {
   void countTotalUser(){
     _totalUser=userData.length;
   }
+  // List<Map<String, dynamic>> get userData => _userData;
 
   void addNotification(Map<String, dynamic> notification) {
     _userData.add(notification);
