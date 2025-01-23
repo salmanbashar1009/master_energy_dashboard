@@ -26,7 +26,7 @@ class WarrantyManagementScreen extends StatelessWidget {
                   padding:
                   const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   alignment: Alignment.topLeft,
-                  width: MediaQuery.of(context).size.width * 0.6,
+                  width: MediaQuery.of(context).size.width * 0.4,
                   decoration: BoxDecoration(
                     borderRadius:
                     BorderRadius.circular(12.r), // Rounded corners

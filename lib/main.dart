@@ -6,6 +6,7 @@ import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.d
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -46,7 +47,10 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<NotificationProvider>(
           create: (_) => NotificationProvider(),
-        )
+        ),
+        ChangeNotifierProvider<UserProfileProvider>(
+          create: (_) => UserProfileProvider(),
+        ),
       ],
       child: ScreenUtilInit(
           designSize: const Size(deviceWidth, deviceHeight),
