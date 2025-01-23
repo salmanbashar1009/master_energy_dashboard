@@ -12,73 +12,102 @@ class AdminOverviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final dashboardProvider = context.watch<DashboardMenuProvider>();
     return Scaffold(
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding:  EdgeInsets.only(left:32.w,top: 32.h),
-            child: SizedBox(
-              width: 353.w,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 150,
-                    height: 50,
-                    decoration: const BoxDecoration(
-                        image: DecorationImage(
-                            image: AssetImage("assets/images/logo.png"))),
-                  ),
-                  SizedBox(height: 36.h,),
-                  Text("Main Menu",style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: const Color(0xFF777980)
-                  ),),
-                  SizedBox(height: 16.h,),
-                  // Menu items
-                  Expanded(
-                    child: SideBarMenu(),
-                  ),
-                  Spacer(),
-                  ListTile(
-                      leading: SizedBox(width:24,height: 24, child: Image.asset("assets/images/logout.png",fit: BoxFit.contain,)),
-                      title: Text("Logout",style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: const Color(0xFF1F1F1F)
-                      ),))
-
-                ],
-              ),
-            ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: 1440,
+            maxHeight: 1080
           ),
-
-          Expanded(
-            child: Column(
-              children: [
-                Padding(
-                  padding:  EdgeInsets.all(32.r),
-                  child: DashboardHeader(),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(left: 32, top: 32, right: 32),
+                child: SizedBox(
+                  width: 353.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 150,
+                        height: 50,
+                        decoration: const BoxDecoration(
+                            image: DecorationImage(
+                                image: AssetImage("assets/images/logo.png"))),
+                      ),
+                      SizedBox(
+                        height: 36.h,
+                      ),
+                      Text(
+                        "Main Menu",
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .copyWith(color: const Color(0xFF777980)),
+                      ),
+                      SizedBox(
+                        height: 16.h,
+                      ),
+                      // Menu items
+                      Expanded(
+                        child: SideBarMenu(),
+                      ),
+                      Spacer(),
+                      ListTile(
+                          leading: SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: Image.asset(
+                                "assets/images/logout.png",
+                                fit: BoxFit.contain,
+                              )),
+                          title: Text(
+                            "Logout",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium!
+                                .copyWith(color: const Color(0xFF1F1F1F)),
+                          ))
+                    ],
+                  ),
                 ),
-                Expanded(child:  dashboardProvider.screens[dashboardProvider.showNotificationContent ? 3 : dashboardProvider.selectedIndex]),
-              ],
-            ),
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(32.r),
+                      child: DashboardHeader(),
+                    ),
+                    Expanded(
+                      child: dashboardProvider.screens[
+                          dashboardProvider.showNotificationContent
+                              ? 4
+                              : dashboardProvider.selectedIndex],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-
-
-
-
 class Home extends StatelessWidget {
-   Home({super.key});
+  Home({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("home"),);
+    return Center(
+      child: Text("home"),
+    );
   }
 }
 
@@ -87,16 +116,19 @@ class UserManagement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("User Management"),);
+    return Center(
+      child: Text("User Management"),
+    );
   }
 }
 
 class Warranty extends StatelessWidget {
-   Warranty({super.key});
+  Warranty({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Warranty"),);
+    return Center(
+      child: Text("Warranty"),
+    );
   }
 }
-
