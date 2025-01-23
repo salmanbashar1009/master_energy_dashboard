@@ -30,8 +30,74 @@ class DashboardScreen extends StatelessWidget {
             UserCountWidget(),
             SizedBox(
               height: 20,
+            ),        Align(
+                alignment: Alignment.topLeft,
+                child: Text(
+                    "User Management",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: 20.sp,
+                        color: Color(0xff070707),
+                        fontWeight: FontWeight.w800
+                    ) )),
+            Container(
+              width: double.infinity,
+              height: 250,
+              padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                  color: CupertinoColors.white,
+                  borderRadius: BorderRadius.circular(20)
+              ),
+
+              child: Column(
+                children: [
+                  BodyHeader(text1: "User Name",
+                      widget: Text("Action"),
+                      text2: "E-mail",
+                      text3: "Active Batteries",
+                      text4: "Warranty Left"),
+                  Expanded(
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount:  4,
+                      itemBuilder: (context, index) {
+                        final user = userProfileProvider.userData[index];
+                        final batteries = user['battary'] as List;
+                        final activeBatteries =
+                            batteries.where((b) => b['Status'] == 'Active').length;
+                        final inactiveBatteries =
+                            batteries.where((b) => b['Status'] != 'Active').length;
+                        return ProductInfo(text1:  user['name'],
+                            text2:  user['email'],
+                            text3: "$activeBatteries",
+                            text4: "$inactiveBatteries",
+                            icon1: Icons.visibility_outlined,
+                            iconColor1: Color(0xFF4A4C56),
+                            icon2: Icons.delete_forever_outlined,
+                            iconColor2: Color(0xFFEB3D4D));
+                      },
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: (){
+                      userProfileProvider.viewAllPress();
+                      //allWarrantyProvider.setBattery(index);
+                    },
+                    child: Align(
+                        alignment: Alignment.bottomRight,
+                        child: Transform.translate(
+                          offset: Offset(0, 9),
+                          child: Text("View All",style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Color(0xff777980),
+                            fontSize: 12.sp,
+                            decoration: TextDecoration.underline
+                          ),),
+                        )),
+                  ),
+                ],
+
+              ),
             ),
-            Expanded(child: UserProfileScreen()),
             SizedBox(
               height: 32.h,
             ),
@@ -46,7 +112,7 @@ class DashboardScreen extends StatelessWidget {
                 ) )),
             Container(
               width: double.infinity,
-              height: 344,
+              height: 250,
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                   color: CupertinoColors.white,
@@ -64,7 +130,7 @@ class DashboardScreen extends StatelessWidget {
                     child: ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      itemCount: 5,
+                      itemCount: 4,
                       itemBuilder: (context, index) {
                         final battery = allWarrantyProvider.batteryData[index];
                         return ProductInfo(text1:  battery["Product Name"],
@@ -77,75 +143,28 @@ class DashboardScreen extends StatelessWidget {
                             iconColor2: Color(0xFFEB3D4D));
                       },
                     ),
-                  )
+                  ),
+                  GestureDetector(
+                    onTap: (){
+                     //allWarrantyProvider.deleteBattery(index);
+                    },
+                    child: Align(
+                        alignment: Alignment.bottomRight,
+                        child: Transform.translate(
+                          offset: Offset(0, 9),
+                          child: Text("View All",style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Color(0xff777980),
+                              fontSize: 12.sp,
+                              decoration: TextDecoration.underline
+                          ),),
+                        )),
+                  ),
                 ],
               ),
             ),
 
-            // Expanded(
-            //     child: ListView.builder(
-            //         shrinkWrap: true,
-            //         physics: NeverScrollableScrollPhysics(),
-            //         itemCount: 5,
-            //         itemBuilder: (context, index) {
-            //           final battery = allWarrantyProvider.batteryData[index];
-            //           return Padding(
-            //             padding: EdgeInsets.symmetric(vertical: 6.h),
-            //             child: Container(
-            //               padding: EdgeInsets.symmetric(vertical: 16.h),
-            //               decoration: BoxDecoration(
-            //                 borderRadius: BorderRadius.circular(12.r),
-            //                 border: Border(
-            //                   bottom: BorderSide(
-            //                     color: Colors.grey.withOpacity(0.3),
-            //                     width: 1.w,
-            //                   ),
-            //                 ),
-            //               ),
-            //               child: Row(
-            //                 mainAxisAlignment: MainAxisAlignment.start,
-            //                 children: [
-            //                   Expanded(
-            //                     child: Text(
-            //                       battery["Product Name"] ?? "N/A",
-            //                       textAlign: TextAlign
-            //                           .left, // or TextAlign.left, TextAlign.right, etc.
-            //                     ),
-            //                   ),
-            //                   Expanded(
-            //                     child: Text(
-            //                       battery["Serial Number"] ?? "N/A",
-            //                       textAlign: TextAlign.left,
-            //                     ),
-            //                   ),
-            //                   Expanded(
-            //                     child: Text(
-            //                       "${battery["Warranty Left"]} months",
-            //                       textAlign: TextAlign.left,
-            //                     ),
-            //                   ),
-            //                   Expanded(
-            //                     child: Row(
-            //                       children: [
-            //                         ClipOval(
-            //                           child: Container(
-            //                             height: 6,
-            //                             width: 6,
-            //                             decoration: BoxDecoration(
-            //                               color: battery["Status"] == "Active"
-            //                                   ? Colors.green
-            //                                   : Colors.red,
-            //                             ),
-            //                           ),
-            //                         ),
-            //                         SizedBox(width: 7),
-            //                         Text(
-            //                           battery["Status"] ?? "N/A",
-            //                           textAlign: TextAlign.left,
-            //                         ),
-            //                       ],
-            //                     ),
-            //                   ),
+
+
             //                   Row(
             //                     children: [
             //                       GestureDetector(

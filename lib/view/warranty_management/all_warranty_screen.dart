@@ -1,7 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
+import '../UserProfile/widgets/body_header.dart';
+import '../UserProfile/widgets/product_info.dart';
 
 class AllWarrantyScreen extends StatelessWidget {
   const AllWarrantyScreen({super.key});
@@ -134,129 +137,43 @@ class AllWarrantyScreen extends StatelessWidget {
             : Text(""),
 
         // Header Row
-        Transform.translate(
-          offset: Offset(-1, 0),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: 16.h,
-            ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.r),
-                color: const Color(0xffE9E9EA),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text("Product Name"),
-                  Text("Serial Number"),
-                  Text("Warranty Left"),
-                  Text("Status"),
-                  Text("          Action"),
-                ],
-              ),
-            ),
+        Container(
+          width: double.infinity,
+          height: 600,
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: CupertinoColors.white,
+              borderRadius: BorderRadius.circular(20)
           ),
-        ),
 
-        // Warranty List
-        Expanded(
-          child: ListView.builder(
-            itemCount: allWarrantyProvider.batteryData.length,
-            itemBuilder: (context, index) {
-              final battery = allWarrantyProvider.batteryData[index];
-
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 6.h),
-                child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border(
-                      bottom: BorderSide(
-                        color: Colors.grey,
-                        width: 1.w,
-                      ),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        battery["Product Name"] ?? "N/A",
-                        textAlign: TextAlign
-                            .start, // or TextAlign.left, TextAlign.right, etc.
-                      ),
-                      Text(
-                        battery["Serial Number"] ?? "N/A",
-                        textAlign: TextAlign.start,
-                      ),
-                      Text(
-                        "${battery["Warranty Left"]} months",
-                        textAlign: TextAlign.start,
-                      ),
-                      Row(
-                        children: [
-                          ClipOval(
-                            child: Container(
-                              height: 6,
-                              width: 6,
-                              decoration: BoxDecoration(
-                                color: battery["Status"] == "Active"
-                                    ? Colors.green
-                                    : Colors.red,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 7),
-                          Text(battery["Status"] ?? "N/A"),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              allWarrantyProvider.toggleDetailsShow();
-                              allWarrantyProvider.setBattery(index);
-                            },
-                            child: Container(
-                              height: 32,
-                              width: 32,
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                color: const Color(0xffE9E9EA),
-                                borderRadius: BorderRadius.circular(8.r),
-                              ),
-                              child: Icon(Icons.remove_red_eye, size: 15),
-                            ),
-                          ),
-                          SizedBox(width: 5),
-                          GestureDetector(
-                            onTap: () {
-                              allWarrantyProvider.deleteBattery(index);
-                            },
-                            child: Container(
-                              height: 32,
-                              width: 32,
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                color: const Color(0xffE9E9EA),
-                                borderRadius: BorderRadius.circular(8.r),
-                              ),
-                              child: Icon(Icons.delete,
-                                  color: Colors.red, size: 15),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+          child: Column(
+            children: [
+              BodyHeader(text1: "Product Name",
+                  widget: Text("Action"),
+                  text2: "Serial Number",
+                  text3: "Issue Date",
+                  text4: "Warranty Left"),
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount:  allWarrantyProvider.batteryData.length,
+                  itemBuilder: (context, index) {
+                    final battery = allWarrantyProvider.batteryData[index];
+                    return ProductInfo(text1:  battery["Product Name"],
+                        text2:  battery["Serial Number"],
+                        text3: battery["Serial Number"],
+                        text4: battery["Warranty Left"],
+                        icon1: Icons.visibility_outlined,
+                        iconColor1: Color(0xFF4A4C56),
+                        icon2: Icons.delete_forever_outlined,
+                        iconColor2: Color(0xFFEB3D4D));
+                  },
                 ),
-              );
-            },
+              )
+            ],
           ),
-        ),
+        )
       ],
     );
   }
