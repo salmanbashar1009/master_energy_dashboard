@@ -84,10 +84,7 @@ class AdminOverviewScreen extends StatelessWidget {
                       child: DashboardHeader(),
                     ),
                     Expanded(
-                      child: dashboardProvider.screens[
-                          dashboardProvider.showNotificationContent
-                              ? 4
-                              : dashboardProvider.selectedIndex],
+                      child: dashboardProvider.screens[dashboardProvider.selectedIndex],
                     ),
                   ],
                 ),
@@ -100,35 +97,3 @@ class AdminOverviewScreen extends StatelessWidget {
   }
 }
 
-class Home extends StatelessWidget {
-  Home({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text("home"),
-    );
-  }
-}
-
-class UserManagement extends StatelessWidget {
-  const UserManagement({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text("User Management"),
-    );
-  }
-}
-
-class Warranty extends StatelessWidget {
-  Warranty({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text("Warranty"),
-    );
-  }
-}

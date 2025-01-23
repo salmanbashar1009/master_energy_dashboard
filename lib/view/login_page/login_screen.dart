@@ -38,8 +38,8 @@ class LoginScreen extends StatelessWidget {
                       Align(
                         alignment: Alignment.center,
                         child: SizedBox(
-                          width: 180.w,
-                          height: 230.h,
+                          width: 180,
+                          height: 230,
                           child: Image.asset(
                             "assets/images/logo.png",
                           ),
@@ -52,8 +52,8 @@ class LoginScreen extends StatelessWidget {
                       Align(
                         alignment: Alignment.bottomLeft,
                         child: SizedBox(
-                            width: 529.w,
-                            height: 236.h,
+                            width: 529,
+                            height: 236,
                             child: Image.asset(
                               "assets/images/bat.png",
                               fit: BoxFit.cover,
@@ -74,7 +74,7 @@ class LoginScreen extends StatelessWidget {
                     child: Center(
                       child: Container(
                         width: MediaQuery.of(context).size.width * 0.3,
-                        height: 600.h,
+                        height: 600,
                         child: Container(
                           child: Column(children: [
                             //---------------------------------------------------------------
@@ -95,7 +95,7 @@ class LoginScreen extends StatelessWidget {
 
                             //------------------------------------------------------------------------
                             SizedBox(
-                              height: 50.h,
+                              height: 50,
                             ),
                             //------------------------------------------------------------------------
                             //custom textfield of Email
@@ -113,7 +113,7 @@ class LoginScreen extends StatelessWidget {
                                           color: Color(0xFF1D1F2C)),
                                 )),
                             SizedBox(
-                              height: 6.h,
+                              height: 6,
                             ),
                             //textfield
                             MyTextfield(
@@ -125,7 +125,7 @@ class LoginScreen extends StatelessWidget {
 
                             //------------------------------------------------------------------------
                             SizedBox(
-                              height: 12.h,
+                              height: 12,
                             ),
                             //------------------------------------------------------------------------
                             //custom textfield of Email
@@ -143,7 +143,7 @@ class LoginScreen extends StatelessWidget {
                                           color: Color(0xFF1D1F2C)),
                                 )),
                             SizedBox(
-                              height: 6.h,
+                              height: 6,
                             ),
                             //textfield
                             MyTextfield(
@@ -186,7 +186,7 @@ class LoginScreen extends StatelessWidget {
                             //--------------------------------------------------------------------
                             //--------------------------------------------------------------------
                             SizedBox(
-                              height: 32.h,
+                              height: 32,
                             ),
                             //--------------------------------------------------------------------
 
