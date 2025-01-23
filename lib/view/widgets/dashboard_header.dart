@@ -1,5 +1,7 @@
 import 'package:battary_warranty_dashboard/view/widgets/custom_notification_icon.dart';
+import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
@@ -8,7 +10,6 @@ class DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
             width: 250,
@@ -28,36 +29,33 @@ class DashboardHeader extends StatelessWidget {
                 Expanded(
                   child: TextFormField(
                       decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 10),
-                        hintText: "Search anything…",
-                        hintStyle: Theme.of(context)
-                            .textTheme
-                            .bodyMedium!
-                            .copyWith(
-                            fontSize: 14,
-                            color: Colors.grey,
-                            fontWeight: FontWeight.w400),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                      )),
+                    contentPadding: EdgeInsets.only(left: 10),
+                    hintText: "Search anything…",
+                    hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontSize: 14,
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w400),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.transparent,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.transparent,
+                      ),
+                    ),
+                    errorBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.transparent,
+                      ),
+                    ),
+                    focusedErrorBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.transparent,
+                      ),
+                    ),
+                  )),
                 ),
               ],
             )),
@@ -68,14 +66,22 @@ class DashboardHeader extends StatelessWidget {
         SizedBox(
           width: 16,
         ),
-        Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-              shape: BoxShape.circle, border: Border.all(color: Colors.grey)),
-          child: Icon(
-            Icons.person,
-            size: 18,
+        GestureDetector(
+          onTap: (){
+            Provider.of<DashboardMenuProvider>(context, listen: false)
+                .setSelectedIndex(4);
+          },
+          child: Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: Colors.black,
+                shape: BoxShape.circle,),
+            child: Icon(
+              Icons.person,
+              size: 18,
+              color: Colors.white,
+            ),
           ),
         ),
       ],

@@ -1,42 +1,50 @@
+
+import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
-import 'package:battary_warranty_dashboard/view/widgets/menu_item.dart';
+import 'package:battary_warranty_dashboard/view/admin_profile_screen.dart';
+import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
+import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../view/UserProfile/user_profile_screen.dart';
+import '../view/warranty_management/all_warranty_screen.dart';
+import '../view/warranty_management/warranty_managment_screen.dart';
+import 'all_warranty_provider.dart';
 
 class DashboardMenuProvider with ChangeNotifier {
   int _selectedIndex = 0;
-
+  int? _hoverIndex ;
+  bool _showNotificationContent=false;
 
   int get selectedIndex => _selectedIndex;
+  int? get hoverIndex => _hoverIndex;
+  bool get showNotificationContent => _showNotificationContent;
 
-
-  // Menu items data
-  final List<MenuItem> _menuList = [
-    MenuItem(imagePath: "assets/images/dashboard.png", title: "Home"),
-    MenuItem(imagePath: "assets/images/user.png", title: "User Mangement"),
-    MenuItem(imagePath: "assets/images/warratny.png", title: "Warranty"),
+  final List<Widget> _screens = [
+    DashboardScreen(),
+    UserProfileScreen(),
+    WarrantyManagementScreen(),
+    NotificationScreen(),
+    AdminProfileScreen(),
+    UserDetailsScreen()
   ];
 
-  List<MenuItem> get menuList => _menuList;
-
-
-  final List<Widget> _screens = [Home(), UserManagement(), Warranty()];
 
   List<Widget> get screens => _screens;
 
-
-  //Updates the selected state of the menu items, setting the tapped item as selected
-  void onTapMenuItem(int index) {
+  void setSelectedIndex(int index) {
     _selectedIndex = index;
-    for (int i = 0; i < _menuList.length; i++) {
-       _menuList[i].isSelected = i == index;
-    }
+    _showNotificationContent=false;
+    notifyListeners();
+  }
+  void toggleNotificationContent() {
+
+    _showNotificationContent=! _showNotificationContent;
     notifyListeners();
   }
 
-  // Updates the hover state of the menu item at the given index.
-  void onHover(int index, bool isHovering) {
-   _menuList[index].isSelected = isHovering;
+  void setHoveredIndex(int? index) {
+    _hoverIndex = index;
+    notifyListeners();
   }
-
-
 }
