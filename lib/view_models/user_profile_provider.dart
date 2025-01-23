@@ -5,7 +5,7 @@ class UserProfileProvider extends ChangeNotifier {
   UserProfileProvider(){
   countTotalUser();
 }
-  final List<Map<String, dynamic>> _userData = [
+  late List<Map<String, dynamic>> _userData = [
     {
       "name": "Shamim",
       "email": "shamim@gmail.com",
@@ -143,8 +143,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
+      "name": "Hamid",
+      "email": "hamid@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -177,8 +177,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
+      "name": "reja",
+      "email": "reja@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -211,8 +211,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
+      "name": "Islam",
+      "email": "islam@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -245,8 +245,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
+      "name": "misty",
+      "email": "misty@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -280,8 +280,8 @@ class UserProfileProvider extends ChangeNotifier {
     },
 
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
+      "name": "badon",
+      "email": "badon@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -831,6 +831,36 @@ class UserProfileProvider extends ChangeNotifier {
 
 
   ];
+
+  //view all click
+
+  bool _pressViewAll =false;
+  bool get pressViewALl => _pressViewAll;
+   void viewAllPress(){
+     _pressViewAll = !_pressViewAll;
+     notifyListeners();
+   }
+
+  //view all click
+
+  //user management pagination toggle
+
+
+  bool _userManagementSelect =false;
+  bool get userManagementSelect => _userManagementSelect;
+
+  void paginationToggle(){
+    _userManagementSelect = ! _userManagementSelect;
+  }
+  void setUserManagementSelect(bool value) {
+    _userManagementSelect = value;
+    notifyListeners();
+  }
+
+  //user management pagination toggle
+
+
+  // List<Map<String, dynamic>> _userData = [];
   int _currentPage = 1;
   int _itemsPerPage = 8;
 
@@ -842,10 +872,10 @@ class UserProfileProvider extends ChangeNotifier {
   int get totalItems => _userData.length;
 
   // Setters
-  // void setUserData(List<Map<String, dynamic>> data) {
-  //   _userData = data;
-  //   notifyListeners();
-  // }
+  void setUserData(List<Map<String, dynamic>> data) {
+    _userData = data;
+    notifyListeners();
+  }
 
   void setCurrentPage(int page) {
     _currentPage = page;
@@ -871,6 +901,7 @@ class UserProfileProvider extends ChangeNotifier {
   void countTotalUser(){
     _totalUser=userData.length;
   }
+  // List<Map<String, dynamic>> get userData => _userData;
 
   void addNotification(Map<String, dynamic> notification) {
     _userData.add(notification);
