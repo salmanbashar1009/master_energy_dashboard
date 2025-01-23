@@ -143,8 +143,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
+      "name": "Hamid",
+      "email": "hamid@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -177,8 +177,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
+      "name": "reja",
+      "email": "reja@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -211,8 +211,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
+      "name": "Islam",
+      "email": "islam@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -245,8 +245,8 @@ class UserProfileProvider extends ChangeNotifier {
       ]
     },
     {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
+      "name": "misty",
+      "email": "misty@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -280,8 +280,8 @@ class UserProfileProvider extends ChangeNotifier {
     },
 
     {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
+      "name": "badon",
+      "email": "badon@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -831,6 +831,17 @@ class UserProfileProvider extends ChangeNotifier {
 
 
   ];
+
+  //view all click
+
+  bool _pressViewAll =false;
+  bool get pressViewALl => _pressViewAll;
+   void viewAllPress(){
+     _pressViewAll = !_pressViewAll;
+     notifyListeners();
+   }
+
+  //view all click
 
   //user management pagination toggle
 

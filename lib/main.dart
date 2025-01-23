@@ -21,17 +21,27 @@ void main() async {
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
 
-  runApp(const MyApp());
+  runApp( MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+   MyApp({super.key});
 
-  static const double deviceWidth = 1440.0;
+   double deviceWidth = 1440.0;
   static const double deviceHeight = 1383.0;
 
   @override
   Widget build(BuildContext context) {
+
+   // final demoDeviceHeight = MediaQuery.of(context).size.height;
+    final demoDeviceWidth = MediaQuery.of(context).size.width;
+    if(demoDeviceWidth < 600){
+      deviceWidth = 375.0;
+    }
+    else{
+      deviceWidth = 1440.0;
+    }
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<HomeScreenProvider>(
@@ -53,7 +63,7 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: ScreenUtilInit(
-          designSize: const Size(deviceWidth, deviceHeight),
+          designSize:  Size(deviceWidth, deviceHeight),
           minTextAdapt: true,
           builder: (context, child) {
             return MaterialApp(
@@ -87,50 +97,50 @@ class MyApp extends StatelessWidget {
                 textTheme: TextTheme(
                   headlineLarge: TextStyle(
                     fontFamily: 'Menseal',
-                    fontSize: 48.sp,
+                    fontSize: 48,
                     //height: 45.h,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
                   ),
                   headlineMedium: TextStyle(
                     fontFamily: 'Menseal',
-                    fontSize: 24.sp,
+                    fontSize: 24,
                     //height: 40.h,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
                   ),
                   headlineSmall: TextStyle(
                     fontFamily: 'Menseal',
-                    fontSize: 20.sp,
+                    fontSize: 20,
                     //height: 30.h,
                     fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),
                   titleLarge: GoogleFonts.inter(
-                    fontSize: 18.sp,
+                    fontSize: 18,
                     //height: 30.h,
                     fontWeight: FontWeight.normal,
                     color: Colors.black,
                   ),
                   bodyLarge: GoogleFonts.inter(
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     //height: 22.h,
                     fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),
                   bodyMedium: GoogleFonts.inter(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     color: Colors.black,
                     fontWeight: FontWeight.w500,
                   ),
                   bodySmall: GoogleFonts.inter(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: Colors.black,
                   ),
                   labelLarge: TextStyle(
                       fontFamily: 'Menseal',
-                      fontSize: 10.sp,
+                      fontSize: 10,
                       // height: 11.h,
                       fontWeight: FontWeight.normal,
                       color: Colors.black),
