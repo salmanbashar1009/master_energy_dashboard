@@ -50,7 +50,7 @@ class DashboardScreen extends StatelessWidget {
 
               child: Column(
                 children: [
-                  BodyHeader(text1: "User Name",
+                  ProductDetailsHeader(text1: "User Name",
                       widget: Text("Action"),
                       text2: "E-mail",
                       text3: "Active Batteries",
@@ -67,7 +67,7 @@ class DashboardScreen extends StatelessWidget {
                             batteries.where((b) => b['Status'] == 'Active').length;
                         final inactiveBatteries =
                             batteries.where((b) => b['Status'] != 'Active').length;
-                        return ProductInfo(text1:  user['name'],
+                        return ProductDetails(text1:  user['name'],
                             text2:  user['email'],
                             text3: "$activeBatteries",
                             text4: "$inactiveBatteries",
@@ -121,7 +121,7 @@ class DashboardScreen extends StatelessWidget {
 
               child: Column(
                 children: [
-                  BodyHeader(text1: "Product Name",
+                  ProductDetailsHeader(text1: "Product Name",
                       widget: Text("Action"),
                       text2: "Serial Number",
                       text3: "Issue Date",
@@ -133,7 +133,7 @@ class DashboardScreen extends StatelessWidget {
                       itemCount: 4,
                       itemBuilder: (context, index) {
                         final battery = allWarrantyProvider.batteryData[index];
-                        return ProductInfo(text1:  battery["Product Name"],
+                        return ProductDetails(text1:  battery["Product Name"],
                             text2:  battery["Serial Number"],
                             text3: battery["Serial Number"],
                             text4: battery["Warranty Left"],

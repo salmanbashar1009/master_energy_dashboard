@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class BodyHeader extends StatelessWidget {
-  const BodyHeader(
+class ProductDetailsHeader extends StatelessWidget {
+  const ProductDetailsHeader(
       {super.key,
       required this.text1,
       required this.widget,
@@ -63,6 +64,68 @@ class BodyHeader extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class BodyHeader extends StatelessWidget {
+  const BodyHeader({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Table(
+      columnWidths: const {
+        0: FlexColumnWidth(2),
+        1: FlexColumnWidth(1.5),
+        2: FlexColumnWidth(1),
+        3: FlexColumnWidth(1.5),
+        4: FlexColumnWidth(1),
+        5: FlexColumnWidth(0.5),
+      },
+      children: [
+        TableRow(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('Product Name',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('Serial Number',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('Issue Date',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('Warranty Left',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('Status',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87)),
+            ),
+            SizedBox(),
+          ],
+        ),
+      ],
     );
   }
 }

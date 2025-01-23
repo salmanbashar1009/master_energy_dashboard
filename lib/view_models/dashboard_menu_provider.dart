@@ -24,7 +24,8 @@ class DashboardMenuProvider with ChangeNotifier {
     DashboardScreen(),
     UserProfileScreen(),
     WarrantyManagementScreen(),
-    NotificationScreen(),
+    UserDetailsScreen(),
+    // NotificationScreen(),
     AdminProfileScreen(),
     UserDetailsScreen()
   ];
