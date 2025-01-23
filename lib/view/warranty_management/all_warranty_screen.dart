@@ -14,104 +14,134 @@ class AllWarrantyScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Filter and Search Inputs
-        allWarrantyProvider.isFilterPress ?  Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width*0.2,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        allWarrantyProvider.isFilterPress
+            ? Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text("Product Name"),
-                      TextField(
-                        controller: allWarrantyProvider.productNameController, // Bind controller to TextField
-                        onChanged: (value) {
-                          allWarrantyProvider.updateProductName(value);
-                        },
-                        decoration: InputDecoration(
-                          suffixIcon: allWarrantyProvider.productName.isNotEmpty
-                              ? IconButton(
-                            icon: Icon(Icons.cancel),
-                            onPressed: () {
-                              allWarrantyProvider.clearProductName();
-                            },
-                          )
-                              : null,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
+                      Container(
+                        decoration: BoxDecoration(color: Color(0xffFFFFFF)),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.1,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Product Name"),
+                                  TextField(
+                                    controller: allWarrantyProvider
+                                        .productNameController, // Bind controller to TextField
+                                    onChanged: (value) {
+                                      allWarrantyProvider
+                                          .updateProductName(value);
+                                    },
+                                    decoration: InputDecoration(
+                                      fillColor: Color(0xffFFFFFF),
+                                      suffixIcon: allWarrantyProvider
+                                              .productName.isNotEmpty
+                                          ? IconButton(
+                                              icon: Icon(Icons.cancel),
+                                              onPressed: () {
+                                                allWarrantyProvider
+                                                    .clearProductName();
+                                              },
+                                            )
+                                          : null,
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 10.w),
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.1,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Product Serial"),
+                                  TextField(
+                                    controller: allWarrantyProvider
+                                        .productSerialController, // Bind controller to TextField
+
+                                    onChanged: (value) {
+                                      allWarrantyProvider
+                                          .updateProductSerial(value);
+                                    },
+                                    decoration: InputDecoration(
+                                      fillColor: Color(0xffFFFFFF),
+                                      suffixIcon: allWarrantyProvider
+                                              .productSerial.isNotEmpty
+                                          ? IconButton(
+                                              icon: Icon(Icons.cancel),
+                                              onPressed: () {
+                                                allWarrantyProvider
+                                                    .clearProductSerial();
+                                              },
+                                            )
+                                          : null,
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          ],
                         ),
                       ),
+                      SizedBox(width: 10.w),
                     ],
                   ),
                 ),
-                SizedBox(width: 10.w),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width*0.2,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Product Serial"),
-                      TextField(
-                        controller: allWarrantyProvider.productSerialController, // Bind controller to TextField
-
-                        onChanged: (value) {
-                          allWarrantyProvider.updateProductSerial(value);
-                        },
-                        decoration: InputDecoration(
-                          suffixIcon: allWarrantyProvider.productSerial.isNotEmpty
-                              ? IconButton(
-                            icon: Icon(Icons.cancel),
-                            onPressed: () {
-                              allWarrantyProvider.clearProductSerial();
-                            },
-                          )
-                              : null,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
-
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                          ),
-
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 10.w),
-
-              ],
-            ),
-          ),
-        ):Text(""),
+              )
+            : Text(""),
 
         // Header Row
         Transform.translate(
           offset: Offset(-1, 0),
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 16.h,),
+            padding: EdgeInsets.symmetric(
+              vertical: 16.h,
+            ),
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 5,horizontal: 10),
+              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: const Color(0xffE9E9EA),
@@ -123,7 +153,6 @@ class AllWarrantyScreen extends StatelessWidget {
                   Text("Serial Number"),
                   Text("Warranty Left"),
                   Text("Status"),
-
                   Text("          Action"),
                 ],
               ),
@@ -146,7 +175,7 @@ class AllWarrantyScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border(
                       bottom: BorderSide(
-                        color: Colors.grey.withOpacity(0.3),
+                        color: Colors.grey,
                         width: 1.w,
                       ),
                     ),
@@ -154,10 +183,19 @@ class AllWarrantyScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(battery["Product Name"] ?? "N/A",  textAlign: TextAlign.start, // or TextAlign.left, TextAlign.right, etc.
+                      Text(
+                        battery["Product Name"] ?? "N/A",
+                        textAlign: TextAlign
+                            .start, // or TextAlign.left, TextAlign.right, etc.
                       ),
-                      Text(battery["Serial Number"] ?? "N/A", textAlign: TextAlign.start,),
-                      Text("${battery["Warranty Left"]} months", textAlign: TextAlign.start,),
+                      Text(
+                        battery["Serial Number"] ?? "N/A",
+                        textAlign: TextAlign.start,
+                      ),
+                      Text(
+                        "${battery["Warranty Left"]} months",
+                        textAlign: TextAlign.start,
+                      ),
                       Row(
                         children: [
                           ClipOval(
@@ -183,10 +221,12 @@ class AllWarrantyScreen extends StatelessWidget {
                               allWarrantyProvider.setBattery(index);
                             },
                             child: Container(
+                              height: 32,
+                              width: 32,
                               padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 color: const Color(0xffE9E9EA),
-                                borderRadius: BorderRadius.circular(12.r),
+                                borderRadius: BorderRadius.circular(8.r),
                               ),
                               child: Icon(Icons.remove_red_eye, size: 15),
                             ),
@@ -197,12 +237,15 @@ class AllWarrantyScreen extends StatelessWidget {
                               allWarrantyProvider.deleteBattery(index);
                             },
                             child: Container(
+                              height: 32,
+                              width: 32,
                               padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 color: const Color(0xffE9E9EA),
-                                borderRadius: BorderRadius.circular(12.r),
+                                borderRadius: BorderRadius.circular(8.r),
                               ),
-                              child: Icon(Icons.delete, color: Colors.red, size: 15),
+                              child: Icon(Icons.delete,
+                                  color: Colors.red, size: 15),
                             ),
                           ),
                         ],
@@ -215,6 +258,6 @@ class AllWarrantyScreen extends StatelessWidget {
           ),
         ),
       ],
-    ) ;
+    );
   }
 }

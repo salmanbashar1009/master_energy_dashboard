@@ -1,3 +1,5 @@
+import 'package:battary_warranty_dashboard/view/dashboard/widget/user_count_widget.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -14,130 +16,32 @@ class DashboardScreen extends StatelessWidget {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
     final userProfileProvider = context.watch<UserProfileProvider>();
 
-
-    return Scaffold(
+    return userProfileProvider.pressViewALl ?UserProfileScreen():Scaffold(
       backgroundColor: Color(0xffF6F7F8),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20,vertical: 15),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Column(
           children: [
-
             SizedBox(
               height: 20.h,
             ),
-            Row(
-              // mainAxisAlignment: MainAxisAlignmen,
-              children: [
-                Container(
-                  padding:
-                      EdgeInsets.only(left: 24, top: 24, right: 30, bottom: 24),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-
-                    children: [
-                      Text("${allWarrantyProvider.batteryData.length}",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 32,
-                        color: Color(0xff1F1F1F)
-                      ),),
-                      SizedBox(
-                        height: 8.h,
-                      ),
-                      Row(
-                        children: [
-                      Image.asset('assets/images/inactive.png',width: 20,height: 20,),
-                          SizedBox(
-                            width: 8.w,
-                          ),
-                          Text("Total Batteries",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 14,
-                              color: Color(0xff1F1F1F)
-                          ),)
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  width: 32.w,
-                ),
-                Container(
-                  padding:
-                      EdgeInsets.only(left: 24, top: 24, right: 30, bottom: 24),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("${allWarrantyProvider.allActiveBatteries}",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 32,
-                          color: Color(0xff1F1F1F)
-                      ),),
-                      SizedBox(
-                        height: 8.h,
-                      ),
-                      Row(
-                        children: [
-                          Image.asset('assets/images/active.png',width: 20,height: 20,),
-
-                          SizedBox(
-                            width: 8.w,
-                          ),
-                          Text("Active Batteries",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 14,
-                              color: Color(0xff1F1F1F)
-                          ),)
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  width: 32.w,
-                ),
-                Container(
-                  padding:
-                      EdgeInsets.only(left: 24, top: 24, right: 30, bottom: 24),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-
-                    children: [
-                      Text("${userProfileProvider.totalUser}",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 32,
-                          color: Color(0xff1F1F1F)
-                      ),),
-                      SizedBox(
-                        height: 8.h,
-                      ),
-                      Row(
-                        children: [
-                          Image.asset('assets/images/profile.png',width: 20,height: 20,),
-
-                          SizedBox(
-                            width: 8.w,
-                          ),
-                          Text("Active User ",style:Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 14,
-                              color: Color(0xff1F1F1F)
-                          ),)
-                        ],
-                      )
-                    ],
-                  ),
-                )
-              ],
-            ),   SizedBox(height: 20,),
+            UserCountWidget(),
+            SizedBox(
+              height: 20,
+            ),
             Expanded(child: UserProfileScreen()),
-            SizedBox(height:32.h ,),
+            SizedBox(
+              height: 32.h,
+            ),
             Align(
                 alignment: Alignment.topLeft,
-                child: Text("Warranty Management",style:TextStyle(fontSize: 20,color: Color(0xff070707)),)),
+                child: Text(
+                  "Warranty Management",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontSize: 20.sp,
+                    color: Color(0xff070707),
+                    fontWeight: FontWeight.w800
+                ) )),
             Transform.translate(
               offset: Offset(-1, 0),
               child: Padding(
@@ -154,25 +58,35 @@ class DashboardScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                       Expanded(
-                         child: Text("Product Name",
-                         textAlign: TextAlign.left,),
-                       ),
-                       Expanded(
-                         child: Text("Serial Number",
-                           textAlign: TextAlign.left,),
-                       ),
-                       Expanded(
-                         child: Text("Warranty Left",
-                           textAlign: TextAlign.center,),
-                       ),
                       Expanded(
-                        child: Text("Status",
-                          textAlign: TextAlign.right,),
+                        child: Text(
+                          "Product Name",
+                          textAlign: TextAlign.left,
+                        ),
                       ),
                       Expanded(
-                        child: Text("Action",
-                          textAlign: TextAlign.right,),
+                        child: Text(
+                          "Serial Number",
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "Warranty Left",
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "Status",
+                          textAlign: TextAlign.right,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "Action",
+                          textAlign: TextAlign.right,
+                        ),
                       ),
                     ],
                   ),
@@ -181,7 +95,7 @@ class DashboardScreen extends StatelessWidget {
             ),
             Expanded(
                 child: ListView.builder(
-                  shrinkWrap: true,
+                    shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemCount: 5,
                     itemBuilder: (context, index) {
@@ -205,7 +119,8 @@ class DashboardScreen extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   battery["Product Name"] ?? "N/A",
-                                    textAlign: TextAlign.left, // or TextAlign.left, TextAlign.right, etc.
+                                  textAlign: TextAlign
+                                      .left, // or TextAlign.left, TextAlign.right, etc.
                                 ),
                               ),
                               Expanded(
@@ -235,8 +150,10 @@ class DashboardScreen extends StatelessWidget {
                                       ),
                                     ),
                                     SizedBox(width: 7),
-                                    Text(battery["Status"] ?? "N/A",
-                                      textAlign: TextAlign.left,),
+                                    Text(
+                                      battery["Status"] ?? "N/A",
+                                      textAlign: TextAlign.left,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -268,7 +185,7 @@ class DashboardScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: const Color(0xffE9E9EA),
                                         borderRadius:
-                                            BorderRadius.circular(12.r),
+                                            BorderRadius.circular(8.r),
                                       ),
                                       child: Icon(Icons.delete,
                                           color: Colors.red, size: 15),
@@ -281,8 +198,6 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       );
                     })),
-
-
           ],
         ),
       ),

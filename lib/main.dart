@@ -21,17 +21,27 @@ void main() async {
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
 
-  runApp(const MyApp());
+  runApp( MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+   MyApp({super.key});
 
-  static const double deviceWidth = 1440.0;
+   double deviceWidth = 1440.0;
   static const double deviceHeight = 1383.0;
 
   @override
   Widget build(BuildContext context) {
+
+   // final demoDeviceHeight = MediaQuery.of(context).size.height;
+    final demoDeviceWidth = MediaQuery.of(context).size.width;
+    if(demoDeviceWidth < 600){
+      deviceWidth = 375.0;
+    }
+    else{
+      deviceWidth = 1440.0;
+    }
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<HomeScreenProvider>(
@@ -53,7 +63,7 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: ScreenUtilInit(
-          designSize: const Size(deviceWidth, deviceHeight),
+          designSize:  Size(deviceWidth, deviceHeight),
           minTextAdapt: true,
           builder: (context, child) {
             return MaterialApp(

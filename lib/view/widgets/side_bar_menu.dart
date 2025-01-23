@@ -3,6 +3,8 @@ import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.d
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../view_models/user_profile_provider.dart';
+
 class SideBarMenu extends StatelessWidget {
   final List<MenuItem> menuItems = [
     MenuItem(title: 'Dashbaord', imagePath: 'assets/images/dashboard.png'),
@@ -13,6 +15,8 @@ class SideBarMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userProfileProvider = context.watch<UserProfileProvider>();
+
     return ListView.builder(
       itemCount: menuItems.length,
       itemBuilder: (context, index) {
@@ -22,6 +26,11 @@ class SideBarMenu extends StatelessWidget {
 
             return GestureDetector(
                 onTap: () {
+                  if(menuItems[index].title == 'User Management'){
+                    userProfileProvider.setUserManagementSelect(true);
+                  }else{
+                    userProfileProvider.setUserManagementSelect(false);
+                  }
                   menuProvider.setSelectedIndex(index);
                 },
               child: Container(
