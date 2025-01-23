@@ -28,14 +28,14 @@ class ProductInfo extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            Text(text1),
-            Spacer(),
-            Text(text2),
-            Spacer(),
-            Text(text3),
-            Spacer(),
-            Text(text4),
-            Spacer(),
+            Expanded(child: Text(text1)),
+
+            Expanded(child: Text(text2)),
+
+            Expanded(child: Text(text3)),
+
+            Expanded(child: Text(text4)),
+
             Wrap(
               children: [
                 buildIconContainer(icon1,iconColor1),

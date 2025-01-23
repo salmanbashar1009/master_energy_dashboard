@@ -1,7 +1,14 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BodyHeader extends StatelessWidget {
-  const BodyHeader({super.key, required this.text1, required this.widget, required this.text2, required this.text3, required this.text4});
+  const BodyHeader(
+      {super.key,
+      required this.text1,
+      required this.widget,
+      required this.text2,
+      required this.text3,
+      required this.text4});
 
   final String text1;
   final String text2;
@@ -24,42 +31,37 @@ class BodyHeader extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            Expanded(child: Text(text1)),
+            Text(text1),
             Spacer(),
+            SizedBox(width: 10.w,),
+            Padding(
+              padding: const EdgeInsets.only(left: 10.0),
+              child: Text(text2),
+            ),
             Spacer(),
+            Padding(
+              padding: const EdgeInsets.only(left: 28.0),
+              child: Text(text3),
+            ),
+            SizedBox(
+              width: 30.w,
+            ),
+            Spacer(),
+            Padding(
+              padding: const EdgeInsets.only(left: 16),
+              child: Text(text4),
+            ),
             Spacer(),
             SizedBox(
-              width: 16,
+              width: 32.w,
             ),
-            Expanded(child: Text(text2)),
-            Spacer(),
-            Expanded(child: Text(text3)),
-            SizedBox(
-              width: 30,
-            ),
-            Spacer(),
-
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Text(text4),
-              ),
-            ),
-            Spacer(),
-            SizedBox(
-              width: 32,
-            ),
-
-            Expanded(child: widget),
+            widget,
             SizedBox(
               width: 24,
             ),
-
           ],
         ),
       ),
     );
   }
 }
-
-
