@@ -9,14 +9,12 @@ class BodyHeader extends StatelessWidget {
       required this.text2,
       required this.text3,
       required this.text4,
-      this.text5 = ""
       });
 
   final String text1;
   final String text2;
   final String text3;
   final String text4;
-  final String text5;
   final Widget widget;
 
   @override
@@ -58,7 +56,6 @@ class BodyHeader extends StatelessWidget {
             SizedBox(
               width: 32.w,
             ),
-            Text(text5),
             widget,
             SizedBox(
               width: 24,
