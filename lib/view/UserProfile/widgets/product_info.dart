@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 
 class ProductInfo extends StatelessWidget {
-  const ProductInfo({super.key, required this.text1, required this.text2, required this.text3, required this.text4,this.text5 = "", required this.icon1, required this.iconColor1, required this.icon2, required this.iconColor2,required this.onTapView,required this.onTapDelete});
+  const ProductInfo({super.key, required this.text1, required this.text2, required this.text3, required this.text4, required this.icon1, required this.iconColor1, required this.icon2,  required this.iconColor2,required this.onTapView,required this.onTapDelete});
 
   final String text1;
   final String text2;
   final String text3;
   final String text4;
-  final String text5;
   final IconData icon1;
-  final IconData icon2;
+  final IconData ? icon2;
   final Color iconColor1;
   final Color iconColor2;
   final VoidCallback onTapView;
@@ -43,7 +42,7 @@ class ProductInfo extends StatelessWidget {
               children: [
                 buildIconContainer(icon1,iconColor1,onTapView),
                 SizedBox(width: 10,),
-                buildIconContainer(icon2,iconColor2,onTapDelete),
+                buildIconContainer(icon2!,iconColor2,onTapDelete),
               ],
             ),
 
