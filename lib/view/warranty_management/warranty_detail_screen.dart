@@ -61,7 +61,7 @@ class WarrantyDetailScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      allWarrantyProvider.singleBattery?['Product Name'] ??
+                      allWarrantyProvider.singleBattery['Product Name'] ??
                           "Unknown Product",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 24.sp,

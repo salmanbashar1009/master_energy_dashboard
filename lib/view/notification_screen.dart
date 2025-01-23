@@ -1,5 +1,5 @@
 import 'package:battary_warranty_dashboard/Utils/tile_card.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -16,7 +16,10 @@ class NotificationScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            Text("Notifications"),
+            Text("Notifications",style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                color: Color(0xFF1D1F2C),
+              fontWeight: FontWeight.w500
+            ),),
             SizedBox(
               height: 18.h,
             ),
@@ -25,7 +28,7 @@ class NotificationScreen extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
-                  color: CupertinoColors.white,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(20.r)
                 ),
                 child: ListView.builder(
