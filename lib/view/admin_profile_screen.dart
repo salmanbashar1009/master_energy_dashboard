@@ -111,9 +111,9 @@ class AdminProfileScreen extends StatelessWidget {
                     buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
                     const SizedBox(height: 16),
 
-                    buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
+                    buildTextField(label: "Name",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
                     const SizedBox(height: 16),
-                    buildTextField(label: "Name",icon: Icons.done_outline_sharp,iconColor: Color(0xFF067647),iconBoxColor: Color(0xFFECFAF2),),
+                    buildTextField(label: "Name",icon: Icons.mode_edit_outline_outlined,iconColor: Color(0xFF4A4C56),iconBoxColor: Color(0xFFF6F8FA),),
 
                   ],
                 ),
@@ -141,11 +141,11 @@ class buildTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
 
-      cursorHeight: 32.h,
+      cursorHeight: 32,
       decoration: InputDecoration(
         labelText: label,
         hintText: "",
-        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 10.sp,fontWeight: FontWeight.w400),
+        labelStyle:TextStyle(color: Color(0xFF777E90),fontSize: 10,fontWeight: FontWeight.w400),
         floatingLabelAlignment: FloatingLabelAlignment.start,
         floatingLabelBehavior: FloatingLabelBehavior.always,
         enabledBorder: UnderlineInputBorder(
@@ -155,13 +155,14 @@ class buildTextField extends StatelessWidget {
               borderSide: BorderSide(color: Color(0xFF777E90))
           ),
         suffixIcon: Container(
-          width: 30,
-            height: 30,
+          width: 26,
+            height: 26,
+            padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: iconBoxColor,
               borderRadius: BorderRadius.circular(8.r)
             ),
-            child: Icon(icon,color: Color(0xFF067647),size: 16,))
+            child: Icon(icon,color: iconColor,size: 16,))
       ),
     );
   }
