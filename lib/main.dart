@@ -126,7 +126,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
 
-            home:  AdminOverviewScreen(),
+            home: AdminOverviewScreen(),
           );
         }
       ),
