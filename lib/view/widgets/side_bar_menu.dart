@@ -26,6 +26,7 @@ class SideBarMenu extends StatelessWidget {
 
             return GestureDetector(
                 onTap: () {
+
                   if(menuItems[index].title == 'User Management'){
                     userProfileProvider.setUserManagementSelect(true);
                   }else{
