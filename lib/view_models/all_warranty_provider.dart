@@ -1,15 +1,15 @@
-  import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 
 class AllWarrantyProvider extends ChangeNotifier {
-
-  AllWarrantyProvider(){
+  AllWarrantyProvider() {
     countActiveBatteries();
   }
 
-  final List<Map<String, dynamic>> _battaryData = [
+  late List<Map<String, dynamic>> _battaryData = [
     {
       "Product Name": "Battery-1",
       "Serial Number": "EE-EE-LL-JJ",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "09",
       "Status": "Active",
       "Action": "Renew",
@@ -17,6 +17,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-2",
       "Serial Number": "AA-BB-CC-DD",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "08",
       "Status": "Active",
       "Action": "Renew",
@@ -24,6 +25,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-3",
       "Serial Number": "FF-GG-HH-II",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "07",
       "Status": "Expired",
       "Action": "Contact Support",
@@ -31,6 +33,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-4",
       "Serial Number": "JJ-KK-LL-MM",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "06",
       "Status": "Active",
       "Action": "Renew",
@@ -38,6 +41,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-5",
       "Serial Number": "NN-OO-PP-QQ",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "05",
       "Status": "Expired",
       "Action": "Contact Support",
@@ -45,6 +49,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-6",
       "Serial Number": "RR-SS-TT-UU",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "04",
       "Status": "Active",
       "Action": "Renew",
@@ -52,6 +57,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-7",
       "Serial Number": "VV-WW-XX-YY",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "03",
       "Status": "Expired",
       "Action": "Contact Support",
@@ -59,6 +65,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-8",
       "Serial Number": "ZZ-AA-BB-CC",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "02",
       "Status": "Active",
       "Action": "Renew",
@@ -66,6 +73,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-9",
       "Serial Number": "DD-EE-FF-GG",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "01",
       "Status": "Expired",
       "Action": "Contact Support",
@@ -73,48 +81,78 @@ class AllWarrantyProvider extends ChangeNotifier {
     {
       "Product Name": "Battery-10",
       "Serial Number": "HH-II-JJ-KK",
+      "Issue Date": "12-2-2024",
       "Warranty Left": "12",
       "Status": "Active",
       "Action": "Renew",
     },
-    {
-      "Product Name": "Battery-11",
-      "Serial Number": "LL-MM-NN-OO",
-      "Warranty Left": "11",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-12",
-      "Serial Number": "PP-QQ-RR-SS",
-      "Warranty Left": "10",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-13",
-      "Serial Number": "TT-UU-VV-WW",
-      "Warranty Left": "09",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-14",
-      "Serial Number": "XX-YY-ZZ-AA",
-      "Warranty Left": "08",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-15",
-      "Serial Number": "BB-CC-DD-EE",
-      "Warranty Left": "07",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
+
   ];
+//view all battery
 
+  bool _isbackbuttonShow =false;
+  bool get isbackbuttonShow => _isbackbuttonShow;
+  bool _pressViewAll = false;
+  bool get pressViewAll => _pressViewAll;
+  void viewAllPress() {
 
+    _pressViewAll = !_pressViewAll;
+    _isbackbuttonShow = !_isbackbuttonShow;
+    notifyListeners();
+  }
+
+  //view all battery
+
+  int _currentPage = 1;
+  int _itemsPerPage = 8;
+
+  // Getters
+  List<Map<String, dynamic>> get battaryData => _battaryData;
+  int get currentPage => _currentPage;
+  int get itemsPerPage => _itemsPerPage;
+  int get totalPages => (_battaryData.length / _itemsPerPage).ceil();
+  int get totalItems => _battaryData.length;
+
+  // Setters
+  void setUserData(List<Map<String, dynamic>> data) {
+    _battaryData = data;
+    notifyListeners();
+  }
+
+  void setCurrentPage(int page) {
+    _currentPage = page;
+    notifyListeners();
+  }
+
+  void setItemsPerPage(int items) {
+    _itemsPerPage = items;
+    _currentPage = 1; // Reset to the first page
+    notifyListeners();
+  }
+
+  List<Map<String, dynamic>> get paginatedData {
+    return _battaryData
+        .skip((_currentPage - 1) * _itemsPerPage)
+        .take(_itemsPerPage)
+        .toList();
+  }
+  List<Map<String, dynamic>> get batteryData {
+    if (_productName.isEmpty) {
+      return paginatedData;
+    } else {
+      return paginatedData
+          .where((battery) =>
+      battery["Product Name"]
+          .toString()
+          .toLowerCase()
+          .contains(_productName.toLowerCase()) &&
+          battery["Serial Number"]
+              .toString()
+              .toLowerCase()
+              .contains(_productSerial.toLowerCase()))
+          .toList(); // Convert the result to a list
+    }
+  }
   //total active battary
   int _allActiveBatteries = 0;
 
@@ -122,18 +160,14 @@ class AllWarrantyProvider extends ChangeNotifier {
 
   void countActiveBatteries() {
     final activeBatteries = _battaryData.where((battery) {
-
       return battery["Status"] == "Active";
     }).toList();
 
     _allActiveBatteries = activeBatteries.length;
 
-
     notifyListeners();
   }
   //clear input field
-
-
 
   String _productSerial = '';
   TextEditingController productSerialController = TextEditingController();
@@ -169,23 +203,7 @@ class AllWarrantyProvider extends ChangeNotifier {
 
   // clear input field
 
-
-
-
   //List<Map<String, dynamic>> get battaryData => _battaryData;
-  List<Map<String, dynamic>> get batteryData {
-    if (_productName.isEmpty) {
-      return _battaryData;
-    } else {
-      return _battaryData.where((battery) =>
-          battery["Product Name"].toString().toLowerCase().contains(_productName.toLowerCase())  &&
-              battery["Serial Number"]
-                  .toString()
-                  .toLowerCase()
-                  .contains(_productSerial.toLowerCase())
-      ).toList();  // Convert the result to a list
-    }
-  }
 
 
   void addNotification(Map<String, dynamic> notification) {
@@ -202,8 +220,6 @@ class AllWarrantyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
   bool _isDetailsShow = false;
   bool get isDetailsShow => _isDetailsShow;
 
@@ -211,6 +227,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     _isDetailsShow = !_isDetailsShow;
     notifyListeners();
   }
+
   void deleteBattery(int index) {
     if (index >= 0 && index < _battaryData.length) {
       _battaryData.removeAt(index);
@@ -218,16 +235,11 @@ class AllWarrantyProvider extends ChangeNotifier {
     }
   }
 
-
   Map<String, dynamic> _singleBattery = {};
   Map<String, dynamic> get singleBattery => _singleBattery;
 
-  void setBattery(int index){
-
+  void setBattery(int index) {
     _singleBattery = _battaryData[index];
     notifyListeners();
-
   }
-
-
 }

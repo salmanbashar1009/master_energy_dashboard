@@ -1,13 +1,248 @@
 import 'package:flutter/cupertino.dart';
 
 class UserProfileProvider extends ChangeNotifier {
+  UserProfileProvider() {
+    countTotalUser();
+  }
 
-  UserProfileProvider(){
-  countTotalUser();
-}
   late List<Map<String, dynamic>> _userData = [
     {
-      "name": "Shamim",
+      "name": "fardin",
+      "email": "fardin@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+      ]
+    },
+    {
+      "name": "siam",
+      "email": "siam@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },
+    {
+      "name": "robin",
+      "email": "robit@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Expired",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },
+    {
+      "name": "patan",
+      "email": "patan@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },  {
+      "name": "tonmoi",
+      "email": "tonmoi@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },  {
+      "name": "maria",
+      "email": "maria@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },  {
+      "name": "tasrif",
+      "email": "tasrif@gmail.com",
+      "battary": [
+        {
+          "Product Name": "Battery-1",
+          "Serial Number": "EE-EE-LL-JJ",
+          "Warranty Left": "09",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-2",
+          "Serial Number": "AA-BB-CC-DD",
+          "Warranty Left": "08",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+        {
+          "Product Name": "Battery-3",
+          "Serial Number": "FF-GG-HH-II",
+          "Warranty Left": "07",
+          "Status": "Expired",
+          "Action": "Contact Support",
+        },
+        {
+          "Product Name": "Battery-4",
+          "Serial Number": "JJ-KK-LL-MM",
+          "Warranty Left": "06",
+          "Status": "Active",
+          "Action": "Renew",
+        },
+      ]
+    },
+    {
+      "name": "sabbir",
       "email": "shamim@gmail.com",
       "battary": [
         {
@@ -39,488 +274,9 @@ class UserProfileProvider extends ChangeNotifier {
           "Action": "Renew",
         },
       ]
-    },
-    {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
+    },  {
       "name": "sohan",
       "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "Hamid",
-      "email": "hamid@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "reja",
-      "email": "reja@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "Islam",
-      "email": "islam@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "misty",
-      "email": "misty@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-
-    {
-      "name": "badon",
-      "email": "badon@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-
-    {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
       "battary": [
         {
           "Product Name": "Battery-1",
@@ -620,247 +376,38 @@ class UserProfileProvider extends ChangeNotifier {
         },
       ]
     },
-    {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-
-    {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "rohan",
-      "email": "rohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
 
 
 
 
-
+    // Other user data goes here...
   ];
 
-  //view all click
+  // View all click
+  bool _isbackbuttonShow =false;
+  bool get isbackbuttonShow => _isbackbuttonShow;
+  bool _pressViewAll = false;
+  bool get pressViewAll => _pressViewAll;
+  void viewAllPress() {
 
-  bool _pressViewAll =false;
-  bool get pressViewALl => _pressViewAll;
-   void viewAllPress(){
-     _pressViewAll = !_pressViewAll;
-     notifyListeners();
-   }
+    _pressViewAll = !_pressViewAll;
+    _isbackbuttonShow = !_isbackbuttonShow;
+    notifyListeners();
+  }
 
-  //view all click
-
-  //user management pagination toggle
-
-
-  bool _userManagementSelect =false;
+  // User management pagination toggle
+  bool _userManagementSelect = false;
   bool get userManagementSelect => _userManagementSelect;
 
-  void paginationToggle(){
-    _userManagementSelect = ! _userManagementSelect;
+  void paginationToggle() {
+    _userManagementSelect = !_userManagementSelect;
   }
+
   void setUserManagementSelect(bool value) {
     _userManagementSelect = value;
     notifyListeners();
   }
 
-  //user management pagination toggle
-
-
-  // List<Map<String, dynamic>> _userData = [];
   int _currentPage = 1;
   int _itemsPerPage = 8;
 
@@ -895,17 +442,15 @@ class UserProfileProvider extends ChangeNotifier {
         .toList();
   }
 
-  int _totalUser =0;
+  int _totalUser = 0;
   int get totalUser => _totalUser;
 
-  void countTotalUser(){
-    _totalUser=userData.length;
+  void countTotalUser() {
+    _totalUser = userData.length;
   }
-  // List<Map<String, dynamic>> get userData => _userData;
 
   void addNotification(Map<String, dynamic> notification) {
     _userData.add(notification);
     notifyListeners();
   }
-
 }

@@ -20,208 +20,203 @@ class LoginScreen extends StatelessWidget {
 
     return Scaffold(
       body: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 1440
-          ),
-          child: Row(
-            children: [
-              //image starts from here
-              Expanded(
-                flex: 1,
-                child: Container(
-                  color: Color(0xFFF6F8FA),
-                  child: Stack(
-                    children: [
-                      //Master logo
-                      //----------------------------------------------------------------
-                      Align(
-                        alignment: Alignment.center,
-                        child: SizedBox(
-                          width: 180,
-                          height: 230,
-                          child: Image.asset(
-                            "assets/images/logo.png",
-                          ),
+        child: Row(
+          children: [
+            //image starts from here
+            Expanded(
+              flex: 1,
+              child: Container(
+                color: Color(0xFFF6F8FA),
+                child: Stack(
+                  children: [
+                    //Master logo
+                    //----------------------------------------------------------------
+                    Align(
+                      alignment: Alignment.center,
+                      child: SizedBox(
+                        width: 180,
+                        height: 230,
+                        child: Image.asset(
+                          "assets/images/logo.png",
                         ),
                       ),
+                    ),
 
-                      //-----------------------------------------------------------------------
+                    //-----------------------------------------------------------------------
 
-                      //battery logo
-                      Align(
-                        alignment: Alignment.bottomLeft,
-                        child: SizedBox(
-                            width: 529,
-                            height: 236,
-                            child: Image.asset(
-                              "assets/images/bat.png",
-                              fit: BoxFit.cover,
-                            )),
-                      ),
-                    ],
-                  ),
+                    //battery logo
+                    Align(
+                      alignment: Alignment.bottomLeft,
+                      child: SizedBox(
+                          width: 529,
+                          height: 236,
+                          child: Image.asset(
+                            "assets/images/bat.png",
+                            fit: BoxFit.cover,
+                          )),
+                    ),
+                  ],
                 ),
               ),
+            ),
 
-              //login container starts from here
-              Expanded(
-                flex: 1,
-                child: Container(
-                  color: Color(0xFFFFFFFF),
-                  child: Padding(
-                    padding: EdgeInsets.all(86),
-                    child: Center(
+            //login container starts from here
+            Expanded(
+              flex: 1,
+              child: Container(
+                color: Color(0xFFFFFFFF),
+                child: Padding(
+                  padding: EdgeInsets.all(86),
+                  child: Center(
+                    child: Container(
+                      width: MediaQuery.of(context).size.width * 0.3,
+                      height: 600,
                       child: Container(
-                        width: MediaQuery.of(context).size.width * 0.3,
-                        height: 600,
-                        child: Container(
-                          child: Column(children: [
-                            //---------------------------------------------------------------
-                            //login text Title
-                            Align(
+                        child: Column(children: [
+                          //---------------------------------------------------------------
+                          //login text Title
+                          Align(
+                            alignment: Alignment.bottomLeft,
+                            child: Text(
+                              "Log in",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium
+                                  ?.copyWith(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF1D1F2C)),
+                            ),
+                          ),
+
+                          //------------------------------------------------------------------------
+                          SizedBox(
+                            height: 50,
+                          ),
+                          //------------------------------------------------------------------------
+                          //custom textfield of Email
+
+                          Align(
                               alignment: Alignment.bottomLeft,
                               child: Text(
-                                "Log in",
+                                "Email",
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headlineMedium
+                                    .bodyMedium
                                     ?.copyWith(
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
                                         color: Color(0xFF1D1F2C)),
-                              ),
-                            ),
+                              )),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          //textfield
+                          MyTextfield(
+                            controller: _emailController,
+                            hinText: "Enter Email",
+                            obsecureText: false,
+                          ),
+                          //--------------------------------------------------------------------
 
-                            //------------------------------------------------------------------------
-                            SizedBox(
-                              height: 50,
-                            ),
-                            //------------------------------------------------------------------------
-                            //custom textfield of Email
+                          //------------------------------------------------------------------------
+                          SizedBox(
+                            height: 12,
+                          ),
+                          //------------------------------------------------------------------------
+                          //custom textfield of Email
 
-                            Align(
-                                alignment: Alignment.bottomLeft,
-                                child: Text(
-                                  "Email",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFF1D1F2C)),
+                          Align(
+                              alignment: Alignment.bottomLeft,
+                              child: Text(
+                                "Password",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color(0xFF1D1F2C)),
+                              )),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          //textfield
+                          MyTextfield(
+                            controller: _passWordController,
+                            hinText: "***********",
+                            obsecureText: obs.obsText,
+                            suffixIcon: GestureDetector(
+                                onTap: obs.toggle,
+                                child: Consumer<ObscureProvider>(
+                                  builder: (obs, value, child) => Icon(
+                                      value.obsText
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined),
                                 )),
-                            SizedBox(
-                              height: 6,
-                            ),
-                            //textfield
-                            MyTextfield(
-                              controller: _emailController,
-                              hinText: "Enter Email",
-                              obsecureText: false,
-                            ),
-                            //--------------------------------------------------------------------
+                          ),
 
-                            //------------------------------------------------------------------------
-                            SizedBox(
-                              height: 12,
-                            ),
-                            //------------------------------------------------------------------------
-                            //custom textfield of Email
-
-                            Align(
-                                alignment: Alignment.bottomLeft,
-                                child: Text(
-                                  "Password",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFF1D1F2C)),
-                                )),
-                            SizedBox(
-                              height: 6,
-                            ),
-                            //textfield
-                            MyTextfield(
-                              controller: _passWordController,
-                              hinText: "***********",
-                              obsecureText: obs.obsText,
-                              suffixIcon: GestureDetector(
-                                  onTap: obs.toggle,
-                                  child: Consumer<ObscureProvider>(
-                                    builder: (obs, value, child) => Icon(
-                                        value.obsText
-                                            ? Icons.visibility_off_outlined
-                                            : Icons.visibility_outlined),
-                                  )),
-                            ),
-
-                            //-------------------------------------------------------------------
-                            //forget paasword
-                            Align(
-                                alignment: Alignment.bottomRight,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    //use the forgot pass logics
-                                  },
-                                  child: Text(
-                                    "forgot Password?",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                            color: const Color(0xffE11E1B),
-                                            decoration: TextDecoration.underline,
-                                            decorationColor:
-                                                const Color(0xffE11E1B)),
-                                  ),
-                                )),
-
-                            //--------------------------------------------------------------------
-                            //--------------------------------------------------------------------
-                            SizedBox(
-                              height: 32,
-                            ),
-                            //--------------------------------------------------------------------
-
-                            //--------------------------------------------------------------------
-                            //login Button
-                            //--------------------------------------------------------------------
-                            LoginButton(
+                          //-------------------------------------------------------------------
+                          //forget paasword
+                          Align(
+                              alignment: Alignment.bottomRight,
+                              child: GestureDetector(
                                 onTap: () {
-                                  //use the login methods
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              AdminOverviewScreen()));
+                                  //use the forgot pass logics
                                 },
-                                text: "log in",
-                                color: Color(0xFFE11E1B),
-                                textColor: Color(0xFFFFFFFF)),
-                            //--------------------------------------------------------------------
+                                child: Text(
+                                  "forgot Password?",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                          color: const Color(0xffE11E1B),
+                                          decoration: TextDecoration.underline,
+                                          decorationColor:
+                                              const Color(0xffE11E1B)),
+                                ),
+                              )),
 
-                            // MyTilecard(
-                            //   imgpath: ("assets/images/user1.png"),
-                            //   titleName: "safrid",
-                            //   titleDiscription: "hekllo",
-                            //   TimeUpdate: "1 days ago ",
-                            // ),
-                          ]),
-                        ),
+                          //--------------------------------------------------------------------
+                          //--------------------------------------------------------------------
+                          SizedBox(
+                            height: 32,
+                          ),
+                          //--------------------------------------------------------------------
+
+                          //--------------------------------------------------------------------
+                          //login Button
+                          //--------------------------------------------------------------------
+                          LoginButton(
+                              onTap: () {
+                                //use the login methods
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            AdminOverviewScreen()));
+                              },
+                              text: "log in",
+                              color: Color(0xFFE11E1B),
+                              textColor: Color(0xFFFFFFFF)),
+                          //--------------------------------------------------------------------
+
+                          // MyTilecard(
+                          //   imgpath: ("assets/images/user1.png"),
+                          //   titleName: "safrid",
+                          //   titleDiscription: "hekllo",
+                          //   TimeUpdate: "1 days ago ",
+                          // ),
+                        ]),
                       ),
                     ),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
