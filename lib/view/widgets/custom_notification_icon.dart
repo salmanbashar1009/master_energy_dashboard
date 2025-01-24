@@ -14,6 +14,8 @@ class CustomNotificationIcon extends StatelessWidget {
     return GestureDetector(
       onTap: (){
         provider.toggleNotificationContent();
+        Provider.of<DashboardMenuProvider>(context, listen: false)
+            .setSelectedIndex(3);
       },
       child: Container(
           width: 30,
