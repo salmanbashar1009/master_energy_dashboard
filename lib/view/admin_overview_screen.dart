@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 class AdminOverviewScreen extends StatelessWidget {
   const AdminOverviewScreen({super.key});
 //------------------------------------------------------------------------------
+
   //logout logic call dont remove it when merge conflict occurs
   void showLogout(BuildContext context) {
     showDialog(
@@ -21,14 +22,14 @@ class AdminOverviewScreen extends StatelessWidget {
 //------------------------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
-    final dashboardrovider = context.watch<DashboardMenuProvider>();
+    final dashboardProvider = context.watch<DashboardMenuProvider>();
     return Scaffold(
       body: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.all(32.r),
+            padding: EdgeInsets.only(left: 32.w, top: 32.h),
             child: SizedBox(
               width: 353.w,
               child: Column(
@@ -89,8 +90,10 @@ class AdminOverviewScreen extends StatelessWidget {
                   child: DashboardHeader(),
                 ),
                 Expanded(
-                    child: dashboardrovider
-                        .screens[dashboardrovider.selectedIndex]),
+                    child: dashboardProvider.screens[
+                        dashboardProvider.showNotificationContent
+                            ? 3
+                            : dashboardProvider.selectedIndex]),
               ],
             ),
           ),

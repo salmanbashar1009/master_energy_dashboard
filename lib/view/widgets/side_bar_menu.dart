@@ -14,7 +14,7 @@ class SideBarMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: menuItems.length,
+      itemCount: menuItems.length ,
       itemBuilder: (context, index) {
         return Consumer<DashboardMenuProvider>(
           builder: (context, menuProvider, child) {
