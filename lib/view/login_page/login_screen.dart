@@ -22,8 +22,8 @@ class LoginScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: 1440
-          ),
+              // maxWidth: 1440
+              ),
           child: Row(
             children: [
               //image starts from here
@@ -177,7 +177,8 @@ class LoginScreen extends StatelessWidget {
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
                                             color: const Color(0xffE11E1B),
-                                            decoration: TextDecoration.underline,
+                                            decoration:
+                                                TextDecoration.underline,
                                             decorationColor:
                                                 const Color(0xffE11E1B)),
                                   ),
@@ -206,13 +207,6 @@ class LoginScreen extends StatelessWidget {
                                 color: Color(0xFFE11E1B),
                                 textColor: Color(0xFFFFFFFF)),
                             //--------------------------------------------------------------------
-
-                            // MyTilecard(
-                            //   imgpath: ("assets/images/user1.png"),
-                            //   titleName: "safrid",
-                            //   titleDiscription: "hekllo",
-                            //   TimeUpdate: "1 days ago ",
-                            // ),
                           ]),
                         ),
                       ),

@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view/warentyClaim/warrantyClaim.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -143,12 +144,11 @@ class AllWarrantyScreen extends StatelessWidget {
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
               color: CupertinoColors.white,
-              borderRadius: BorderRadius.circular(20)
-          ),
-
+              borderRadius: BorderRadius.circular(20)),
           child: Column(
             children: [
-              ProductDetailsHeader(text1: "Product Name",
+              ProductDetailsHeader(
+                  text1: "Product Name",
                   widget: Text("Action"),
                   text2: "Serial Number",
                   text3: "Issue Date",
@@ -157,17 +157,21 @@ class AllWarrantyScreen extends StatelessWidget {
                 child: ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  itemCount:  allWarrantyProvider.batteryData.length,
+                  itemCount: allWarrantyProvider.batteryData.length,
                   itemBuilder: (context, index) {
                     final battery = allWarrantyProvider.batteryData[index];
-                    return ProductDetails(text1:  battery["Product Name"],
-                        text2:  battery["Serial Number"],
-                        text3: battery["Serial Number"],
-                        text4: battery["Warranty Left"],
-                        icon1: Icons.visibility_outlined,
-                        iconColor1: Color(0xFF4A4C56),
-                        icon2: Icons.delete_forever_outlined,
-                        iconColor2: Color(0xFFEB3D4D), onTapView: () {  }, onTapDelete: () {  },);
+                    return ProductDetails(
+                      text1: battery["Product Name"],
+                      text2: battery["Serial Number"],
+                      text3: battery["Serial Number"],
+                      text4: battery["Warranty Left"],
+                      icon1: Icons.visibility_outlined,
+                      iconColor1: Color(0xFF4A4C56),
+                      icon2: Icons.delete_forever_outlined,
+                      iconColor2: Color(0xFFEB3D4D),
+                      onTapView: () {},
+                      onTapDelete: () {},
+                    );
                   },
                 ),
               )

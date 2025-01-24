@@ -1,6 +1,7 @@
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view/logout/logout.dart';
+import 'package:battary_warranty_dashboard/view/warentyClaim/warrantyClaim.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
