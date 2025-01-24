@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view/warentyClaim/warrantyClaim.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -394,6 +395,7 @@ class AllWarrantyScreen extends StatelessWidget {
               color: Color(0xff1D1F2C),
               fontSize: 12.sp,
             ),
+
           ),
         );
       }).toList(),

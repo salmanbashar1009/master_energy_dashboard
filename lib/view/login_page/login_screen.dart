@@ -38,6 +38,7 @@ class LoginScreen extends StatelessWidget {
                         height: 230,
                         child: Image.asset(
                           "assets/images/logo.png",
+
                         ),
                       ),
                     ),
@@ -179,6 +180,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               )),
 
+
                           //--------------------------------------------------------------------
                           //--------------------------------------------------------------------
                           SizedBox(
@@ -210,6 +212,7 @@ class LoginScreen extends StatelessWidget {
                           //   TimeUpdate: "1 days ago ",
                           // ),
                         ]),
+
                       ),
                     ),
                   ),

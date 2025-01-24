@@ -153,6 +153,7 @@ class AllWarrantyProvider extends ChangeNotifier {
           .toList(); // Convert the result to a list
     }
   }
+
   //total active battary
   int _allActiveBatteries = 0;
 

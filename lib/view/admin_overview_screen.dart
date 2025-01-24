@@ -1,3 +1,5 @@
+import 'package:battary_warranty_dashboard/view/logout/logout.dart';
+import 'package:battary_warranty_dashboard/view/reject_warrenty/reject_warrenty.dart';
 import 'package:battary_warranty_dashboard/view/widgets/dashboard_header.dart';
 import 'package:battary_warranty_dashboard/view/widgets/side_bar_menu.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
@@ -7,17 +9,37 @@ import 'package:provider/provider.dart';
 
 class AdminOverviewScreen extends StatelessWidget {
   const AdminOverviewScreen({super.key});
+//------------------------------------------------------------------------------
 
+  //logout logic call dont remove it when merge conflict occurs
+  void showLogout(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return Logout();
+        });
+  }
+//------------------------------------------------------------------------------
+
+//======================================================
+//you can delete this if u want.....
+  void showreject(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return RejectWarrenty();
+        });
+  }
+//=======================================================
+
+//------------------------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
     final dashboardProvider = context.watch<DashboardMenuProvider>();
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 1440,
-            maxHeight: 1080
-          ),
+          constraints: BoxConstraints(maxWidth: 1440, maxHeight: 1080),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,6 +78,7 @@ class AdminOverviewScreen extends StatelessWidget {
                       ),
                       Spacer(),
                       ListTile(
+                          onTap: () => showLogout(context),
                           leading: SizedBox(
                               width: 24,
                               height: 24,
@@ -84,7 +107,8 @@ class AdminOverviewScreen extends StatelessWidget {
                       child: DashboardHeader(),
                     ),
                     Expanded(
-                      child: dashboardProvider.screens[dashboardProvider.selectedIndex],
+                      child: dashboardProvider
+                          .screens[dashboardProvider.selectedIndex],
                     ),
                   ],
                 ),
@@ -96,4 +120,3 @@ class AdminOverviewScreen extends StatelessWidget {
     );
   }
 }
-
