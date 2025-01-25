@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
+import '../../view_models/dashboard_menu_provider.dart';
 
 class DashboardBattarydataScreen extends StatelessWidget {
   const DashboardBattarydataScreen({super.key});
@@ -37,7 +38,6 @@ class DashboardBattarydataScreen extends StatelessWidget {
                         topLeft: Radius.circular(9),
                         topRight: Radius.circular(9),
                       ),
-
                       color:
                           Color(0xffF6F6FA), // Background color for the header
                     ),
@@ -51,54 +51,75 @@ class DashboardBattarydataScreen extends StatelessWidget {
                     ],
                   ),
                   // Dynamic Data Rows
-                  ...paginatedData.take(2).map((battery) {
+                  ...paginatedData
+                      .take(2)
+                      .toList()
+                      .asMap()
+                      .entries
+                      .map((entry) {
+                    int index = entry.key; // Get the index
+                    var battery = entry.value; // Get the battery data
+
                     return _buildDataRow([
                       battery["Product Name"] ?? '',
                       battery["Serial Number"] ?? '',
                       battery["Issue Date"] ?? '',
                       battery["Warranty Left"] ?? '',
-                      battery["Status"] ?? '',
+                      Row(
+                        children: [
+                          ClipOval(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color:  battery["Status"]== "Active" ? Colors.green : Colors.amberAccent,
+                              ),
+                              padding: const EdgeInsets.all(4.0), // Add padding if needed
+
+                            ),
+                          ),
+                          SizedBox(width: 8.0),  // To add some space between the icon and text
+                          Text(
+                            battery["Status"] ?? '',
+                            style: TextStyle(fontSize: 16),  // Customize the text style if needed
+                          ),
+                        ],
+                      ),
+
+
                       Row(
                         children: [
                           GestureDetector(
                             onTap: () {
-                              // Add view functionality here
+                              // Use the index here
+                              allWarrantyProvider.setBattery(index);
+                              Provider.of<DashboardMenuProvider>(context, listen: false)
+                                  .setSelectedIndex(6);
                             },
                             child: Container(
                               padding: const EdgeInsets.all(8.0),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                    8.0), // Rounded corners
-                                color:
-                                    const Color(0xffF6F8FA), // Background color
+                                borderRadius: BorderRadius.circular(8.0),
+                                color: const Color(0xffF6F8FA),
                               ),
                               child: Icon(
                                 Icons.visibility_outlined,
-                                color: const Color(0xFF4A4C56), // Icon color
-                                size: 20.0, // Icon size
+                                color: const Color(0xFF4A4C56),
+                                size: 20.0,
                               ),
                             ),
                           ),
-                          SizedBox(
-                            width: 10,
-                          ),
+                          SizedBox(width: 8.w),
                           GestureDetector(
                             onTap: () {
-                              // Add view functionality here
+                              // Use the index here
+                              allWarrantyProvider.deleteBattery(index);
                             },
                             child: Container(
-                              padding: const EdgeInsets.all(8.0),
+                              padding: const EdgeInsets.symmetric(horizontal: 7.0,vertical: 9),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                    8.0), // Rounded corners
-                                color:
-                                    const Color(0xffF6F8FA), // Background color
+                                borderRadius: BorderRadius.circular(8.0),
+                                color: const Color(0xffF6F8FA),
                               ),
-                              child: Icon(
-                                Icons.delete_forever,
-                                color: Colors.red, // Icon color
-                                size: 20.0, // Icon size
-                              ),
+                              child: Image.asset('assets/icons/delete.png',width: 18.w,height: 22.h,),
                             ),
                           ),
                         ],
@@ -108,13 +129,16 @@ class DashboardBattarydataScreen extends StatelessWidget {
                 ],
               ),
               // Pagination controls
+
               Transform.translate(
                 offset: Offset(0, 12),
                 child: Align(
                   alignment: Alignment.bottomRight,
                   child: GestureDetector(
                     onTap: () {
-                      allWarrantyProvider.viewAllPress();
+                      Provider.of<DashboardMenuProvider>(context, listen: false)
+                          .setSelectedIndex(2);
+                      // userProfileProvider.viewAllPress();
                     },
                     child: Text(
                       "view all",

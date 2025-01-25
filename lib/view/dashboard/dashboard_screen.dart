@@ -20,11 +20,7 @@ class DashboardScreen extends StatelessWidget {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
     final userProfileProvider = context.watch<UserProfileProvider>();
 
-     if(userProfileProvider.pressViewAll){
-      return UserProfileScreen();
-    }if(allWarrantyProvider.pressViewAll){
-       return AllWarrantyScreen();
-    }else{
+
        return          Scaffold(
          backgroundColor: Color(0xffF4F4F4),
          body: Padding(
@@ -48,6 +44,8 @@ class DashboardScreen extends StatelessWidget {
                            fontSize: 20.sp,
                            color: Color(0xff070707),
                            fontWeight: FontWeight.w800))),
+               SizedBox(height: 18.h,),
+
                Container(
                  width: double.infinity,
                  height: 250,
@@ -70,6 +68,7 @@ class DashboardScreen extends StatelessWidget {
                            fontSize: 20.sp,
                            color: Color(0xff070707),
                            fontWeight: FontWeight.w800))),
+               SizedBox(height: 18.h,),
                Container(
                  width: double.infinity,
                  height: 250,
@@ -85,6 +84,5 @@ class DashboardScreen extends StatelessWidget {
        );
     }
 
-
   }
-}
+

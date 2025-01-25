@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
 
 class DashboardUserdataScreen extends StatelessWidget {
@@ -47,12 +48,24 @@ class DashboardUserdataScreen extends StatelessWidget {
                   ],
                 ),
                 // Dynamic Data Rows
-                ...paginatedData.take(2).map((user) {
+
+                ...paginatedData
+                    .take(2)  // Limit the number of entries to 2
+                    .toList()
+                    .asMap()
+                    .entries
+                    .map((entry) {
+                  int index = entry.key; // Get the index
+                  var user = entry.value; // Get the user data
+
                   final batteries = user['battary'] as List;
-                  final activeBatteries =
-                      batteries.where((b) => b['Status'] == 'Active').length;
-                  final inactiveBatteries =
-                      batteries.where((b) => b['Status'] != 'Active').length;
+                  final activeBatteries = batteries
+                      .where((b) => b['Status'] == 'Active')
+                      .length;
+                  final inactiveBatteries = batteries
+                      .where((b) => b['Status'] != 'Active')
+                      .length;
+
                   return _buildDataRow([
                     user["name"] ?? '',
                     user["email"] ?? '',
@@ -62,16 +75,15 @@ class DashboardUserdataScreen extends StatelessWidget {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            // Add view functionality here
+                            userProfileProvider.fetchSingleUserData(index);
+                            Provider.of<DashboardMenuProvider>(context, listen: false)
+                                .setSelectedIndex(5);
                           },
                           child: Container(
                             padding: const EdgeInsets.all(8.0),
                             decoration: BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.circular(8.0), // Rounded corners
-                              color:
-                                  const Color(0xffF1F1F1), // Background color
-
+                              borderRadius: BorderRadius.circular(8.0), // Rounded corners
+                              color: const Color(0xffF6F8FA), // Background color
                             ),
                             child: Icon(
                               Icons.visibility_outlined,
@@ -83,7 +95,8 @@ class DashboardUserdataScreen extends StatelessWidget {
                       ],
                     ),
                   ]);
-                }),
+                }).toList()
+
               ],
             ),
             // Pagination controls
@@ -93,7 +106,9 @@ class DashboardUserdataScreen extends StatelessWidget {
                 alignment: Alignment.bottomRight,
                 child: GestureDetector(
                   onTap: () {
-                    userProfileProvider.viewAllPress();
+                    Provider.of<DashboardMenuProvider>(context, listen: false)
+                        .setSelectedIndex(1);
+                   // userProfileProvider.viewAllPress();
                   },
                   child: Text(
                     "view all",
