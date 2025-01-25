@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
+import '../../view_models/dashboard_menu_provider.dart';
 
 class AllWarrantyScreen extends StatelessWidget {
   const AllWarrantyScreen({super.key});
@@ -235,59 +236,85 @@ class AllWarrantyScreen extends StatelessWidget {
                         ],
                       ),
                       // Dynamic Data Rows
-                      ...paginatedData.map((battery) {
+                      ...paginatedData.asMap().entries.map((entry) {
+                        int index = entry.key; // Get the index
+                        var battery = entry.value; // Get the battery data
+
                         return _buildDataRow([
                           battery["Product Name"] ?? '',
                           battery["Serial Number"] ?? '',
                           battery["Issue Date"] ?? '',
                           battery["Warranty Left"] ?? '',
-                          battery["Status"] ?? '',
+                          Row(
+                            children: [
+                              ClipOval(
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: battery["Status"] == "Active"
+                                        ? Colors.green
+                                        : Colors.amberAccent,
+                                  ),
+                                  padding: const EdgeInsets.all(
+                                      4.0), // Add padding if needed
+                                ),
+                              ),
+                              SizedBox(
+                                  width:
+                                      8.0), // To add some space between the icon and text
+                              Text(
+                                battery["Status"] ?? '',
+                                style: TextStyle(
+                                    fontSize:
+                                        16), // Customize the text style if needed
+                              ),
+                            ],
+                          ),
                           Row(
                             children: [
                               GestureDetector(
                                 onTap: () {
-                                  allWarrantyProvider.toggleDetailsShow();
+                                 allWarrantyProvider.setBattery(index);
+                                  Provider.of<DashboardMenuProvider>(context,
+                                          listen: false)
+                                      .setSelectedIndex(6);
                                 },
                                 child: Container(
                                   padding: const EdgeInsets.all(8.0),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        8.0), // Rounded corners
-                                    color:
-                                    const Color(0xffF6F8FA), // Background color
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    color: const Color(0xffF6F8FA),
                                   ),
                                   child: Icon(
                                     Icons.visibility_outlined,
-                                    color: const Color(0xFF4A4C56), // Icon color
-                                    size: 20.0, // Icon size
+                                    color: const Color(0xFF4A4C56),
+                                    size: 20.0,
                                   ),
                                 ),
                               ),
-                              SizedBox(width: 8.w,),
+                              SizedBox(width: 8.w),
                               GestureDetector(
                                 onTap: () {
-                                  allWarrantyProvider.toggleDetailsShow();
+                                  // Use the index here
+                                  allWarrantyProvider.deleteBattery(index);
                                 },
                                 child: Container(
-                                  padding: const EdgeInsets.all(8.0),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 7.0, vertical: 9),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        8.0), // Rounded corners
-                                    color:
-                                    const Color(0xffF6F8FA), // Background color
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    color: const Color(0xffF6F8FA),
                                   ),
-                                  child: Icon(
-                                    Icons.delete_forever,
-                                    color:  Colors.red, // Icon color
-                                    size: 20.0, // Icon size
+                                  child: Image.asset(
+                                    'assets/icons/delete.png',
+                                    width: 18.w,
+                                    height: 22.h,
                                   ),
                                 ),
                               ),
-
                             ],
                           ),
                         ]);
-                      }).toList(),
+                      }),
                     ],
                   ),
                   // Pagination controls
@@ -331,7 +358,10 @@ class AllWarrantyScreen extends StatelessWidget {
                             SizedBox(width: 10),
                             DropdownButton<int>(
                               value: allWarrantyProvider.itemsPerPage,
-                              items: [5, 8, 10, 20]
+                              items: [
+                                5,
+                                8,
+                              ]
                                   .map((e) => DropdownMenuItem<int>(
                                         value: e,
                                         child: Text("Show ${e.toString()}"),

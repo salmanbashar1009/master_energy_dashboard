@@ -86,16 +86,14 @@ class AllWarrantyProvider extends ChangeNotifier {
       "Status": "Active",
       "Action": "Renew",
     },
-
   ];
 //view all battery
 
-  bool _isbackbuttonShow =false;
+  bool _isbackbuttonShow = false;
   bool get isbackbuttonShow => _isbackbuttonShow;
   bool _pressViewAll = false;
   bool get pressViewAll => _pressViewAll;
   void viewAllPress() {
-
     _pressViewAll = !_pressViewAll;
     _isbackbuttonShow = !_isbackbuttonShow;
     notifyListeners();
@@ -107,7 +105,7 @@ class AllWarrantyProvider extends ChangeNotifier {
   int _itemsPerPage = 8;
 
   // Getters
-  List<Map<String, dynamic>> get battaryData => _battaryData;
+  //List<Map<String, dynamic>> get battaryData => _battaryData;
   int get currentPage => _currentPage;
   int get itemsPerPage => _itemsPerPage;
   int get totalPages => (_battaryData.length / _itemsPerPage).ceil();
@@ -136,23 +134,25 @@ class AllWarrantyProvider extends ChangeNotifier {
         .take(_itemsPerPage)
         .toList();
   }
+
   List<Map<String, dynamic>> get batteryData {
     if (_productName.isEmpty) {
       return paginatedData;
     } else {
       return paginatedData
           .where((battery) =>
-      battery["Product Name"]
-          .toString()
-          .toLowerCase()
-          .contains(_productName.toLowerCase()) &&
-          battery["Serial Number"]
-              .toString()
-              .toLowerCase()
-              .contains(_productSerial.toLowerCase()))
+              battery["Product Name"]
+                  .toString()
+                  .toLowerCase()
+                  .contains(_productName.toLowerCase()) &&
+              battery["Serial Number"]
+                  .toString()
+                  .toLowerCase()
+                  .contains(_productSerial.toLowerCase()))
           .toList(); // Convert the result to a list
     }
   }
+
   //total active battary
   int _allActiveBatteries = 0;
 
@@ -204,7 +204,6 @@ class AllWarrantyProvider extends ChangeNotifier {
   // clear input field
 
   //List<Map<String, dynamic>> get battaryData => _battaryData;
-
 
   void addNotification(Map<String, dynamic> notification) {
     _battaryData.add(notification);

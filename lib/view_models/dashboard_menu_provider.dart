@@ -9,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import '../view/UserProfile/user_profile_screen.dart';
 import '../view/temp_tabbar/table_screen.dart';
 import '../view/warranty_management/all_warranty_screen.dart';
+import '../view/warranty_management/warranty_detail_screen.dart';
 import '../view/warranty_management/warranty_managment_screen.dart';
 import 'all_warranty_provider.dart';
 
@@ -26,9 +27,11 @@ class DashboardMenuProvider with ChangeNotifier {
     //DataTableExample(),
     UserProfileScreen(),
     WarrantyManagementScreen(),
+   // UserDetailsScreen(),
     NotificationScreen(),
     AdminProfileScreen(),
-    UserDetailsScreen()
+    UserDetailsScreen(),
+    WarrantyDetailScreen(),
   ];
 
 

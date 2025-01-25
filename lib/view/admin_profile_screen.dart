@@ -17,7 +17,7 @@ class AdminProfileScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            Text("Notifications"),
+            Text("Profile"),
             SizedBox(
               height: 18.h,
             ),

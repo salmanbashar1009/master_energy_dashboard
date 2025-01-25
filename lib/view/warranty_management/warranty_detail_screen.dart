@@ -17,37 +17,7 @@ class WarrantyDetailScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.topLeft,
-            child: Row(
-              children: [
-               GestureDetector(
 
-                      onTap:() {
-                        allWarrantyProvider.toggleDetailsShow();
-                      } ,
-                      child: Icon(Icons.arrow_back_ios, color: Colors.black,size: 14.sp,)),
-
-                SizedBox(width: 6.w,),
-                RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                        text: "Warranty Management ",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14.sp,
-                            color: Color(0xffA5A5AB),
-                            fontWeight: FontWeight.w600),
-                      ),
-                      TextSpan(
-                          text: "/ Warranty Details",
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14.sp,
-                            color: Color(0xff1D1F2C),
-                          ))
-                    ])),
-              ],
-            ),
-          ),
           SizedBox(height: 36.h,),
           Align(
             alignment: Alignment.topLeft,
