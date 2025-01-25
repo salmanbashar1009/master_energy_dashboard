@@ -147,6 +147,14 @@ class MyApp extends StatelessWidget {
                   ),
                 ),
                 home: LoginScreen(),
+
+                //  Warrantyclaim(
+                //     battaryImg: "assets/images/battery.png",
+                //     title: "hello",
+                //     srlNum: "jd-fsd-56",
+                //     date: "19 jan",
+                //     dateLefts: "3 days",
+                //     warrenty_starts: 20),
               );
             }));
   }
