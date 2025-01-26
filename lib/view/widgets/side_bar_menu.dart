@@ -26,15 +26,18 @@ class SideBarMenu extends StatelessWidget {
 
             return GestureDetector(
                 onTap: () {
+
+
+
                   if(menuItems[index].title == 'User Management'){
-                    userProfileProvider.setUserManagementSelect(true);
+                    //userProfileProvider.setUserManagementSelect(true);
                   }else{
-                    userProfileProvider.setUserManagementSelect(false);
+                   // userProfileProvider.setUserManagementSelect(false);
                   }
                   menuProvider.setSelectedIndex(index);
                 },
               child: Container(
-                width: 297,
+                width: 200,
                   height: 56,
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(

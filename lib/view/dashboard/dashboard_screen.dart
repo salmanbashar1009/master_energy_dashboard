@@ -1,5 +1,5 @@
 import 'package:battary_warranty_dashboard/view/dashboard/widget/user_count_widget.dart';
-import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_screen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +7,10 @@ import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/user_profile_provider.dart';
 import '../UserProfile/user_profile_screen.dart';
+
+import '../warranty_management/all_warranty_screen.dart';
+import 'dashboard_battarydata_screen.dart';
+import 'dashboard_userdata_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -16,191 +20,69 @@ class DashboardScreen extends StatelessWidget {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
     final userProfileProvider = context.watch<UserProfileProvider>();
 
-    return userProfileProvider.pressViewALl ?UserProfileScreen():Scaffold(
-      backgroundColor: Color(0xffF6F7F8),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 20.h,
-            ),
-            UserCountWidget(),
-            SizedBox(
-              height: 20,
-            ),
-            Expanded(child: UserProfileScreen()),
-            SizedBox(
-              height: 32.h,
-            ),
-            Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  "Warranty Management",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 20.sp,
-                    color: Color(0xff070707),
-                    fontWeight: FontWeight.w800
-                ) )),
-            Transform.translate(
-              offset: Offset(-1, 0),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: 16.h,
-                ),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    color: const Color(0xffE9E9EA),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          "Product Name",
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "Serial Number",
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "Warranty Left",
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "Status",
-                          textAlign: TextAlign.right,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "Action",
-                          textAlign: TextAlign.right,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-                child: ListView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: 5,
-                    itemBuilder: (context, index) {
-                      final battery = allWarrantyProvider.batteryData[index];
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: 6.h),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 16.h),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            border: Border(
-                              bottom: BorderSide(
-                                color: Colors.grey.withOpacity(0.3),
-                                width: 1.w,
-                              ),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  battery["Product Name"] ?? "N/A",
-                                  textAlign: TextAlign
-                                      .left, // or TextAlign.left, TextAlign.right, etc.
-                                ),
-                              ),
-                              Expanded(
-                                child: Text(
-                                  battery["Serial Number"] ?? "N/A",
-                                  textAlign: TextAlign.left,
-                                ),
-                              ),
-                              Expanded(
-                                child: Text(
-                                  "${battery["Warranty Left"]} months",
-                                  textAlign: TextAlign.left,
-                                ),
-                              ),
-                              Expanded(
-                                child: Row(
-                                  children: [
-                                    ClipOval(
-                                      child: Container(
-                                        height: 6,
-                                        width: 6,
-                                        decoration: BoxDecoration(
-                                          color: battery["Status"] == "Active"
-                                              ? Colors.green
-                                              : Colors.red,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: 7),
-                                    Text(
-                                      battery["Status"] ?? "N/A",
-                                      textAlign: TextAlign.left,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      allWarrantyProvider.toggleDetailsShow();
-                                      allWarrantyProvider.setBattery(index);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xffE9E9EA),
-                                        borderRadius:
-                                            BorderRadius.circular(12.r),
-                                      ),
-                                      child:
-                                          Icon(Icons.remove_red_eye, size: 15),
-                                    ),
-                                  ),
-                                  SizedBox(width: 5),
-                                  GestureDetector(
-                                    onTap: () {
-                                      allWarrantyProvider.deleteBattery(index);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xffE9E9EA),
-                                        borderRadius:
-                                            BorderRadius.circular(8.r),
-                                      ),
-                                      child: Icon(Icons.delete,
-                                          color: Colors.red, size: 15),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    })),
-          ],
-        ),
-      ),
-    );
+
+       return          Scaffold(
+         backgroundColor: Color(0xffF4F4F4),
+         body: Padding(
+           padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+           child: Column(
+             children: [
+               SizedBox(
+                 height: 20.h,
+               ),
+               UserCountWidget(),
+               SizedBox(
+                 height: 20,
+               ),
+               Align(
+                   alignment: Alignment.topLeft,
+                   child: Text("User Management",
+                       style: Theme.of(context)
+                           .textTheme
+                           .bodySmall
+                           ?.copyWith(
+                           fontSize: 20.sp,
+                           color: Color(0xff070707),
+                           fontWeight: FontWeight.w800))),
+               SizedBox(height: 18.h,),
+
+               Container(
+                 width: double.infinity,
+                 height: 250,
+                 padding: EdgeInsets.all(16),
+                 decoration: BoxDecoration(
+                     color: CupertinoColors.white,
+                     borderRadius: BorderRadius.circular(20)),
+                 child: DashboardUserdataScreen(),
+               ),
+               SizedBox(
+                 height: 32.h,
+               ),
+               Align(
+                   alignment: Alignment.topLeft,
+                   child: Text("Warranty Management",
+                       style: Theme.of(context)
+                           .textTheme
+                           .bodySmall
+                           ?.copyWith(
+                           fontSize: 20.sp,
+                           color: Color(0xff070707),
+                           fontWeight: FontWeight.w800))),
+               SizedBox(height: 18.h,),
+               Container(
+                 width: double.infinity,
+                 height: 250,
+                 padding: EdgeInsets.all(16),
+                 decoration: BoxDecoration(
+                     color: CupertinoColors.white,
+                     borderRadius: BorderRadius.circular(20)),
+                 child: DashboardBattarydataScreen(),
+               ),
+             ],
+           ),
+         ),
+       );
+    }
+
   }
-}
+

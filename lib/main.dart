@@ -4,6 +4,7 @@ import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/home_screen_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
@@ -34,13 +35,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
    // final demoDeviceHeight = MediaQuery.of(context).size.height;
-    final demoDeviceWidth = MediaQuery.of(context).size.width;
-    if(demoDeviceWidth < 600){
-      deviceWidth = 375.0;
-    }
-    else{
-      deviceWidth = 1440.0;
-    }
+   //  final demoDeviceWidth = MediaQuery.of(context).size.width;
+   //  if(demoDeviceWidth < 600){
+   //    deviceWidth = 375.0;
+   //  }
+   //  else{
+   //    deviceWidth = 1440.0;
+   //  }
 
     return MultiProvider(
       providers: [
@@ -60,6 +61,9 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<UserProfileProvider>(
           create: (_) => UserProfileProvider(),
+        ),
+        ChangeNotifierProvider<LoginProvider>(
+          create: (_) => LoginProvider(),
         ),
       ],
       child: ScreenUtilInit(
