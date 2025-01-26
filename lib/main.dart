@@ -1,6 +1,20 @@
+import 'package:battary_warranty_dashboard/Utils/route_name.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/user_profile_screen.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/widgets/product_info.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/widgets/user_info_tile.dart';
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
+import 'package:battary_warranty_dashboard/view/admin_profile_screen.dart';
+import 'package:battary_warranty_dashboard/view/dashboard/dashboard_battarydata_screen.dart';
+import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
+import 'package:battary_warranty_dashboard/view/dashboard/dashboard_userdata_screen.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view/logout/logout.dart';
+import 'package:battary_warranty_dashboard/view/notification_screen.dart';
+import 'package:battary_warranty_dashboard/view/temp_tabbar/table_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/warranty_managment_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
@@ -146,8 +160,39 @@ class MyApp extends StatelessWidget {
                       color: Colors.black),
                 ),
               ),
+
+              initialRoute: '/',
+              routes: {
+                '/': (context) => LoginScreen(),
+                '/${RouteName.AdminOverviewScreen}': (context) =>
+                    AdminOverviewScreen(),
+                '/${RouteName.AdminProfileScreen}': (context) =>
+                    AdminProfileScreen(),
+                '/${RouteName.AllWarrantyScreen} }': (context) =>
+                    AllWarrantyScreen(),
+                '/${RouteName.DashboardBattarydataScreen}': (context) =>
+                    DashboardBattarydataScreen(),
+                '/${RouteName.DashboardScreen}': (context) => DashboardScreen(),
+                '/${RouteName.DashboardUserdataScreen}': (context) =>
+                    DashboardUserdataScreen(),
+                '/${RouteName.DataTableExample}': (context) =>
+                    DataTableExample(),
+                '/${RouteName.NotificationScreen}': (context) =>
+                    NotificationScreen(),
+                '/${RouteName.UserDetailsScreen}': (context) =>
+                    UserDetailsScreen(),
+                '/${RouteName.UserInfoTile}': (context) => UserInfoTile(),
+                '/${RouteName.UserProfileScreen}': (context) =>
+                    UserProfileScreen(),
+                '/${RouteName.WarrantyDetailScreen}': (context) =>
+                    WarrantyDetailScreen(),
+                '/${RouteName.WarrantyManagementScreen}': (context) =>
+                    WarrantyManagementScreen(),
+              },
+
               // home: AdminOverviewScreen(),
-              home: LoginScreen(),
+              // home:
+              // LoginScreen(),
               // home: Logout(),
             );
           }),

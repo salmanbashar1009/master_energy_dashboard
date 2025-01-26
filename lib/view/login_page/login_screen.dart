@@ -228,25 +228,30 @@ class _LoginScreenState extends State<LoginScreen> {
                                                 builder: (context) =>
                                                     AdminOverviewScreen()),
                                           );
+                                        } else {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(SnackBar(
+                                            content: Text(
+                                              "Login Failed!",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                    color: Colors.white,
+                                                  ),
+                                            ),
+                                            backgroundColor: Colors.red,
+                                            behavior: SnackBarBehavior.floating,
+                                            margin: const EdgeInsets.symmetric(
+                                                horizontal: 20, vertical: 20),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            duration:
+                                                Duration(milliseconds: 1500),
+                                          ));
                                         }
-                                        else{
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(content: Text("Login Failed!",
-                                                style: Theme.of(context).textTheme.bodyMedium?.
-                                                copyWith(color: Colors.white,),),
-                                                backgroundColor: Colors.red,
-                                                behavior: SnackBarBehavior.floating,
-                                                margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(8),
-
-                                                ),
-
-                                                duration: Duration(milliseconds: 1500),
-                                              )
-                                          );
-                                        }
-
                                       },
                                 child: Container(
                                   height: 60.h,
