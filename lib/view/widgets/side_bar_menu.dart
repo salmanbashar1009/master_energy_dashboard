@@ -57,6 +57,9 @@ class SideBarMenu extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 4.0),
                         child: Text(
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: true,
+                          maxLines: 2,
                           menuItems[index].title,
                           style: TextStyle(
                             fontSize: 14,
