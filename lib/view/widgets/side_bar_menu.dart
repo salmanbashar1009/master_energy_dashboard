@@ -34,7 +34,7 @@ class SideBarMenu extends StatelessWidget {
                 menuProvider.setSelectedIndex(index);
               },
               child: Container(
-                  width: 297,
+                  width: 200,
                   height: 56,
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(

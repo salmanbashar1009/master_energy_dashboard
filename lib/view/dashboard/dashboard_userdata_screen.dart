@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import '../../view_models/user_profile_provider.dart';
+
+class DashboardUserdataScreen extends StatelessWidget {
+  DashboardUserdataScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final userProfileProvider = context.watch<UserProfileProvider>();
+    final currentPage = userProfileProvider.currentPage;
+    final totalPages = userProfileProvider.totalPages;
+    final paginatedData = userProfileProvider.paginatedData;
+
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(1.0),
+        child: Column(
+          children: [
+            // Table with rows
+            Table(
+              columnWidths: const <int, TableColumnWidth>{
+                0: FlexColumnWidth(1),
+                1: FlexColumnWidth(2),
+                2: FlexColumnWidth(2),
+                3: FlexColumnWidth(1),
+                4: FlexColumnWidth(1),
+                5: FlexColumnWidth(1),
+              },
+              children: [
+                // Table Header Row
+                TableRow(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(9),
+                      topRight: Radius.circular(9),
+                    ),
+                    color: Color(0xffF6F6FA),
+                  ),
+                  children: [
+                    _buildHeaderCell('User Name'),
+                    _buildHeaderCell('E-Mail'),
+                    _buildHeaderCell('Active battery'),
+                    _buildHeaderCell('Warranty left'),
+                    _buildHeaderCell('Action'),
+                  ],
+                ),
+                // Dynamic Data Rows
+                ...paginatedData.take(2).map((user) {
+                  final batteries = user['battary'] as List;
+                  final activeBatteries =
+                      batteries.where((b) => b['Status'] == 'Active').length;
+                  final inactiveBatteries =
+                      batteries.where((b) => b['Status'] != 'Active').length;
+                  return _buildDataRow([
+                    user["name"] ?? '',
+                    user["email"] ?? '',
+                    "$activeBatteries", // Active battery count
+                    "${user['battary'].length}", // Total batteries (for warranty left)
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            // Add view functionality here
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(8.0),
+                            decoration: BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.circular(8.0), // Rounded corners
+                              color:
+                                  const Color(0xffF1F1F1), // Background color
+
+                            ),
+                            child: Icon(
+                              Icons.visibility_outlined,
+                              color: const Color(0xFF4A4C56), // Icon color
+                              size: 20.0, // Icon size
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ]);
+                }),
+              ],
+            ),
+            // Pagination controls
+            Transform.translate(
+              offset: Offset(0, 12),
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: GestureDetector(
+                  onTap: () {
+                    userProfileProvider.viewAllPress();
+                  },
+                  child: Text(
+                    "view all",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: 12.sp,
+                        color: Color(0xff777980),
+                        decoration: TextDecoration.underline),
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Header cell widget
+  Widget _buildHeaderCell(String text) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12.sp,
+          color: Color(0xff1D1F2C),
+          fontWeight: FontWeight.bold,
+        ),
+        textAlign: TextAlign.left,
+      ),
+    );
+  }
+
+  // Build data row
+  TableRow _buildDataRow(List<dynamic> cells) {
+    return TableRow(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Colors.grey, width: 1),
+        ),
+      ),
+      children: cells.map((cell) {
+        if (cell is Row) {
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: cell,
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: Color(0xff1D1F2C),
+            ),
+            cell,
+            textAlign: TextAlign.left,
+          ),
+        );
+      }).toList(),
+    );
+  }
+}

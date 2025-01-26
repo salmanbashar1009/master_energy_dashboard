@@ -1,5 +1,3 @@
-import 'package:battary_warranty_dashboard/view/UserProfile/widgets/body_header.dart';
-import 'package:battary_warranty_dashboard/view/UserProfile/widgets/product_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,190 +5,292 @@ import 'package:provider/provider.dart';
 import '../../view_models/user_profile_provider.dart';
 
 class UserProfileScreen extends StatelessWidget {
-  const UserProfileScreen({super.key});
+  UserProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final userProfileProvider = context.watch<UserProfileProvider>();
-    final totalPages = userProfileProvider.totalPages;
-    final totalItems = userProfileProvider.totalItems;
     final currentPage = userProfileProvider.currentPage;
+    final totalPages = userProfileProvider.totalPages;
     final paginatedData = userProfileProvider.paginatedData;
 
     return Scaffold(
-      body: Column(
-        children: [
-          // Header Row
-          Align(
-              alignment: Alignment.bottomLeft,
-              child: Text(
-                'User Management',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 20.sp,
-                    color: Color(0xff070707),
-                    fontWeight: FontWeight.w800),
-              )),
+      backgroundColor: Color(0xffF4F4F4),
+      body: Padding(
+        padding: const EdgeInsets.all(1.0),
+        child: Column(
+          children: [
+            SizedBox(
+              height: 20,
+            ),
 
-          SingleChildScrollView(
-            child: Container(
-              width: double.infinity,
-              height: 600,
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
-              child: Column(
-                children: [
-                  ProductDetailsHeader(
-                      text1: "User Name",
-                      widget: Text("Action"),
-                      text2: "E-mail",
-                      text3: "Active Batteries",
-                      text4: "Warranty Left"),
-                  Expanded(
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: userProfileProvider.paginatedData.length,
-                      itemBuilder: (context, index) {
-                        final user = paginatedData[index];
-                        final batteries = user['battary'] as List;
-                        final activeBatteries = batteries
-                            .where((b) => b['Status'] == 'Active')
-                            .length;
-                        final inactiveBatteries = batteries
-                            .where((b) => b['Status'] != 'Active')
-                            .length;
-                        return ProductDetails(
-                            text1: user['name'],
-                            text2: user['email'],
-                            text3: "$activeBatteries",
-                            text4: "$inactiveBatteries",
-                            icon1: Icons.visibility_outlined,
-                            iconColor1: Color(0xFF4A4C56),
-                            icon2: Icons.delete_forever_outlined,
-                            iconColor2: Color(0xFFEB3D4D), onTapView: () {  }, onTapDelete: () {  },);
-                      },
+            userProfileProvider.isbackbuttonShow
+                ? Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Row(
+                        children: [
+                          GestureDetector(
+                              onTap: () {
+                                userProfileProvider.viewAllPress();
+                              },
+                              child: Icon(
+                                Icons.arrow_back_ios,
+                                color: Colors.black,
+                                size: 14.sp,
+                              )),
+                          SizedBox(
+                            width: 6.w,
+                          ),
+                          RichText(
+                              text: TextSpan(children: [
+                            TextSpan(
+                              text: "All users ",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: 14.sp,
+                                      color: Color(0xffA5A5AB),
+                                      fontWeight: FontWeight.w600),
+                            ),
+                          ])),
+                        ],
+                      ),
+
                     ),
                   )
+                : Text(""),
+            SizedBox(
+              height: 36.h,
+            ),
+
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 30.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("User Management",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 20.sp,
+                          color: Color(0xff070707),
+                          fontWeight: FontWeight.w800)),
+                  GestureDetector(
+                    onTap: () {
+                      //allWarrantyProvider.toggleFilter();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(99),
+                        color: const Color(0xffFFFFFF),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            'assets/icons/filter.png',
+                            height: 13,
+                            width: 13,
+                          ),
+                          SizedBox(width: 6.w),
+                          Text("Filters")
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
-          ),
+            // Table with rows
+            Padding(
+              padding: EdgeInsets.all(32),
+              child: Container(
+                width: double.infinity,
+                //height: 250,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                    color: CupertinoColors.white,
+                    borderRadius: BorderRadius.circular(20)),
 
-          // Pagination Controls
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Page navigation buttons
-                Row(
+                child: Column(
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.black12)),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back_ios,
-                          size: 9,
-                        ),
-                        onPressed: currentPage > 1
-                            ? () {
-                                userProfileProvider
-                                    .setCurrentPage(currentPage - 1);
-                              }
-                            : null,
-                      ),
-                    ),
-                    for (int i = 1; i <= totalPages; i++)
-                      GestureDetector(
-                        onTap: () {
-                          userProfileProvider.setCurrentPage(i);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          decoration: BoxDecoration(
-                            color: currentPage == i
-                                ? Color(0xffF8F8F8)
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: Text(
-                            i.toString(),
-                            style: TextStyle(
-                              color: currentPage == i
-                                  ? Colors.black
-                                  : Colors.black,
-                            ),
-                          ),
-                        ),
-                      ),
-                    Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.black12)),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_forward_ios,
-                          size: 9,
-                        ),
-                        onPressed: currentPage < totalPages
-                            ? () {
-                                userProfileProvider
-                                    .setCurrentPage(currentPage + 1);
-                              }
-                            : null,
-                      ),
-                    ),
-                  ],
-                ),
-
-                // Showing range of items
-
-                // Items per page dropdown
-                Row(
-                  children: [
-                    Text(
-                      "Showing ${(currentPage - 1) * userProfileProvider.itemsPerPage + 1} to ${((currentPage) * userProfileProvider.itemsPerPage).clamp(0, totalItems)} of $totalItems entries",
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: Color(0xff687588), fontSize: 12.sp),
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    DropdownButton<int>(
-                      value: userProfileProvider.itemsPerPage,
-                      items: [5, 8, 10, 20]
-                          .map((e) => DropdownMenuItem<int>(
-                                value: e,
-                                child: Text(
-                                  "Show ${e.toString()}",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                          color: Color(0xff111827),
-                                          fontSize: 12.sp),
-                                ),
-                              ))
-                          .toList(),
-                      onChanged: (value) {
-                        userProfileProvider.setItemsPerPage(value!);
+                    Table(
+                      columnWidths: const <int, TableColumnWidth>{
+                        0: FlexColumnWidth(1),
+                        1: FlexColumnWidth(2),
+                        2: FlexColumnWidth(2),
+                        3: FlexColumnWidth(1),
+                        4: FlexColumnWidth(1),
+                        5: FlexColumnWidth(1),
                       },
+                      children: [
+                        // Table Header Row
+                        TableRow(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(9),
+                              topRight: Radius.circular(9),
+                            ),
+                            color: Color(0xffF6F6FA),
+                          ),
+                          children: [
+                            _buildHeaderCell('User Name'),
+                            _buildHeaderCell('E-Mail'),
+                            _buildHeaderCell('Active battery'),
+                            _buildHeaderCell('Warranty left'),
+                            _buildHeaderCell('Action'),
+                          ],
+                        ),
+                        // Dynamic Data Rows
+                        ...paginatedData.map((user) {
+                          final batteries = user['battary'] as List;
+                          final activeBatteries = batteries
+                              .where((b) => b['Status'] == 'Active')
+                              .length;
+                          final inactiveBatteries = batteries
+                              .where((b) => b['Status'] != 'Active')
+                              .length;
+                          return _buildDataRow([
+                            user["name"] ?? '',
+                            user["email"] ?? '',
+                            "$activeBatteries", // Active battery count
+                            "${user['battary'].length}", // Total batteries (for warranty left)
+                            Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    // Add view functionality here
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8.0),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                          8.0), // Rounded corners
+                                      color:
+                                      const Color(0xffF6F8FA), // Background color
+                                    ),
+                                    child: Icon(
+                                      Icons.visibility_outlined,
+                                      color: const Color(0xFF4A4C56), // Icon color
+                                      size: 20.0, // Icon size
+                                    ),
+                                  ),
+                                ),
+
+                              ],
+                            ),
+                          ]);
+                        }).toList(),
+                      ],
                     ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Page navigation buttons
+                          Row(
+                            children: [
+                              IconButton(
+                                icon:
+                                    const Icon(Icons.arrow_back_ios, size: 16),
+                                onPressed: currentPage > 1
+                                    ? () {
+                                        userProfileProvider
+                                            .setCurrentPage(currentPage - 1);
+                                      }
+                                    : null,
+                              ),
+                              Text('Page $currentPage of $totalPages'),
+                              IconButton(
+                                icon: const Icon(Icons.arrow_forward_ios,
+                                    size: 16),
+                                onPressed: currentPage < totalPages
+                                    ? () {
+                                        userProfileProvider
+                                            .setCurrentPage(currentPage + 1);
+                                      }
+                                    : null,
+                              ),
+                            ],
+                          ),
+                          // Items per page dropdown
+                          Row(
+                            children: [
+                              Text(
+                                "Showing ${(currentPage - 1) * userProfileProvider.itemsPerPage + 1} to ${((currentPage) * userProfileProvider.itemsPerPage).clamp(0, userProfileProvider.totalItems)} of ${userProfileProvider.totalItems} entries",
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              SizedBox(width: 10),
+                              DropdownButton<int>(
+                                value: userProfileProvider.itemsPerPage,
+                                items: [5, 8, 10, 20]
+                                    .map((e) => DropdownMenuItem<int>(
+                                          value: e,
+                                          child: Text("Show ${e.toString()}"),
+                                        ))
+                                    .toList(),
+                                onChanged: (value) {
+                                  userProfileProvider.setItemsPerPage(value!);
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    )
                   ],
                 ),
-              ],
+              ),
             ),
-          )
-        ],
+
+            // Pagination controls
+          ],
+        ),
       ),
+    );
+  }
+
+  // Header cell widget
+  Widget _buildHeaderCell(String text) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12.sp,
+          color: Color(0xff1D1F2C),
+          fontWeight: FontWeight.bold,
+        ),
+        textAlign: TextAlign.left,
+      ),
+    );
+  }
+
+  // Build data row
+  TableRow _buildDataRow(List<dynamic> cells) {
+    return TableRow(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Colors.grey, width: 1),
+        ),
+      ),
+      children: cells.map((cell) {
+        if (cell is Row) {
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: cell,
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            cell,
+            textAlign: TextAlign.left,
+          ),
+        );
+      }).toList(),
     );
   }
 }

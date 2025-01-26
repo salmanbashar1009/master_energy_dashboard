@@ -33,13 +33,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final demoDeviceHeight = MediaQuery.of(context).size.height;
-    final demoDeviceWidth = MediaQuery.of(context).size.width;
-    if (demoDeviceWidth < 600) {
-      deviceWidth = 375.0;
-    } else {
-      deviceWidth = 1440.0;
-    }
+
+   // final demoDeviceHeight = MediaQuery.of(context).size.height;
+   //  final demoDeviceWidth = MediaQuery.of(context).size.width;
+   //  if(demoDeviceWidth < 600){
+   //    deviceWidth = 375.0;
+   //  }
+   //  else{
+   //    deviceWidth = 1440.0;
+   //  }
+
 
     return MultiProvider(
         providers: [
