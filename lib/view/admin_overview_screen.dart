@@ -46,8 +46,10 @@ class AdminOverviewScreen extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.only(left: 32, top: 32, right: 32),
-                child: SizedBox(
-                  width: 200.w,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 230
+                  ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
