@@ -43,6 +43,8 @@ dependencies:
   permission_handler: ^11.3.1
   image_picker: ^1.1.2
   connectivity_plus: ^6.1.2
+  hive_flutter: ^1.1.0
+  nuts_activity_indicator: ^1.0.0
 
 dev_dependencies:
   flutter_test:
@@ -88,6 +90,7 @@ flutter:
     - assets/icons/
     - assets/login/
     - assets/images/
+    - assets/splash_screen/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

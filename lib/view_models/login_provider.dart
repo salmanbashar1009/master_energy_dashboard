@@ -1,5 +1,7 @@
  import 'dart:developer';
+import 'package:battary_warranty_dashboard/Utils/local_storage_services/local_storage_services.dart';
 import 'package:battary_warranty_dashboard/Utils/utils.dart';
+import 'package:battary_warranty_dashboard/model/user_model.dart';
 import 'package:flutter/material.dart';
 import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
@@ -7,6 +9,14 @@ import '../view/widgets/side_bar_menu.dart';
 
 class LoginProvider extends ChangeNotifier {
   final GlobalKey<FormState> logInGlobalKey = GlobalKey<FormState>();
+
+  UserModel? _userData;
+  UserModel? get userData => _userData;
+
+  void setUserData(UserModel user){
+    _userData = user;
+    notifyListeners();
+  }
 
   bool _isObscuredPass = true;
 
@@ -80,7 +90,8 @@ class LoginProvider extends ChangeNotifier {
         String? token = response.responseData?['token'];
         debugPrint("\nToken : $token\n");
         debugPrint("\nRole of account : ${response.responseData["user"]["role"]}\n");
-        // Navigate if token is valid
+        _userData = UserModel.fromJson(response.responseData);
+        await HiveServices.saveToHive(boxName: "user", data: _userData);
           _isSuccessfullyLogin = true;
 
       } else {

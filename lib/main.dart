@@ -1,22 +1,26 @@
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view/logout/logout.dart';
+import 'package:battary_warranty_dashboard/view/splash_screen/splash_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/splash_screen_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Set device orientation to portrait
+  await Hive.initFlutter();
+  await Hive.openBox('user'); // Open the Hive box for login data
 
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
@@ -46,6 +50,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<LoginProvider>(
           create: (_) => LoginProvider(),
         ),
+        ChangeNotifierProxyProvider<LoginProvider, SplashScreenProvider>
+          (
+            create: (_)=> SplashScreenProvider(LoginProvider(),),
+            update: (_, loginProvider, splashScreenProvider) => SplashScreenProvider(loginProvider),),
         ChangeNotifierProvider<DashboardMenuProvider>(
           create: (_) => DashboardMenuProvider(),
         ),
@@ -143,11 +151,15 @@ class MyApp extends StatelessWidget {
                       fontSize: 10,
                       // height: 11.h,
                       fontWeight: FontWeight.normal,
-                      color: Colors.black),
+                      color: Colors.black,),
                 ),
               ),
-              // home: AdminOverviewScreen(),
-              home: LoginScreen(),
+              // home: AdminOverviewScreen()
+              // ,
+
+
+
+              home: SplashScreen(),
               // home: Logout(),
             );
           }),
