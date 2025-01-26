@@ -12,36 +12,33 @@ class WarrantyManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    return allWarrantyProvider.isDetailsShow ? WarrantyDetailScreen(): DefaultTabController(
+    return allWarrantyProvider.isDetailsShow
+        ? WarrantyDetailScreen()
+        : DefaultTabController(
       length: 3, // Number of tabs
-      child: Column(
-        children: [
-          SizedBox(height: 34.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 1.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  alignment: Alignment.topLeft,
-                  width: MediaQuery.of(context).size.width * 0.4,
-                  decoration: BoxDecoration(
-                    borderRadius:
-                    BorderRadius.circular(12.r), // Rounded corners
-
-                    color: const Color(0xffE9E9EA),
-                  ),
-                  child: Expanded(
+      child: Scaffold(
+        backgroundColor: Color(0xffF4F4F4),
+        body: Column(
+          children: [
+            SizedBox(height: 34.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 30.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 3, vertical: 5),
+                    alignment: Alignment.topLeft,
+                    width: MediaQuery.of(context).size.width * 0.27,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r), // Rounded corners
+                      color: const Color(0xffFFFFFF),
+                    ),
                     child: TabBar(
                       unselectedLabelColor: const Color(0xff070707),
                       dividerColor: Colors.transparent,
                       isScrollable: true,
-                      indicatorPadding: const EdgeInsets.symmetric(
-                        horizontal: -10,
-                        vertical: 3,
-                      ),
+                      indicatorPadding: const EdgeInsets.symmetric(horizontal: -10, vertical: 3),
                       indicator: BoxDecoration(
                         color: const Color(0xff382F2C),
                         borderRadius: BorderRadius.circular(8),
@@ -55,45 +52,43 @@ class WarrantyManagementScreen extends StatelessWidget {
                       tabAlignment: TabAlignment.start,
                     ),
                   ),
-                ),
-
-                GestureDetector(
-                  onTap: (){
-                    allWarrantyProvider.toggleFilter();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: Color(0xffE9E9EA)),
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          'assets/icons/filter.png',
-                          height: 13,
-                          width: 13,
-                        ),
-                        SizedBox(width: 6.w),
-                        Text("Filters")
-                      ],
+                  GestureDetector(
+                    onTap: () {
+                      allWarrantyProvider.toggleFilter();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(99),
+                        color: const Color(0xffFFFFFF),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            'assets/icons/filter.png',
+                            height: 13,
+                            width: 13,
+                          ),
+                          SizedBox(width: 6.w),
+                          Text("Filters")
+                        ],
+                      ),
                     ),
                   ),
-                ),
-
-              ],
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: TabBarView(
-              children: [
-                Center(
-                    child:AllWarrantyScreen()),
-                const Center(child: AllWarrantyScreen()),
-                const Center(child: AllWarrantyScreen()),
-              ],
+            Expanded(
+              child: TabBarView(
+                children: [
+                  Center(child: AllWarrantyScreen()),
+                  const Center(child: AllWarrantyScreen()),
+                  const Center(child: AllWarrantyScreen()),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
