@@ -26,35 +26,35 @@ class BodyHeader extends StatelessWidget {
               child: Text('Product Name',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
+                      color: Color(0xFF1D1F2C))),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 16),
               child: Text('Serial Number',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
+                      color: Color(0xFF1D1F2C))),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 16),
               child: Text('Issue Date',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
+                      color: Color(0xFF1D1F2C))),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 16),
               child: Text('Warranty Left',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
+                      color: Color(0xFF1D1F2C))),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 16),
               child: Text('Status',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87)),
+                      color: Color(0xFF1D1F2C))),
             ),
             Padding(
               padding: const EdgeInsets.only(left: 8.0,top: 16,bottom: 16,right: 16),
@@ -64,8 +64,9 @@ class BodyHeader extends StatelessWidget {
                   Text('Action',
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87)),
-                  Spacer()
+                          color: Color(0xFF1D1F2C))),
+                  Spacer(),
+                  Spacer(),
                 ],
               ),
             )

@@ -56,7 +56,8 @@ class UserInfoTile extends StatelessWidget {
                 style: Theme.of(context)
                     .textTheme
                     .bodyLarge!
-                    .copyWith(color: Color((0xFF1D1F2C))),
+                    .copyWith(
+                    color: Color((0xFF1D1F2C),)),
               ),
               SizedBox(
                 height: 12,

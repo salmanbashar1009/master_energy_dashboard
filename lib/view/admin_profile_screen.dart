@@ -93,7 +93,7 @@ class AdminProfileScreen extends StatelessWidget {
                               'Master Energy',
                               style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                                 fontWeight: FontWeight.w600,
-                                fontSize: 22.sp,
+                                fontSize: 22,
                                 color: Color((0xFF1D1F2C))
                               )
                             ),

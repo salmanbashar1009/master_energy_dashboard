@@ -25,7 +25,7 @@ class DashboardHeader extends StatelessWidget {
                 )),
         Spacer(),
         Container(
-            width: 250,
+            width: MediaQuery.of(context).size.width < 400 ? 180 : 250 ,
             height: 48,
             padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
             decoration: BoxDecoration(
@@ -33,12 +33,12 @@ class DashboardHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10)),
             child: Row(
               children: [
-                Image.asset(
+               MediaQuery.of(context).size.width > 375 ?  Image.asset(
                   "assets/images/search.png",
                   width: 18,
                   height: 18,
                   fit: BoxFit.contain,
-                ),
+                ) : SizedBox(),
                 Expanded(
                   child: TextFormField(
                       decoration: InputDecoration(
