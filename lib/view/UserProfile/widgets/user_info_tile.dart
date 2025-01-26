@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../view_models/user_profile_provider.dart';
 
 class UserInfoTile extends StatelessWidget {
   const UserInfoTile({
@@ -7,6 +10,8 @@ class UserInfoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final userProfileProvider = context.watch<UserProfileProvider>();
     return Container(
       width: double.infinity,
       height: 120,
@@ -47,7 +52,7 @@ class UserInfoTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Robert Fox',
+                '${userProfileProvider.singleUserData[0]['name']}',
                 style: Theme.of(context)
                     .textTheme
                     .bodyLarge!
@@ -68,7 +73,7 @@ class UserInfoTile extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                        text: "robert@example.com",
+                        text: '${userProfileProvider.singleUserData[0]['email']}',
                         style: Theme.of(context)
                             .textTheme
                             .bodyMedium
