@@ -9,4 +9,10 @@ class RouteName {
   static const AdminProfileScreen = "AdminProfileScreen";
   static const UserDetailsScreen = "UserDetailsScreen";
   static const WarrantyDetailScreen = "WarrantyDetailScreen";
+  static const AllWarrantyScreen = "AllWarrantyScreen";
+  static const AdminOverviewScreen = "AdminOverviewScreen";
+  static const DashboardUserdataScreen = "DashboardUserdataScreen";
+  static const DashboardBattarydataScreen = "DashboardBattarydataScreen";
+  static const DataTableExample = "DataTableExample";
+  static const UserInfoTile = "UserInfoTile";
 }
