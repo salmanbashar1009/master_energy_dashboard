@@ -38,10 +38,34 @@ dependencies:
   flutter_screenutil: ^5.9.3
   google_fonts: ^6.2.1
   shared_preferences: ^2.4.0
+  flutter_launcher_icons: ^0.14.3
+  fluttertoast: ^8.2.10
+  permission_handler: ^11.3.1
+  image_picker: ^1.1.2
+  connectivity_plus: ^6.1.2
+  hive_flutter: ^1.1.0
+  nuts_activity_indicator: ^1.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/brand_logo.png"
+  min_sdk_android: 24 # android min sdk min:16, default 21
+  web:
+    generate: true
+    image_path: "assets/brand_logo.png" # Path to your launcher icon
+    background_color: "#ffffff"        # Replace with your desired background color
+    theme_color: "#000000"             # Replace with your desired theme color
+  windows:
+    generate: true
+    image_path: "assets/brand_logo.png"
+    icon_size: 48 # min:48, max:256, default: 48
+  macos:
+    generate: true
+    image_path: "assets/brand_logo.png"
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -66,6 +90,7 @@ flutter:
     - assets/icons/
     - assets/login/
     - assets/images/
+    - assets/splash_screen/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
