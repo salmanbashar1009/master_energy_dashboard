@@ -11,6 +11,7 @@ import 'package:battary_warranty_dashboard/view/dashboard/dashboard_userdata_scr
 import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
+import 'package:battary_warranty_dashboard/view/splash_screen/splash_screen.dart';
 import 'package:battary_warranty_dashboard/view/temp_tabbar/table_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
@@ -20,17 +21,20 @@ import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.d
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/splash_screen_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Set device orientation to portrait
+  await Hive.initFlutter();
+  await Hive.openBox('user'); // Open the Hive box for login data
 
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
@@ -59,6 +63,10 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider<LoginProvider>(
           create: (_) => LoginProvider(),
+        ),
+        ChangeNotifierProxyProvider<LoginProvider, SplashScreenProvider>(
+            create: (_) => SplashScreenProvider(LoginProvider()),
+          update: (_, loginProvider, splashScreenProvider) => SplashScreenProvider(loginProvider),
         ),
         ChangeNotifierProvider<DashboardMenuProvider>(
           create: (_) => DashboardMenuProvider(),
@@ -163,7 +171,8 @@ class MyApp extends StatelessWidget {
 
               initialRoute: '/',
               routes: {
-                '/': (context) => LoginScreen(),
+                '/': (context) => SplashScreen(),
+                '/${RouteName.LoginScreen}': (context) => LoginScreen(),
                 '/${RouteName.AdminOverviewScreen}': (context) =>
                     AdminOverviewScreen(),
                 '/${RouteName.AdminProfileScreen}': (context) =>
