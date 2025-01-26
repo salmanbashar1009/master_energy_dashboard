@@ -11,6 +11,19 @@ class DashboardHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
+        MediaQuery.of(context).size.width >= 900
+            ? SizedBox()
+            : IconButton(
+                onPressed: () {
+
+                  Scaffold.of(context).openDrawer();
+
+                },
+                icon: Icon(
+                  Icons.menu,
+                  color: Colors.grey,
+                )),
+        Spacer(),
         Container(
             width: 250,
             height: 48,
@@ -67,7 +80,7 @@ class DashboardHeader extends StatelessWidget {
           width: 16,
         ),
         GestureDetector(
-          onTap: (){
+          onTap: () {
             Provider.of<DashboardMenuProvider>(context, listen: false)
                 .setSelectedIndex(4);
           },
@@ -76,7 +89,8 @@ class DashboardHeader extends StatelessWidget {
             height: 30,
             decoration: BoxDecoration(
               color: Colors.black,
-                shape: BoxShape.circle,),
+              shape: BoxShape.circle,
+            ),
             child: Icon(
               Icons.person,
               size: 18,
