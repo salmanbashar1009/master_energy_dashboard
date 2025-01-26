@@ -24,11 +24,11 @@ class DashboardMenuProvider with ChangeNotifier {
     DashboardScreen(),
     UserProfileScreen(),
     WarrantyManagementScreen(),
-    NotificationScreen(),
+
+NotificationScreen(),
     AdminProfileScreen(),
     UserDetailsScreen()
   ];
-
 
   List<Widget> get screens => _screens;
 
