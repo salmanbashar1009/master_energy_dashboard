@@ -24,57 +24,59 @@ class DashboardScreen extends StatelessWidget {
       backgroundColor: Color(0xffF4F4F4),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 20.h,
-            ),
-            UserCountWidget(),
-            SizedBox(
-              height: 20,
-            ),
-            Align(
-                alignment: Alignment.topLeft,
-                child: Text("User Management",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 20.sp,
-                        color: Color(0xff070707),
-                        fontWeight: FontWeight.w800))),
-            SizedBox(
-              height: 18.h,
-            ),
-            Container(
-              width: double.infinity,
-              height: 250,
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
-              child: DashboardUserdataScreen(),
-            ),
-            SizedBox(
-              height: 32.h,
-            ),
-            Align(
-                alignment: Alignment.topLeft,
-                child: Text("Warranty Management",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 20.sp,
-                        color: Color(0xff070707),
-                        fontWeight: FontWeight.w800))),
-            SizedBox(
-              height: 18.h,
-            ),
-            Container(
-              width: double.infinity,
-              height: 250,
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
-              child: DashboardBattarydataScreen(),
-            ),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 20.h,
+              ),
+              UserCountWidget(),
+              SizedBox(
+                height: 20,
+              ),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: Text("User Management",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 20,
+                          color: Color(0xff070707),
+                          fontWeight: FontWeight.w800))),
+              SizedBox(
+                height: 18.h,
+              ),
+              Container(
+                width: double.infinity,
+                height: 250,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                    color: CupertinoColors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: DashboardUserdataScreen(),
+              ),
+              SizedBox(
+                height: 32.h,
+              ),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: Text("Warranty Management",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 20,
+                          color: Color(0xff070707),
+                          fontWeight: FontWeight.w800))),
+              SizedBox(
+                height: 18.h,
+              ),
+              Container(
+                width: double.infinity,
+                height: 250,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                    color: CupertinoColors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: DashboardBattarydataScreen(),
+              ),
+            ],
+          ),
         ),
       ),
     );

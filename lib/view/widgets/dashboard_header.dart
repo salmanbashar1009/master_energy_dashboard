@@ -1,5 +1,6 @@
 import 'package:battary_warranty_dashboard/view/widgets/custom_notification_icon.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/global_search_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +9,7 @@ class DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final globalSearchProvider = context.watch<GlobalSearchProvider>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -15,9 +17,7 @@ class DashboardHeader extends StatelessWidget {
             ? SizedBox()
             : IconButton(
                 onPressed: () {
-
                   Scaffold.of(context).openDrawer();
-
                 },
                 icon: Icon(
                   Icons.menu,
@@ -25,7 +25,7 @@ class DashboardHeader extends StatelessWidget {
                 )),
         Spacer(),
         Container(
-            width: MediaQuery.of(context).size.width < 400 ? 180 : 250 ,
+            width: MediaQuery.of(context).size.width < 400 ? 180 : 250,
             height: 48,
             padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
             decoration: BoxDecoration(
@@ -33,42 +33,53 @@ class DashboardHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10)),
             child: Row(
               children: [
-               MediaQuery.of(context).size.width > 375 ?  Image.asset(
-                  "assets/images/search.png",
-                  width: 18,
-                  height: 18,
-                  fit: BoxFit.contain,
-                ) : SizedBox(),
+                MediaQuery.of(context).size.width > 375
+                    ? Image.asset(
+                        "assets/images/search.png",
+                        width: 18,
+                        height: 18,
+                        fit: BoxFit.contain,
+                      )
+                    : SizedBox(),
                 Expanded(
                   child: TextFormField(
-                      decoration: InputDecoration(
-                    contentPadding: EdgeInsets.only(left: 10),
-                    hintText: "Search anything…",
-                    hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        fontSize: 14,
-                        color: Colors.grey,
-                        fontWeight: FontWeight.w400),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.transparent,
+                    controller: globalSearchProvider
+                        .searchController, // Link the controller
+                    onChanged: (value) {
+                      globalSearchProvider.searchData(value); // Perform search
+                    },
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.only(left: 10),
+                      hintText: "Search anything…",
+                      hintStyle: Theme.of(context)
+                          .textTheme
+                          .bodyMedium!
+                          .copyWith(
+                              fontSize: 14,
+                              color: Colors.grey,
+                              fontWeight: FontWeight.w400),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
                       ),
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.transparent,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.transparent,
-                      ),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.transparent,
-                      ),
-                    ),
-                  )),
+                  ),
                 ),
               ],
             )),

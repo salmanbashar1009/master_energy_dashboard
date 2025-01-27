@@ -1,4 +1,4 @@
- import 'dart:developer';
+import 'dart:developer';
 import 'package:battary_warranty_dashboard/Utils/local_storage_services/local_storage_services.dart';
 import 'package:battary_warranty_dashboard/Utils/utils.dart';
 import 'package:battary_warranty_dashboard/model/user_model.dart';
@@ -13,7 +13,7 @@ class LoginProvider extends ChangeNotifier {
   UserModel? _userData;
   UserModel? get userData => _userData;
 
-  void setUserData(UserModel user){
+  void setUserData(UserModel user) {
     _userData = user;
     notifyListeners();
   }
@@ -85,19 +85,19 @@ class LoginProvider extends ChangeNotifier {
       debugPrint("Status Code: ${response.statusCode}");
 
       // Handle response success
-      if (response.isSuccess && response.responseData["user"]["role"] == "ADMIN" ) {
+      if (response.isSuccess &&
+          response.responseData["user"]["role"] == "ADMIN") {
         // Extract the token
         String? token = response.responseData?['token'];
         debugPrint("\nToken : $token\n");
-        debugPrint("\nRole of account : ${response.responseData["user"]["role"]}\n");
+        debugPrint(
+            "\nRole of account : ${response.responseData["user"]["role"]}\n");
         _userData = UserModel.fromJson(response.responseData);
         await HiveServices.saveToHive(boxName: "user", data: _userData);
-          _isSuccessfullyLogin = true;
-
+        _isSuccessfullyLogin = true;
       } else {
         debugPrint("\nLogin Failed\n");
         _isSuccessfullyLogin = false;
-
 
         // Utils.showToast(
         //   message:

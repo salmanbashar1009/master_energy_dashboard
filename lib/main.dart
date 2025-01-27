@@ -18,6 +18,7 @@ import 'package:battary_warranty_dashboard/view/warranty_management/warranty_det
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_managment_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/global_search_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
@@ -65,8 +66,9 @@ class MyApp extends StatelessWidget {
           create: (_) => LoginProvider(),
         ),
         ChangeNotifierProxyProvider<LoginProvider, SplashScreenProvider>(
-            create: (_) => SplashScreenProvider(LoginProvider()),
-          update: (_, loginProvider, splashScreenProvider) => SplashScreenProvider(loginProvider),
+          create: (_) => SplashScreenProvider(LoginProvider()),
+          update: (_, loginProvider, splashScreenProvider) =>
+              SplashScreenProvider(loginProvider),
         ),
         ChangeNotifierProvider<DashboardMenuProvider>(
           create: (_) => DashboardMenuProvider(),
@@ -82,6 +84,9 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<UserProfileProvider>(
           create: (_) => UserProfileProvider(),
+        ),
+        ChangeNotifierProvider<GlobalSearchProvider>(
+          create: (_) => GlobalSearchProvider(),
         ),
       ],
       child: ScreenUtilInit(
