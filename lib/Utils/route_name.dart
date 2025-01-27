@@ -1,5 +1,3 @@
-import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
-
 class RouteName {
   static const splashScreen = "splashScreen";
   static const LoginScreen = "LoginScreen";
