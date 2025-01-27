@@ -12,9 +12,11 @@ class WarrantyManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    return allWarrantyProvider.isDetailsShow
-        ? WarrantyDetailScreen()
-        : DefaultTabController(
+    return
+      // allWarrantyProvider.isDetailsShow
+      //   ? WarrantyDetailScreen()
+      //   :
+    DefaultTabController(
             length: 3, // Number of tabs
             child: Scaffold(
               backgroundColor: Color(0xffF4F4F4),

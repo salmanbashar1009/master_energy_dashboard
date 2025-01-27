@@ -9,18 +9,23 @@ class BattaryModel {
     if (json['batteries'] != null) {
       batteries = <Batteries>[];
       json['batteries'].forEach((v) {
-        batteries!.add(new Batteries.fromJson(v));
+        batteries!.add(Batteries.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    if (this.batteries != null) {
-      data['batteries'] = this.batteries!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    if (batteries != null) {
+      data['batteries'] = batteries!.map((v) => v.toJson()).toList();
     }
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'BattaryModel(success: $success, batteries: $batteries)';
   }
 }
 
@@ -35,16 +40,17 @@ class Batteries {
   User? user;
   WarrantyLeft? warrantyLeft;
 
-  Batteries(
-      {this.id,
-      this.name,
-      this.serialNumber,
-      this.image,
-      this.purchaseDate,
-      this.userId,
-      this.status,
-      this.user,
-      this.warrantyLeft});
+  Batteries({
+    this.id,
+    this.name,
+    this.serialNumber,
+    this.image,
+    this.purchaseDate,
+    this.userId,
+    this.status,
+    this.user,
+    this.warrantyLeft,
+  });
 
   Batteries.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -54,28 +60,33 @@ class Batteries {
     purchaseDate = json['purchaseDate'];
     userId = json['userId'];
     status = json['status'];
-    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
     warrantyLeft = json['warranty_left'] != null
-        ? new WarrantyLeft.fromJson(json['warranty_left'])
+        ? WarrantyLeft.fromJson(json['warranty_left'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['serialNumber'] = this.serialNumber;
-    data['image'] = this.image;
-    data['purchaseDate'] = this.purchaseDate;
-    data['userId'] = this.userId;
-    data['status'] = this.status;
-    if (this.user != null) {
-      data['user'] = this.user!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['serialNumber'] = serialNumber;
+    data['image'] = image;
+    data['purchaseDate'] = purchaseDate;
+    data['userId'] = userId;
+    data['status'] = status;
+    if (user != null) {
+      data['user'] = user!.toJson();
     }
-    if (this.warrantyLeft != null) {
-      data['warranty_left'] = this.warrantyLeft!.toJson();
+    if (warrantyLeft != null) {
+      data['warranty_left'] = warrantyLeft!.toJson();
     }
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'Batteries(id: $id, name: $name, serialNumber: $serialNumber, image: $image, purchaseDate: $purchaseDate, userId: $userId, status: $status, user: $user, warrantyLeft: $warrantyLeft)';
   }
 }
 
@@ -95,12 +106,17 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['email'] = this.email;
-    data['image'] = this.image;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['email'] = email;
+    data['image'] = image;
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'User(id: $id, name: $name, email: $email, image: $image)';
   }
 }
 
@@ -118,10 +134,15 @@ class WarrantyLeft {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['month'] = this.month;
-    data['day'] = this.day;
-    data['percentage'] = this.percentage;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['month'] = month;
+    data['day'] = day;
+    data['percentage'] = percentage;
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'WarrantyLeft(month: $month, day: $day, percentage: $percentage)';
   }
 }

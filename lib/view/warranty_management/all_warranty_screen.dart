@@ -12,9 +12,9 @@ class AllWarrantyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final currentPage = allWarrantyProvider.currentPage;
-    final totalPages = allWarrantyProvider.totalPages;
-    final paginatedData = allWarrantyProvider.batteryData;
+    // final currentPage = allWarrantyProvider.currentPage;
+    // final totalPages = allWarrantyProvider.totalPages;
+    // final paginatedData = allWarrantyProvider.batteryData;
     final ScrollController verticalScroll = ScrollController();
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
@@ -25,43 +25,8 @@ class AllWarrantyScreen extends StatelessWidget {
             SizedBox(
               height: 20,
             ),
-            allWarrantyProvider.isbackbuttonShow
-                ? Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Row(
-                        children: [
-                          GestureDetector(
-                              onTap: () {
-                                allWarrantyProvider.viewAllPress();
-                              },
-                              child: Icon(
-                                Icons.arrow_back_ios,
-                                color: Colors.black,
-                                size: 14.sp,
-                              )),
-                          SizedBox(
-                            width: 6.w,
-                          ),
-                          RichText(
-                              text: TextSpan(children: [
-                            TextSpan(
-                              text: "All Battery ",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                      fontSize: 14,
-                                      color: Color(0xffA5A5AB),
-                                      fontWeight: FontWeight.w600),
-                            ),
-                          ])),
-                        ],
-                      ),
-                    ),
-                  )
-                : Text(""),
+
+
             // Filter and Search Inputs
             allWarrantyProvider.isFilterPress
                 ? Padding(
@@ -226,12 +191,13 @@ class AllWarrantyScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 32),
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.only(left: 16,top: 16,bottom: 16),
                 decoration: BoxDecoration(
                   color: CupertinoColors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Scrollbar(
+
                   thumbVisibility: true,
                   controller: verticalScroll,
                   child: SingleChildScrollView(
@@ -244,206 +210,133 @@ class AllWarrantyScreen extends StatelessWidget {
                           // Table with rows
                           Table(
                             columnWidths: const <int, TableColumnWidth>{
-                              0: FlexColumnWidth(1),
+                              0: FlexColumnWidth(2), // Adjust column widths as needed
                               1: FlexColumnWidth(2),
                               2: FlexColumnWidth(2),
-                              3: FlexColumnWidth(1),
+                              3: FlexColumnWidth(2),
                               4: FlexColumnWidth(1),
-                              5: FlexColumnWidth(1),
+                              5: FlexColumnWidth(2),
                             },
                             children: [
+                              // Table Header Row
                               TableRow(
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.only(
                                     topLeft: Radius.circular(9),
                                     topRight: Radius.circular(9),
                                   ),
-                                  color: Color(0xffF6F6FA),
+                                  color: Color(0xffF6F6FA), // Background color for the header
                                 ),
                                 children: [
                                   _buildHeaderCell('Product Name'),
-                                  _buildHeaderCell('Product Serial'),
-                                  _buildHeaderCell('Issue Date'),
-                                  _buildHeaderCell('Left Warranty'),
+                                  _buildHeaderCell('Serial Number'),
+                                  _buildHeaderCell('Purchase Date'),
+                                  _buildHeaderCell('Warranty Left'),
                                   _buildHeaderCell('Status'),
                                   _buildHeaderCell('Action'),
                                 ],
                               ),
-                              ...paginatedData.asMap().entries.map((entry) {
-                                int index = entry.key;
-                                var battery = entry.value;
-
-                                return _buildDataRow([
-                                  battery["Product Name"] ?? '',
-                                  battery["Serial Number"] ?? '',
-                                  battery["Issue Date"] ?? '',
-                                  battery["Warranty Left"] ?? '',
-                                  Row(
-                                    children: [
-                                      ClipOval(
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: battery["Status"] == "Active"
-                                                ? Colors.green
-                                                : Colors.amberAccent,
-                                          ),
-                                          padding: const EdgeInsets.all(
-                                              4.0), // Add padding if needed
+                              // Dynamic Data Rows
+                              ...allWarrantyProvider.batteryModel.batteries!
+                                  .map((battery) => _buildDataRow([
+                                battery.name ?? 'N/A',
+                                battery.serialNumber ?? 'N/A',
+                                battery.purchaseDate ?? 'N/A',
+                                battery.warrantyLeft != null
+                                    ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
+                                    : 'N/A',
+                                Row(
+                                  children: [
+                                    ClipOval(
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: battery.status == "Active"
+                                              ? Colors.green
+                                              : Colors.amberAccent,
                                         ),
+                                        padding: const EdgeInsets.all(4.0),
                                       ),
-                                      SizedBox(
-                                          width:
-                                              8.0), // To add some space between the icon and text
-                                      Text(
-                                        battery["Status"] ?? '',
+                                    ),
+                                    SizedBox(width: 8.0),
+                                    Text(
+                                      battery.status ?? 'Unknown',
                                         style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(
-                                                0xff1D1F2C)), // Customize the text style if needed
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          allWarrantyProvider.setBattery(index);
-                                          Provider.of<DashboardMenuProvider>(
-                                                  context,
-                                                  listen: false)
-                                              .setSelectedIndex(6);
-                                        },
-                                        child: Container(
-                                          padding: EdgeInsets.all(6),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                              color: Color(0xFFF6F8FA),
-                                              borderRadius:
-                                                  BorderRadius.circular(8)),
-                                          child: Icon(
-                                            Icons.visibility_outlined,
-                                            color: const Color(0xFF4A4C56),
-                                            size: 20.0,
-                                          ),
+                                            color: Color(0xff1D1F2C),
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w500)
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        // View details logic
+                                        debugPrint('Viewing battery: ${battery.name}');
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(6),
+                                        width: 30,
+                                        height: 30,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFF6F8FA),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Icon(
+                                          Icons.visibility_outlined,
+                                          color: Color(0xFF4A4C56),
+                                          size: 20.0,
                                         ),
                                       ),
-                                      SizedBox(width: 8.w),
-                                      GestureDetector(
-                                        onTap: () {
-                                          allWarrantyProvider
-                                              .deleteBattery(index);
-                                        },
-                                        child: Container(
-                                            padding: EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                                color: Color(0xFFF6F8FA),
-                                                borderRadius:
-                                                    BorderRadius.circular(8)),
-                                            child: Image.asset(
-                                              "assets/images/delete.png",
-                                              fit: BoxFit.contain,
-                                              width: 16,
-                                              height: 16,
-                                            )),
+                                    ),
+                                    SizedBox(width: 8.0),
+                                    GestureDetector(
+                                      onTap: () {
+                                        // Delete logic
+                                        debugPrint('Deleting battery: ${battery.name}');
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(6),
+                                        width: 30,
+                                        height: 30,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFF6F8FA),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Icon(
+                                          Icons.delete,
+                                          color: Colors.redAccent,
+                                          size: 20.0,
+                                        ),
                                       ),
-                                    ],
-                                  ),
-                                ]);
-                              }),
+                                    ),
+                                  ],
+                                ),
+                              ]))
+                                  .toList(),
                             ],
                           ),
-                          // Pagination controls
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                // Page navigation buttons
-                                Row(
-                                  children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_back_ios,
-                                          size: 16),
-                                      onPressed: currentPage > 1
-                                          ? () {
-                                              allWarrantyProvider
-                                                  .setCurrentPage(
-                                                      currentPage - 1);
-                                            }
-                                          : null,
-                                    ),
-                                    Text(' $currentPage ... $totalPages'),
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_forward_ios,
-                                          size: 16),
-                                      onPressed: currentPage < totalPages
-                                          ? () {
-                                              allWarrantyProvider
-                                                  .setCurrentPage(
-                                                      currentPage + 1);
-                                            }
-                                          : null,
-                                    ),
-                                  ],
+                          // Pagination controls (if needed)
+                          Transform.translate(
+                            offset: Offset(0, 12),
+                            child: Align(
+                              alignment: Alignment.bottomRight,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Provider.of<DashboardMenuProvider>(context, listen: false)
+                                      .setSelectedIndex(2);
+                                },
+                                child: Text(
+                                  "view all",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                      fontSize: 12,
+                                      color: Color(0xff777980),
+                                      decoration: TextDecoration.underline),
                                 ),
-                                // Items per page dropdown
-                                Row(
-                                  children: [
-                                    Text(
-                                      "Showing ${(currentPage - 1) * allWarrantyProvider.itemsPerPage + 1} to ${((currentPage) * allWarrantyProvider.itemsPerPage).clamp(0, allWarrantyProvider.totalItems)} of ${allWarrantyProvider.totalItems} entries",
-                                      style: TextStyle(
-                                          fontSize: 12,
-                                          color: Color(0xff687588)),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: Color(0xffD8D6F8)),
-                                        borderRadius: BorderRadius.circular(8),
-                                        color: const Color(0xffFFFFFF),
-                                      ),
-                                      child: SizedBox(
-                                        height: 30,
-                                        child: DropdownButton<int>(
-                                          value:
-                                              allWarrantyProvider.itemsPerPage,
-                                          underline: SizedBox(),
-                                          items: [5, 8, 10, 15]
-                                              .map((e) => DropdownMenuItem<int>(
-                                                    value: e,
-                                                    child: Text(
-                                                      "Show ${e.toString()}",
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .bodySmall
-                                                          ?.copyWith(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w900,
-                                                            color: Color(
-                                                                0xff111827),
-                                                          ),
-                                                    ),
-                                                  ))
-                                              .toList(),
-                                          onChanged: (value) {
-                                            allWarrantyProvider
-                                                .setItemsPerPage(value!);
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ],
@@ -452,7 +345,8 @@ class AllWarrantyScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
+            )
+,
           ],
         ),
       ),

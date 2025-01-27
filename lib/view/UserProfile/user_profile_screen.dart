@@ -10,7 +10,9 @@ class UserProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = context.watch<UserProfileProvider>();
+    final userProfileProvider = Provider.of<UserProfileProvider>(context);
+    final allUsersModel = userProfileProvider.allUsersModel;
+    final users = allUsersModel.users ?? [];
     final currentPage = userProfileProvider.currentPage;
     final totalPages = userProfileProvider.totalPages;
     final paginatedData = userProfileProvider.paginatedData;
@@ -301,50 +303,47 @@ class UserProfileScreen extends StatelessWidget {
                                   ],
                                 ),
                                 // Dynamic Data Rows
-                                ...paginatedData.asMap().entries.map((entry) {
-                                  int index = entry.key; // Get the index
-                                  var user = entry.value; // Get the user data
+                                ...users.map((user) {
+                                  final activeBatteries = user.activeBatteries ?? 0;
+                                  final totalBatteries = user.totalBatteries ?? 0;
 
-                                  final batteries = user['battary'] as List;
-                                  final activeBatteries = batteries
-                                      .where((b) => b['Status'] == 'Active')
-                                      .length;
-
-                                  return _buildDataRow([
-                                    user["name"] ?? '',
-                                    user["email"] ?? '',
-                                    "$activeBatteries", // Active battery count
-                                    "${user['battary'].length}", // Total batteries (for warranty left)
-                                    Row(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            userProfileProvider
-                                                .fetchSingleUserData(index);
-                                            Provider.of<DashboardMenuProvider>(
-                                                    context,
-                                                    listen: false)
-                                                .setSelectedIndex(5);
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                                color: Color(0xFFF6F8FA),
-                                                borderRadius:
-                                                    BorderRadius.circular(8)),
-                                            child: Icon(
-                                              Icons.visibility_outlined,
-                                              color: const Color(0xFF4A4C56),
-                                              size: 20.0,
+                                  return TableRow(
+                                    children: [
+                                      Text(user.name ?? ''),
+                                      Text(user.email ?? ''),
+                                      Text('$activeBatteries'),
+                                      Text('$totalBatteries'),
+                                      Row(
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () {
+                                              userProfileProvider.fetchSingleUserData(user.id!);
+                                              Provider.of<DashboardMenuProvider>(
+                                                context,
+                                                listen: false,
+                                              ).setSelectedIndex(5);
+                                            },
+                                            child: Container(
+                                              padding: const EdgeInsets.all(6),
+                                              width: 30,
+                                              height: 30,
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFFF6F8FA),
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: const Icon(
+                                                Icons.visibility_outlined,
+                                                color: Color(0xFF4A4C56),
+                                                size: 20.0,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ]);
-                                }),
+                                        ],
+                                      ),
+                                    ]
+                                        .toList(),
+                                  );
+                                }).toList(),
                               ],
                             ),
                             Padding(
