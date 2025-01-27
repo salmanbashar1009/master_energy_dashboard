@@ -1,14 +1,10 @@
-import 'dart:convert';
-
 import 'package:battary_warranty_dashboard/Utils/api_services/api_end_point.dart';
 import 'package:battary_warranty_dashboard/model/user_model.dart';
 import 'package:flutter/material.dart';
 
 import '../Utils/api_services/network_caller.dart';
 import '../Utils/local_storage_services/local_storage_services.dart';
-import '../utils/utils.dart';
 import 'login_provider.dart';
-
 
 class SplashScreenProvider with ChangeNotifier {
   LoginProvider loginScreenProvider;
@@ -28,7 +24,7 @@ class SplashScreenProvider with ChangeNotifier {
     notifyListeners();
     try {
       var userData = await HiveServices.getFromHive(boxName: "user");
-debugPrint("\nSaved data $userData\n");
+      debugPrint("\nSaved data $userData\n");
       if (userData != null) {
         final response = await NetworkCaller().getRequest(
           '${AppUrls.baseUrl}/users/verify',
@@ -36,10 +32,9 @@ debugPrint("\nSaved data $userData\n");
         );
 
         if (response.isSuccess == true) {
-
           debugPrint("\nAuto login successful\n");
-          loginScreenProvider.setUserData(UserModel.fromJson(response.responseData));
-
+          loginScreenProvider
+              .setUserData(UserModel.fromJson(response.responseData));
 
           await HiveServices.saveToHive(
             boxName: 'user',
@@ -56,12 +51,10 @@ debugPrint("\nSaved data $userData\n");
 
           _isLogIn = false;
           _isLoading = false;
-
         }
       } else {
         _isLogIn = false;
         _isLoading = false;
-
       }
     } catch (error) {
       _isLogIn = false;

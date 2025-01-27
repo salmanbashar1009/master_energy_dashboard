@@ -1,11 +1,8 @@
-import 'dart:developer';
 import 'package:battary_warranty_dashboard/Utils/local_storage_services/local_storage_services.dart';
-import 'package:battary_warranty_dashboard/Utils/utils.dart';
 import 'package:battary_warranty_dashboard/model/user_model.dart';
 import 'package:flutter/material.dart';
 import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
-import '../view/widgets/side_bar_menu.dart';
 
 class LoginProvider extends ChangeNotifier {
   final GlobalKey<FormState> logInGlobalKey = GlobalKey<FormState>();

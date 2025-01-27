@@ -1,5 +1,4 @@
 import 'package:battary_warranty_dashboard/view/temp_tabbar/search_provider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -39,8 +38,10 @@ class AllWarrantySearch extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: DropdownButton<String>(
               value: allWarrantyProvider.filterOptions.firstWhere(
-                    (option) => option == allWarrantyProvider.filterOptions
-                    .contains(allWarrantyProvider.battaryData.first["Status"]),
+                (option) =>
+                    option ==
+                    allWarrantyProvider.filterOptions.contains(
+                        allWarrantyProvider.battaryData.first["Status"]),
                 orElse: () => 'All',
               ),
               isExpanded: true,
@@ -89,7 +90,8 @@ class AllWarrantySearch extends StatelessWidget {
                 final battery = allWarrantyProvider.battaryData[index];
 
                 return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                   child: Container(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                     decoration: BoxDecoration(
@@ -161,7 +163,8 @@ class AllWarrantySearch extends StatelessWidget {
                                     color: const Color(0xffE9E9EA),
                                     borderRadius: BorderRadius.circular(12.r),
                                   ),
-                                  child: Icon(Icons.delete, color: Colors.red, size: 15),
+                                  child: Icon(Icons.delete,
+                                      color: Colors.red, size: 15),
                                 ),
                               ),
                             ],

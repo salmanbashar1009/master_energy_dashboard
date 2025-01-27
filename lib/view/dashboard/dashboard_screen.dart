@@ -6,9 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/user_profile_provider.dart';
-import '../UserProfile/user_profile_screen.dart';
 
-import '../warranty_management/all_warranty_screen.dart';
 import 'dashboard_battarydata_screen.dart';
 import 'dashboard_userdata_screen.dart';
 
