@@ -46,46 +46,7 @@ class AllWarrantyProvider extends ChangeNotifier {
       "Status": "Expired",
       "Action": "Contact Support",
     },
-    {
-      "Product Name": "Battery-6",
-      "Serial Number": "RR-SS-TT-UU",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "04",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-7",
-      "Serial Number": "VV-WW-XX-YY",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "03",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-8",
-      "Serial Number": "ZZ-AA-BB-CC",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "02",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-9",
-      "Serial Number": "DD-EE-FF-GG",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "01",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-10",
-      "Serial Number": "HH-II-JJ-KK",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "12",
-      "Status": "Active",
-      "Action": "Renew",
-    },
+
   ];
 //view all battery
 
