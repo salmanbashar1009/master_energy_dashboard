@@ -11,8 +11,21 @@ class DashboardHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
+        MediaQuery.of(context).size.width >= 900
+            ? SizedBox()
+            : IconButton(
+                onPressed: () {
+
+                  Scaffold.of(context).openDrawer();
+
+                },
+                icon: Icon(
+                  Icons.menu,
+                  color: Colors.grey,
+                )),
+        Spacer(),
         Container(
-            width: 250,
+            width: MediaQuery.of(context).size.width < 400 ? 180 : 250 ,
             height: 48,
             padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
             decoration: BoxDecoration(
@@ -20,12 +33,12 @@ class DashboardHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10)),
             child: Row(
               children: [
-                Image.asset(
+               MediaQuery.of(context).size.width > 375 ?  Image.asset(
                   "assets/images/search.png",
                   width: 18,
                   height: 18,
                   fit: BoxFit.contain,
-                ),
+                ) : SizedBox(),
                 Expanded(
                   child: TextFormField(
                       decoration: InputDecoration(
@@ -67,7 +80,7 @@ class DashboardHeader extends StatelessWidget {
           width: 16,
         ),
         GestureDetector(
-          onTap: (){
+          onTap: () {
             Provider.of<DashboardMenuProvider>(context, listen: false)
                 .setSelectedIndex(4);
           },
@@ -76,7 +89,8 @@ class DashboardHeader extends StatelessWidget {
             height: 30,
             decoration: BoxDecoration(
               color: Colors.black,
-                shape: BoxShape.circle,),
+              shape: BoxShape.circle,
+            ),
             child: Icon(
               Icons.person,
               size: 18,

@@ -8,7 +8,7 @@ class NetworkCaller {
   final int timeoutDuration = 10;
 
   // GET method
-  Future<ResponseData> getRequest(String url, {String? token}) async {
+   Future<ResponseData> getRequest(String url, {String? token}) async {
     log('GET Request: $url');
     log('GET Token: $token');
     try {
@@ -19,7 +19,7 @@ class NetworkCaller {
           'Content-type': 'application/json',
         },
       ).timeout(
-        Duration(seconds: timeoutDuration),
+        Duration(seconds: 10),
       );
 
       return _handleResponse(response);
