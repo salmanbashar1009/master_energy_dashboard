@@ -53,11 +53,10 @@ class UserInfoTile extends StatelessWidget {
             children: [
               Text(
                 '${userProfileProvider.singleUserData[0]['name']}',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyLarge!
-                    .copyWith(
-                    color: Color((0xFF1D1F2C),)),
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        color: Color(
+                      (0xFF1D1F2C),
+                    )),
               ),
               SizedBox(
                 height: 12,
