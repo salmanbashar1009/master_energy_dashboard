@@ -56,7 +56,12 @@ class UserDetailsScreen extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Provider.of<DashboardMenuProvider>(
+                        context,
+                        listen: false)
+                        .toggleIsUserDetailScreen(false);
+                  },
                   icon: Icon(
                     Icons.arrow_back_ios,
                     color: Color(0xFF1D1F2C),

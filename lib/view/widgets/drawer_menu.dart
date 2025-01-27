@@ -21,7 +21,7 @@ class DrawerMenu extends StatelessWidget {
       padding: EdgeInsets.only(left: 32, top: 32, right: 32),
       child: ConstrainedBox(
         constraints: BoxConstraints(
-            maxWidth: 230
+            maxWidth: 300
         ),
         child:  Container(
           color: Colors.white,

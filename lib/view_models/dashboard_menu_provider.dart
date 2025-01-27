@@ -1,4 +1,5 @@
 import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/user_management_screen.dart';
 import 'package:battary_warranty_dashboard/view/admin_profile_screen.dart';
 import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
@@ -22,11 +23,10 @@ bool _isUserDetailsScreen = false;
 
   final List<Widget> _screens = [
     DashboardScreen(),
-    UserProfileScreen(),
+    UserManagementScreen(),
     WarrantyManagementScreen(),
     NotificationScreen(),
     AdminProfileScreen(),
-    UserDetailsScreen(),
     WarrantyDetailScreen(),
   ];
 
@@ -35,6 +35,7 @@ bool _isUserDetailsScreen = false;
   void setSelectedIndex(int index) {
     _selectedIndex = index;
     _showNotificationContent = false;
+    _isUserDetailsScreen = false;
     notifyListeners();
   }
 
@@ -43,8 +44,8 @@ bool _isUserDetailsScreen = false;
     notifyListeners();
   }
 
-  void toggleIsUserDetailScreen() {
-    _isUserDetailsScreen = !_isUserDetailsScreen;
+  void toggleIsUserDetailScreen(bool value) {
+    _isUserDetailsScreen = value;
     notifyListeners();
   }
 
