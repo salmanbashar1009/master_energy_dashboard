@@ -65,8 +65,9 @@ class MyApp extends StatelessWidget {
           create: (_) => LoginProvider(),
         ),
         ChangeNotifierProxyProvider<LoginProvider, SplashScreenProvider>(
-            create: (_) => SplashScreenProvider(LoginProvider()),
-          update: (_, loginProvider, splashScreenProvider) => SplashScreenProvider(loginProvider),
+          create: (_) => SplashScreenProvider(LoginProvider()),
+          update: (_, loginProvider, splashScreenProvider) =>
+              SplashScreenProvider(loginProvider),
         ),
         ChangeNotifierProvider<DashboardMenuProvider>(
           create: (_) => DashboardMenuProvider(),
