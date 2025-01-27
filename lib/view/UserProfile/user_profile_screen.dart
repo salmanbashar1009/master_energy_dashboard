@@ -324,7 +324,8 @@ class UserProfileScreen extends StatelessWidget {
                                             Provider.of<DashboardMenuProvider>(
                                                     context,
                                                     listen: false)
-                                                .setSelectedIndex(5);
+                                                .toggleIsUserDetailScreen(true);
+
                                           },
                                           child: Container(
                                             padding: EdgeInsets.all(6),

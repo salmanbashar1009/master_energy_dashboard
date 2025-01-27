@@ -88,7 +88,10 @@ class DashboardUserdataScreen extends StatelessWidget {
                                       .fetchSingleUserData(index);
                                   Provider.of<DashboardMenuProvider>(context,
                                           listen: false)
-                                      .setSelectedIndex(5);
+                                      .toggleIsUserDetailScreen(true);
+                                  Provider.of<DashboardMenuProvider>(context,
+                                      listen: false)
+                                      .setSelectedIndex(1);
                                 },
                                 child: Container(
                                   padding: EdgeInsets.all(6),
