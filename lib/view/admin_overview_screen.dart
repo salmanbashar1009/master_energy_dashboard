@@ -1,8 +1,6 @@
-import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view/reject_warrenty/reject_warrenty.dart';
 import 'package:battary_warranty_dashboard/view/widgets/dashboard_header.dart';
 import 'package:battary_warranty_dashboard/view/widgets/drawer_menu.dart';
-import 'package:battary_warranty_dashboard/view/widgets/side_bar_menu.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +31,9 @@ class AdminOverviewScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MediaQuery.of(context).size.width > 900 ? DrawerMenu() : SizedBox(),
+              MediaQuery.of(context).size.width > 900
+                  ? DrawerMenu()
+                  : SizedBox(),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -54,9 +54,7 @@ class AdminOverviewScreen extends StatelessWidget {
           ),
         ),
       ),
-      drawer: Drawer(
-          backgroundColor: Colors.white,
-          child: DrawerMenu()),
+      drawer: Drawer(backgroundColor: Colors.white, child: DrawerMenu()),
     );
   }
 }

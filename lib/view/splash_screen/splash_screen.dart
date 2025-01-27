@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nuts_activity_indicator/nuts_activity_indicator.dart';
@@ -9,7 +8,6 @@ import '../../Utils/utils.dart';
 import '../../view_models/splash_screen_provider.dart';
 import '../admin_overview_screen.dart';
 import '../login_page/login_screen.dart';
-
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -28,7 +26,7 @@ class _SplashScreenState extends State<SplashScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final splashScreenProvider = context.read<SplashScreenProvider>();
 
-      try{
+      try {
         bool isOnline = await Utils.checkOnlineOrOffline();
 
         if (isOnline) {
@@ -50,9 +48,7 @@ class _SplashScreenState extends State<SplashScreen>
           if (splashScreenProvider.isLogIn == true) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                  builder: (context) =>
-                      AdminOverviewScreen()),
+              MaterialPageRoute(builder: (context) => AdminOverviewScreen()),
             );
           } else {
             Navigator.pushReplacement(
@@ -63,16 +59,11 @@ class _SplashScreenState extends State<SplashScreen>
             );
           }
         }
-      }catch(error){
+      } catch (error) {
         debugPrint("\nSplash screen login implement failed due to $error!\n");
       }
-
     });
-
-
   }
-
-
 
   @override
   Widget build(BuildContext context) {

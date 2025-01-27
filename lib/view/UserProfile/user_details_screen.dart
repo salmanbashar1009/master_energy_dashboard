@@ -56,9 +56,7 @@ class UserDetailsScreen extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  onPressed: () {
-            
-                  },
+                  onPressed: () {},
                   icon: Icon(
                     Icons.arrow_back_ios,
                     color: Color(0xFF1D1F2C),
@@ -67,23 +65,25 @@ class UserDetailsScreen extends StatelessWidget {
                 ),
                 RichText(
                     text: TextSpan(children: [
-                      TextSpan(
-                        text: "Warranty Management ",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  TextSpan(
+                    text: "Warranty Management ",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 14,
                           color: Color(0xffA5A5AB),
                         ),
-                      ),
-                      TextSpan(
-                          text: "/ Warranty Details",
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  ),
+                  TextSpan(
+                      text: "/ Warranty Details",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: 14,
                             color: Color(0xff1D1F2C),
                           ))
-                    ])),
+                ])),
               ],
             ),
-            SizedBox(height: 32,),
+            SizedBox(
+              height: 32,
+            ),
             Text(
               "User Details",
               style: Theme.of(context).textTheme.headlineMedium!.copyWith(
@@ -107,7 +107,7 @@ class UserDetailsScreen extends StatelessWidget {
               decoration: BoxDecoration(
                   color: CupertinoColors.white,
                   borderRadius: BorderRadius.circular(20)),
-              child:Scrollbar(
+              child: Scrollbar(
                 controller: controller1,
                 interactive: true,
                 thumbVisibility: true,
@@ -120,7 +120,7 @@ class UserDetailsScreen extends StatelessWidget {
                     child: buildProductInfoColumn(products),
                   ),
                 ),
-              ) ,
+              ),
             ),
             SizedBox(height: 32),
             Text(
@@ -136,8 +136,7 @@ class UserDetailsScreen extends StatelessWidget {
               height: 216,
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20)),
+                  color: Colors.white, borderRadius: BorderRadius.circular(20)),
               child: Scrollbar(
                 controller: controller2,
                 interactive: true,
@@ -161,18 +160,17 @@ class UserDetailsScreen extends StatelessWidget {
 
   Column buildProductInfoColumn(List<Map<String, dynamic>> products) {
     return Column(children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Color(0xFFF6F8FA),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(10),
-                        topRight: Radius.circular(10),
-                      ),
-                    ),
-                    child: BodyHeader(),
-                  ),
-                  ProductInfo(products: products)
-                ]);
+      Container(
+        decoration: BoxDecoration(
+          color: Color(0xFFF6F8FA),
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(10),
+            topRight: Radius.circular(10),
+          ),
+        ),
+        child: BodyHeader(),
+      ),
+      ProductInfo(products: products)
+    ]);
   }
-
 }
