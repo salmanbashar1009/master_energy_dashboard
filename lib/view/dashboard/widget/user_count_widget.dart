@@ -18,7 +18,7 @@ class UserCountWidget extends StatelessWidget {
         Expanded(
           child: Container(
             padding: EdgeInsets.only(
-                left: 24.sp, top: 24.sp, right: 30.sp, bottom: 24.sp),
+                left: 24.w, top: 24.h, right: 30.w, bottom: 24.h),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12.r),
@@ -27,9 +27,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${allWarrantyProvider.batteryData.length}",
+                  "${userProfileProvider.allUsersModel.statistics?.totalBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 32.sp,
+                        fontSize: 32,
                         color: Color(0xff1F1F1F),
                       ),
                 ),
@@ -45,7 +45,7 @@ class UserCountWidget extends StatelessWidget {
                     Text(
                       "Total Batteries",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: Color(0xff1F1F1F),
                           ),
                       overflow: TextOverflow.ellipsis,
@@ -62,7 +62,7 @@ class UserCountWidget extends StatelessWidget {
         Expanded(
           child: Container(
             padding: EdgeInsets.only(
-                left: 24.sp, top: 24.sp, right: 30.sp, bottom: 24.sp),
+                left: 24.w, top: 24.h, right: 30.w, bottom: 24.h),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12.r),
@@ -71,9 +71,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${allWarrantyProvider.allActiveBatteries}",
+                  "${userProfileProvider.allUsersModel.statistics?.activeBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 32.sp,
+                        fontSize: 32,
                         color: Color(0xff1F1F1F),
                       ),
                 ),
@@ -89,7 +89,7 @@ class UserCountWidget extends StatelessWidget {
                     Text(
                       "Active Batteries",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: Color(0xff1F1F1F),
                           ),
                       overflow: TextOverflow.ellipsis,
@@ -106,7 +106,7 @@ class UserCountWidget extends StatelessWidget {
         Expanded(
           child: Container(
             padding: EdgeInsets.only(
-                left: 24.sp, top: 24.sp, right: 30.sp, bottom: 24.sp),
+                left: 24.w, top: 24.h, right: 30.w, bottom: 24.h),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12.r),
@@ -115,9 +115,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${userProfileProvider.totalUser}",
+                  "${userProfileProvider.allUsersModel.statistics?.activeUsers}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 32.sp,
+                        fontSize: 32,
                         color: Color(0xff1F1F1F),
                       ),
                 ),
@@ -133,7 +133,7 @@ class UserCountWidget extends StatelessWidget {
                     Text(
                       "Active User",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: Color(0xff1F1F1F),
                           ),
                       overflow: TextOverflow.ellipsis,

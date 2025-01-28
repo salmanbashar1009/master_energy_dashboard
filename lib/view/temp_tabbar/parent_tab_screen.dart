@@ -69,9 +69,9 @@ class VerticalTabs extends StatelessWidget {
               child: TabBarView(
                 children: [
                   // Tab 1: Warranty Management
-                  allWarrantyProvider.isDetailsShow
-                      ? WarrantyDetailScreen()
-                      : WarrantyManagementScreen(),
+                  // allWarrantyProvider.isDetailsShow
+                  //     ? WarrantyDetailScreen()
+                  //     : WarrantyManagementScreen(),
                   // Tab 2: User Dashboard
                   Container(
                     alignment: Alignment.topLeft,

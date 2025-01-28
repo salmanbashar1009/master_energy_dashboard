@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/model/battery_model.dart';
 import 'package:battary_warranty_dashboard/view/dashboard/widget/user_count_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,25 @@ class DashboardScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
+
+
+              // Expanded(
+              //   child: ListView.builder(
+              //     itemCount: allWarrantyProvider.batteryModel.batteries?.length ?? 0,
+              //     itemBuilder: (context, index) {
+              //       final battery = allWarrantyProvider.batteryModel.batteries![index];
+              //       return ListTile(
+              //         leading: battery.image != null
+              //             ? Image.network(battery.image!)
+              //             : Icon(Icons.battery_full),
+              //         title: Text(battery.name ?? 'No Name'),
+              //         subtitle: Text('Serial: ${battery.serialNumber ?? 'Unknown'}'),
+              //         trailing: Text('Status: ${battery.status ?? 'Unknown'}'),
+              //       );
+              //     },
+              //   ),
+              // ),
+
               SizedBox(
                 height: 20.h,
               ),
