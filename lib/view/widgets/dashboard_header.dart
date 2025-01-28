@@ -102,11 +102,11 @@ class DashboardHeader extends StatelessWidget {
               width: 30,
               height: 30,
               decoration: BoxDecoration(
-                color: Colors.black,
                 shape: BoxShape.circle,
+                color: Colors.black
               ),
               child: Icon(
-                Icons.person,
+                Icons.person_rounded,
                 size: 18,
                 color: Colors.white,
               ),
