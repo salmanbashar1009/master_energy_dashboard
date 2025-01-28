@@ -73,15 +73,19 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => ObscureProvider(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => AllWarrantyProvider(),
+        ChangeNotifierProxyProvider<LoginProvider, AllWarrantyProvider>(
+          create: (_) => AllWarrantyProvider(LoginProvider()),
+          update: (_, loginProvider, allWarrantyProvider) => AllWarrantyProvider(loginProvider),
         ),
         ChangeNotifierProvider<NotificationProvider>(
           create: (_) => NotificationProvider(),
         ),
-        ChangeNotifierProvider<UserProfileProvider>(
-          create: (_) => UserProfileProvider(),
+
+        ChangeNotifierProxyProvider<LoginProvider,UserProfileProvider>(
+          create: (_) => UserProfileProvider(LoginProvider()),
+          update: (_, loginProvider, userProfileProvider) => UserProfileProvider(loginProvider),
         ),
+
         ChangeNotifierProvider<GlobalSearchProvider>(
           create: (_) => GlobalSearchProvider(),
         ),
