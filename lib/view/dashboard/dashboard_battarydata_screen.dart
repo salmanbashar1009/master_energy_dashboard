@@ -18,152 +18,149 @@ class DashboardBattarydataScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(1.0),
-          child: Scrollbar(
-            thumbVisibility: true,
+        Scrollbar(
+          thumbVisibility: true,
+          controller: verticalControiller,
+          child: SingleChildScrollView(
             controller: verticalControiller,
-            child: SingleChildScrollView(
-              controller: verticalControiller,
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: 1000,
-                child: Column(
-                  children: [
-                    Table(
-                      columnWidths: const <int, TableColumnWidth>{
-                        0: FlexColumnWidth(2), // Adjust column widths as needed
-                        1: FlexColumnWidth(2),
-                        2: FlexColumnWidth(2),
-                        3: FlexColumnWidth(2),
-                        4: FlexColumnWidth(1),
-                        5: FlexColumnWidth(2),
-                      },
-                      children: [
-                        // Table Header Row
-                        TableRow(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(9),
-                              topRight: Radius.circular(9),
-                            ),
-                            color: Color(
-                                0xffF6F6FA), // Background color for the header
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              width: 978,
+              child: Column(
+                children: [
+                  Table(
+                    columnWidths: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(2), // Adjust column widths as needed
+                      1: FlexColumnWidth(2),
+                      2: FlexColumnWidth(2),
+                      3: FlexColumnWidth(2),
+                      4: FlexColumnWidth(2),
+                      5: FlexColumnWidth(1),
+                    },
+                    children: [
+                      // Table Header Row
+                      TableRow(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(9),
+                            topRight: Radius.circular(9),
                           ),
-                          children: [
-                            _buildHeaderCell('Product Name'),
-                            _buildHeaderCell('Serial Number'),
-                            _buildHeaderCell('Purchase Date'),
-                            _buildHeaderCell('Warranty Left'),
-                            _buildHeaderCell('Status'),
-                            _buildHeaderCell('Action'),
-                          ],
+                          color: Color(
+                              0xffF6F6FA), // Background color for the header
                         ),
-                        // Check if batteries are available
-                        if (batteries != null)
-                          ...batteries.take(2).map((battery) => _buildDataRow([
-                            "${battery.name}",
-                            "${battery.serialNumber}",
-                            "${battery.purchaseDate}",
-                            battery.warrantyLeft != null
-                                ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
-                                : 'N/A',
-                            Row(
-                              children: [
-                                ClipOval(
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: battery.status == "Active"
-                                          ? Colors.green
-                                          : Colors.amberAccent,
-                                    ),
-                                    padding: const EdgeInsets.all(4.0),
+                        children: [
+                          _buildHeaderCell('Product Name'),
+                          _buildHeaderCell('Serial Number'),
+                          _buildHeaderCell('Purchase Date'),
+                          _buildHeaderCell('Warranty Left'),
+                          _buildHeaderCell('Status'),
+                          _buildHeaderCell('Action'),
+                        ],
+                      ),
+                      // Check if batteries are available
+                      if (batteries != null)
+                        ...batteries.take(2).map((battery) => _buildDataRow([
+                          "${battery.name}",
+                          "${battery.serialNumber}",
+                          "${battery.purchaseDate}",
+                          battery.warrantyLeft != null
+                              ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
+                              : 'N/A',
+                          Row(
+                            children: [
+                              ClipOval(
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: battery.status == "Active"
+                                        ? Colors.green
+                                        : Colors.amberAccent,
                                   ),
+                                  padding: const EdgeInsets.all(4.0),
                                 ),
-                                SizedBox(width: 8.0),
-                                Text(battery.status ?? 'Unknown',
-                                    style: TextStyle(
-                                        color: Color(0xff1D1F2C),
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w500)),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    // View details logic
-                                    debugPrint(
-                                        'Viewing battery: ${battery.name}');
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(6),
-                                    width: 30,
-                                    height: 30,
-                                    decoration: BoxDecoration(
-                                      color: Color(0xFFF6F8FA),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Icon(
-                                      Icons.visibility_outlined,
-                                      color: Color(0xFF4A4C56),
-                                      size: 20.0,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 8.0),
-                                GestureDetector(
-                                  onTap: () {
-                                    // Delete logic
-                                    debugPrint(
-                                        'Deleting battery: ${battery.name}');
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(6),
-                                    width: 30,
-                                    height: 30,
-                                    decoration: BoxDecoration(
-                                      color: Color(0xFFF6F8FA),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Icon(
-                                      Icons.delete,
-                                      color: Colors.redAccent,
-                                      size: 20.0,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ]))
-                      ],
-                    ),
-                    // Pagination controls (if needed)
-                    Transform.translate(
-                      offset: Offset(0, 12),
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: GestureDetector(
-                          onTap: () {
-                            Provider.of<DashboardMenuProvider>(context,
-                                listen: false)
-                                .setSelectedIndex(2);
-                          },
-                          child: Text(
-                            "view all",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                fontSize: 12,
-                                color: Color(0xff777980),
-                                decoration: TextDecoration.underline),
+                              ),
+                              SizedBox(width: 8.0),
+                              Text(battery.status ?? 'Unknown',
+                                  style: TextStyle(
+                                      color: Color(0xff1D1F2C),
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500)),
+                            ],
                           ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  // View details logic
+                                  debugPrint(
+                                      'Viewing battery: ${battery.name}');
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(6),
+                                  width: 30,
+                                  height: 30,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFF6F8FA),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Icon(
+                                    Icons.visibility_outlined,
+                                    color: Color(0xFF4A4C56),
+                                    size: 20.0,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 8.0),
+                              GestureDetector(
+                                onTap: () {
+                                  // Delete logic
+                                  debugPrint(
+                                      'Deleting battery: ${battery.name}');
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(6),
+                                  width: 30,
+                                  height: 30,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFF6F8FA),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Icon(
+                                    Icons.delete,
+                                    color: Colors.redAccent,
+                                    size: 20.0,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ]))
+                    ],
+                  ),
+                  // Pagination controls (if needed)
+                  Transform.translate(
+                    offset: Offset(0, 12),
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: GestureDetector(
+                        onTap: () {
+                          Provider.of<DashboardMenuProvider>(context,
+                              listen: false)
+                              .setSelectedIndex(2);
+                        },
+                        child: Text(
+                          "view all",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                              fontSize: 12,
+                              color: Color(0xff777980),
+                              decoration: TextDecoration.underline),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

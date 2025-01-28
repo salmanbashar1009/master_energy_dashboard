@@ -178,16 +178,7 @@ class UserDetailsScreen extends StatelessWidget {
 
   Column buildProductInfoColumn(List<Map<String, dynamic>> products) {
     return Column(children: [
-      Container(
-        decoration: BoxDecoration(
-          color: Color(0xFFF6F8FA),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
-        ),
-        child: BodyHeader(),
-      ),
+      BodyHeader(),
       ProductInfo(products: products)
     ]);
   }

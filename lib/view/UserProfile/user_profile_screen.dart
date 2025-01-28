@@ -265,7 +265,7 @@ class UserProfileScreen extends StatelessWidget {
                 controller: verticalScrollController,
                 scrollDirection: Axis.horizontal,
                 child: SizedBox(
-                  width: 1000,
+                  width: 1028,
                   child: Center(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
