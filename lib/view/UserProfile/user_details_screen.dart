@@ -90,7 +90,7 @@ class UserDetailsScreen extends StatelessWidget {
                   color: Color(0xFF1D1F2C), fontWeight: FontWeight.w500),
             ),
             SizedBox(height: 16),
-            UserInfoTile(),
+            //UserInfoTile(),
             SizedBox(height: 32),
             Text(
               "All batteries",
