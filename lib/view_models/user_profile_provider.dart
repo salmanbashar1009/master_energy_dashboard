@@ -9,157 +9,7 @@ class UserProfileProvider extends ChangeNotifier {
 
   // User data
   late final List<Map<String, dynamic>> _userData = [
-    {
-      "name": "tasrif",
-      "email": "tasrif@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-24",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-25",
-          "Serial Number": "AA-BB-CC-DD",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-26",
-          "Serial Number": "FF-GG-HH-II",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-27",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "sabbir",
-      "email": "shamim@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-28",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-29",
-          "Serial Number": "AA-BB-CC-DD",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-30",
-          "Serial Number": "FF-GG-HH-II",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-31",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "sohan",
-      "email": "sohan@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-32",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-33",
-          "Serial Number": "AA-BB-CC-DD",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-34",
-          "Serial Number": "FF-GG-HH-II",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-35",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
-    {
-      "name": "Shamim",
-      "email": "shamim@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-36",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-37",
-          "Serial Number": "AA-BB-CC-DD",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-38",
-          "Serial Number": "FF-GG-HH-II",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-39",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
-    },
+
     {
       "name": "wahab",
       "email": "wahab@gmail.com",
@@ -246,12 +96,27 @@ class UserProfileProvider extends ChangeNotifier {
 
   List<Map<String, dynamic>> get singleUserData => _singleUserData;
 
-  void fetchSingleUserData(int index) {
-    if (index >= 0 && index < _userData.length) {
-      _singleUserData = [_userData[index]];
-      notifyListeners();
+  void fetchSingleUserData(int id) {
+    // Fetch the single user data based on the ID
+    final user = allUsersModel.users?.firstWhere(
+          (user) => user.id == id,
+
+    );
+
+    if (user != null) {
+      // Update _singleUserData with the user data
+      _singleUserData = [user.toJson()]; // Assuming user has a `toJson()` method
+    } else {
+      _singleUserData = []; // Clear if no user is found
     }
+
+    debugPrint("Single user data : ${_singleUserData[0]["name"]}");
+
+    notifyListeners(); // Notify listeners about the change
   }
+
+
+
 
   //
   int _totalUser = 0;
