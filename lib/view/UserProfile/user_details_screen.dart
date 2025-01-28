@@ -14,6 +14,7 @@ class UserDetailsScreen extends StatelessWidget {
     final ScrollController controller1 = ScrollController();
     final ScrollController controller2 = ScrollController();
 
+    // This list is a demo data. Remove it when API is implemented
     final List<Map<String, dynamic>> products = [
       {
         'Product Name': 'Motorcycle Battery 12v-4L',
@@ -57,9 +58,7 @@ class UserDetailsScreen extends StatelessWidget {
               children: [
                 IconButton(
                   onPressed: () {
-                    Provider.of<DashboardMenuProvider>(
-                        context,
-                        listen: false)
+                    Provider.of<DashboardMenuProvider>(context, listen: false)
                         .toggleIsUserDetailScreen(false);
                   },
                   icon: Icon(
@@ -68,22 +67,27 @@ class UserDetailsScreen extends StatelessWidget {
                     size: 24,
                   ),
                 ),
-                RichText(
-                    text: TextSpan(children: [
-                  TextSpan(
-                    text: "Warranty Management ",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 14,
-                          color: Color(0xffA5A5AB),
+                Expanded(
+                  child: RichText(
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
+                      text: TextSpan(children: [
+                        TextSpan(
+                          text: "Warranty Management ",
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                fontSize: 14,
+                                color: Color(0xffA5A5AB),
+                              ),
                         ),
-                  ),
-                  TextSpan(
-                      text: "/ Warranty Details",
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14,
-                            color: Color(0xff1D1F2C),
-                          ))
-                ])),
+                        TextSpan(
+                            text: "/ Warranty Details",
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      fontSize: 14,
+                                      color: Color(0xff1D1F2C),
+                                    ))
+                      ])),
+                ),
               ],
             ),
             SizedBox(
@@ -91,6 +95,9 @@ class UserDetailsScreen extends StatelessWidget {
             ),
             Text(
               "User Details",
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   color: Color(0xFF1D1F2C), fontWeight: FontWeight.w500),
             ),
@@ -99,6 +106,9 @@ class UserDetailsScreen extends StatelessWidget {
             SizedBox(height: 32),
             Text(
               "All batteries",
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: Theme.of(context)
                   .textTheme
                   .headlineMedium!
@@ -130,6 +140,9 @@ class UserDetailsScreen extends StatelessWidget {
             SizedBox(height: 32),
             Text(
               "Requested for Warranty",
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: Theme.of(context)
                   .textTheme
                   .headlineMedium!
