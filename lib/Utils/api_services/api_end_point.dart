@@ -4,6 +4,11 @@ class AppUrls {
   static const String login = '$baseUrl/users/login';
   static const String allBattery = '$baseUrl/battery/my-batteries';
   static const String allUsers = '$baseUrl/users/stats';
+  static const String dashboardData = '$baseUrl/users/stats';
+
+  static  String singleUserData(id) => '$baseUrl/users/complete-profile/${id}';
+
+
 
 
 

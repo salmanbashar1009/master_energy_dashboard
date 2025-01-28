@@ -4,6 +4,7 @@ import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart'
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../view/UserProfile/user_details_screen.dart';
 import '../view/warranty_management/warranty_detail_screen.dart';
 import '../view/warranty_management/warranty_managment_screen.dart';
 
@@ -26,6 +27,7 @@ class DashboardMenuProvider with ChangeNotifier {
     NotificationScreen(),
     AdminProfileScreen(),
     WarrantyDetailScreen(),
+    UserDetailsScreen()
   ];
 
   List<Widget> get screens => _screens;
