@@ -35,7 +35,7 @@ class DashboardUserdataScreen extends StatelessWidget {
             controller: verticalControiller,
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: 1000,
+              width: 978,
 
               child: Column(
                 children: [
@@ -108,7 +108,13 @@ class DashboardUserdataScreen extends StatelessWidget {
                                         context,
                                         listen: false,
 
-                                      ).setSelectedIndex(6);
+                                      ).setSelectedIndex(1);
+
+                                      Provider.of<DashboardMenuProvider>(
+                                        context,
+                                        listen: false,
+
+                                      ).toggleIsUserDetailScreen(true);
 
 
                                     },
