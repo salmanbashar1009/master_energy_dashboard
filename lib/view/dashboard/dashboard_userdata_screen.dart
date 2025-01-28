@@ -108,7 +108,13 @@ class DashboardUserdataScreen extends StatelessWidget {
                                         context,
                                         listen: false,
 
-                                      ).setSelectedIndex(6);
+                                      ).setSelectedIndex(1);
+
+                                      Provider.of<DashboardMenuProvider>(
+                                        context,
+                                        listen: false,
+
+                                      ).toggleIsUserDetailScreen(true);
 
 
                                     },
