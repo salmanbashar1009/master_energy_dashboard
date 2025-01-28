@@ -17,7 +17,9 @@ class UserInfoTile extends StatelessWidget {
       height: 120,
       padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(12)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,13 +46,13 @@ class UserInfoTile extends StatelessWidget {
                 child: Image.asset(
                   'assets/images/user1.png',
                   width: 72,
-                  height: 72, // Add your logo asset
-                  fit: BoxFit.contain,
+                  height: 72,
+                  fit: BoxFit.contain, // Add your logo asset
                 ),
               ),
             ),
           ),
-           SizedBox(width: 16.w),
+          SizedBox(width: 16.w),
           // Title and Subtitle
           Expanded(
             flex: 10,
@@ -58,78 +60,80 @@ class UserInfoTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      '${userProfileProvider.singleUserData[0]['name']}',
-                      softWrap: true,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                              color: Color(
-                            (0xFF1D1F2C),
-                          )),
+                  Text(
+                    '${userProfileProvider.singleUserData[0]["name"]}',
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: const Color(0xFF1D1F2C),
                     ),
                   ),
-                  SizedBox(
-                    height: 12.h,
-                  ),
-                  Expanded(
-                    child: RichText(
-                        overflow: TextOverflow.ellipsis,
-                        softWrap: true,
-                        text: TextSpan(children: [
-                      TextSpan(
-                        text: "E-mail: ",
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Color(0xFF070707),
-                            ),
-                      ),
-                      TextSpan(
-                          text: '${userProfileProvider.singleUserData[0]['email']}',
+                  SizedBox(height: 12.h),
+                  RichText(
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "E-mail: ",
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Color(0xFF4A4C56),
-                              ))
-                    ])),
+                            color: const Color(0xFF070707),
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                          '${userProfileProvider.singleUserData[0]["email"]}',
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: const Color(0xFF4A4C56),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   SizedBox(height: 12.h),
-                  Expanded(
-                    child: RichText(
-                       overflow: TextOverflow.ellipsis,
-                        softWrap: true,
-                        text: TextSpan(children: [
-                      TextSpan(
-                        text: "Joined: ",
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Color(0xFF070707),
-                            ),
-                      ),
-                      TextSpan(
+                  RichText(
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Joined: ",
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: const Color(0xFF070707),
+                          ),
+                        ),
+                        TextSpan(
                           text: " 10 December 2020",
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Color(0xFF4A4C56),
-                              ))
-                    ])),
+                            color: const Color(0xFF4A4C56),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
           ),
-          Spacer(),
+          const Spacer(),
           GestureDetector(
-            onTap: () {},
-            child: Expanded(
-              child: Container(
-                  padding: EdgeInsets.all(6),
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                      color: Color(0xFFF6F8FA),
-                      borderRadius: BorderRadius.circular(8)),
-                  child: Image.asset(
-                    "assets/images/delete.png",
-                    fit: BoxFit.contain,
-                    width: 16,
-                    height: 16,
-                  )),
+            onTap: () {
+              debugPrint("Delete action tapped");
+            },
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF6F8FA),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Image.asset(
+                "assets/images/delete.png",
+                fit: BoxFit.contain,
+                width: 16,
+                height: 16,
+              ),
             ),
           ),
         ],

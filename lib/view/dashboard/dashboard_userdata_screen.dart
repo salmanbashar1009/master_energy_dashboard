@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class DashboardUserdataScreen extends StatelessWidget {
   DashboardUserdataScreen({super.key});
@@ -12,6 +13,7 @@ class DashboardUserdataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final userProfileProvider = Provider.of<UserProfileProvider>(context);
     final allUsersModel = userProfileProvider.allUsersModel;
+    final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
     final users = allUsersModel.users ?? [];
     final currentPage = userProfileProvider.currentPage;
     final totalPages = userProfileProvider.totalPages;
@@ -19,139 +21,138 @@ class DashboardUserdataScreen extends StatelessWidget {
     final ScrollController verticalControiller = ScrollController();
 
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16),
-          decoration: BoxDecoration(
-            color: CupertinoColors.white,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Scrollbar(
-            thumbVisibility: true,
+      body: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.only(left: 2, top: 16, bottom: 16),
+        decoration: BoxDecoration(
+          color: CupertinoColors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Scrollbar(
+          thumbVisibility: true,
+          controller: verticalControiller,
+          child: SingleChildScrollView(
             controller: verticalControiller,
-            child: SingleChildScrollView(
-              controller: verticalControiller,
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: 1000,
-                child: Column(
-                  children: [
-                    // Table with rows
-                    Table(
-                      columnWidths: const <int, TableColumnWidth>{
-                        0: FlexColumnWidth(2),
-                        1: FlexColumnWidth(2),
-                        2: FlexColumnWidth(2),
-                        3: FlexColumnWidth(2),
-                        4: FlexColumnWidth(1),
-                      },
-                      children: [
-                        // Table Header Row
-                        TableRow(
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(9),
-                              topRight: Radius.circular(9),
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              width: 1000,
+              child: Column(
+                children: [
+                  // Table with rows
+                  Table(
+                    columnWidths: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(2),
+                      1: FlexColumnWidth(2),
+                      2: FlexColumnWidth(2),
+                      3: FlexColumnWidth(2),
+                      4: FlexColumnWidth(1),
+                    },
+                    children: [
+                      // Table Header Row
+                      TableRow(
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(9),
+                            topRight: Radius.circular(9),
+                          ),
+                          color: Color(0xffF6F6FA),
+                        ),
+                        children: [
+                          _buildHeaderCell('User Name'),
+                          _buildHeaderCell('E-Mail'),
+                          _buildHeaderCell('Active Battery'),
+                          _buildHeaderCell('Total Battery'),
+                          _buildHeaderCell('Action'),
+                        ],
+                      ),
+                      // Dynamic Data Rows
+                      ...users.take(2).map((user) {
+                        final activeBatteries = user.activeBatteries ?? 0;
+                        final totalBatteries = user.totalBatteries ?? 0;
+
+                        return TableRow(
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
                             ),
-                            color: Color(0xffF6F6FA),
                           ),
                           children: [
-                            _buildHeaderCell('User Name'),
-                            _buildHeaderCell('E-Mail'),
-                            _buildHeaderCell('Active Battery'),
-                            _buildHeaderCell('Total Battery'),
-                            _buildHeaderCell('Action'),
-                          ],
-                        ),
-                        // Dynamic Data Rows
-                        ...users.take(2).map((user) {
-                          final activeBatteries = user.activeBatteries ?? 0;
-                          final totalBatteries = user.totalBatteries ?? 0;
-
-                          return TableRow(
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
-                              ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
                             ),
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        userProfileProvider.fetchSingleUserData(user.id!);
-                                        Provider.of<DashboardMenuProvider>(
-                                          context,
-                                          listen: false,
-                                        ).setSelectedIndex(5);
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(6),
-                                        width: 30,
-                                        height: 30,
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFFF6F8FA),
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: const Icon(
-                                          Icons.visibility_outlined,
-                                          color: Color(0xFF4A4C56),
-                                          size: 20.0,
-                                        ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: ()async {
+                                      await  usertDetailProvider.setId(user.id!);
+                                      userProfileProvider.fetchSingleUserData(user.id!);
+                                      Provider.of<DashboardMenuProvider>(
+                                        context,
+                                        listen: false,
+                                      ).setSelectedIndex(6);
+
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Icon(
+                                        Icons.visibility_outlined,
+                                        color: Color(0xFF4A4C56),
+                                        size: 20.0,
                                       ),
                                     ),
-                                  ],
+                                  ),
+                                ],
 
-                                ),
                               ),
-                            ],
-                          );
-                        }).toList(),
-
-                      ],
-                    ),
-                    // Pagination controls (if needed)
-                    Transform.translate(
-                      offset: const Offset(0, 12),
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: GestureDetector(
-                          onTap: () {
-                            // Logic for "view all" link
-                          },
-                          child: Text(
-                            "view all",
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 12,
-                              color: const Color(0xff777980),
-                              decoration: TextDecoration.underline,
                             ),
+                          ],
+                        );
+                      }).toList(),
+
+                    ],
+                  ),
+                  // Pagination controls (if needed)
+                  Transform.translate(
+                    offset: const Offset(0, 12),
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: GestureDetector(
+                        onTap: () {
+
+                        },
+                        child: Text(
+                          "view all",
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: 12,
+                            color: const Color(0xff777980),
+                            decoration: TextDecoration.underline,
                           ),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

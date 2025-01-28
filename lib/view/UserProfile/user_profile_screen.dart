@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class UserProfileScreen extends StatelessWidget {
   const UserProfileScreen({super.key});
@@ -11,6 +12,7 @@ class UserProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final userProfileProvider = Provider.of<UserProfileProvider>(context);
+    final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
     final allUsersModel = userProfileProvider.allUsersModel;
     final users = allUsersModel.users ?? [];
     final currentPage = userProfileProvider.currentPage;
@@ -257,7 +259,7 @@ class UserProfileScreen extends StatelessWidget {
             ),
             // Table with rows
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
+          padding: const EdgeInsets.all(15.0),
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16),
@@ -335,12 +337,14 @@ class UserProfileScreen extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       GestureDetector(
-                                        onTap: () {
-                                          userProfileProvider.fetchSingleUserData(user.id!);
+                                        onTap: () async {
+                                          debugPrint("\nUser ID : ${user.id}\n");
+                                        await  usertDetailProvider.setId(user.id!);
+                                           userProfileProvider.fetchSingleUserData(user.id!);
                                           Provider.of<DashboardMenuProvider>(
                                             context,
                                             listen: false,
-                                          ).setSelectedIndex(5);
+                                          ).setSelectedIndex(6);
                                         },
                                         child: Container(
                                           padding: const EdgeInsets.all(6),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
+import '../../view_models/user_profile_provider.dart';
 
 class DashboardBattarydataScreen extends StatelessWidget {
   const DashboardBattarydataScreen({super.key});
@@ -10,7 +11,8 @@ class DashboardBattarydataScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
-    final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+
 
     final batteryModel = allWarrantyProvider.batteryModel;
     final batteries = batteryModel?.batteries;

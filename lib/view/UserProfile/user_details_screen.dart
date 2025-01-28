@@ -1,54 +1,26 @@
+import 'package:battary_warranty_dashboard/view/UserProfile/widgets/user_info_tile.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/widgets/body_header.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/widgets/product_info.dart';
-import 'package:battary_warranty_dashboard/view/UserProfile/widgets/user_info_tile.dart';
 import 'package:provider/provider.dart';
+
+import '../../view_models/usert_detail_provider.dart';
 
 class UserDetailsScreen extends StatelessWidget {
   const UserDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final usertDetailProvider = context.watch<UsertDetailProvider>();
+
     final ScrollController controller1 = ScrollController();
     final ScrollController controller2 = ScrollController();
 
-    // This list is a demo data. Remove it when API is implemented
-    final List<Map<String, dynamic>> products = [
-      {
-        'Product Name': 'Motorcycle Battery 12v-4L',
-        'Serial Number': 'ME 875698',
-        'Issue Date': '2024-01-15',
-        'Warranty Left': '9 month 12 days',
-        'Status': 'Active',
-      },
-      {
-        'Product Name': 'Motorcycle Battery 12v-6.5L',
-        'Serial Number': 'ME 875698',
-        'Issue Date': '2023-05-19',
-        'Warranty Left': '9 month 12 days',
-        'Status': 'Active',
-      },
-      {
-        'Product Name': 'Motorcycle Battery 12v-6.5L',
-        'Serial Number': 'ME 875698',
-        'Issue Date': '2021-06-15',
-        'Warranty Left': '0 month 00 days',
-        'Status': 'Expire',
-      },
-      {
-        'Product Name': 'Motorcycle Battery 12v-6.5L',
-        'Serial Number': 'ME 875698',
-        'Issue Date': '2021-06-15',
-        'Warranty Left': '0 month 00 days',
-        'Status': 'Expire',
-      },
-    ];
-
     return Container(
-      color: Color(0xFFECEFF3),
-      padding: EdgeInsets.all(40),
+      color: const Color(0xFFECEFF3),
+      padding: const EdgeInsets.all(40),
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -61,7 +33,7 @@ class UserDetailsScreen extends StatelessWidget {
                     Provider.of<DashboardMenuProvider>(context, listen: false)
                         .toggleIsUserDetailScreen(false);
                   },
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.arrow_back_ios,
                     color: Color(0xFF1D1F2C),
                     size: 24,
@@ -69,126 +41,381 @@ class UserDetailsScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: RichText(
-                      overflow: TextOverflow.ellipsis,
-                      softWrap: true,
-                      text: TextSpan(children: [
+                    overflow: TextOverflow.ellipsis,
+                    text: TextSpan(
+                      children: [
                         TextSpan(
                           text: "Warranty Management ",
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                fontSize: 14,
-                                color: Color(0xffA5A5AB),
-                              ),
+                            fontSize: 14,
+                            color: const Color(0xffA5A5AB),
+                          ),
                         ),
                         TextSpan(
-                            text: "/ Warranty Details",
-                            style:
-                                Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      fontSize: 14,
-                                      color: Color(0xff1D1F2C),
-                                    ))
-                      ])),
+                          text: "/ Warranty Details",
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: 14,
+                            color: const Color(0xff1D1F2C),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
-            SizedBox(
-              height: 32,
-            ),
+            const SizedBox(height: 32),
             Text(
               "User Details",
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               softWrap: true,
               style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  color: Color(0xFF1D1F2C), fontWeight: FontWeight.w500),
+                color: const Color(0xFF1D1F2C),
+                fontWeight: FontWeight.w500,
+              ),
             ),
-            SizedBox(height: 16),
-            //UserInfoTile(),
-            SizedBox(height: 32),
+            const SizedBox(height: 16),
+            const UserInfoTile(),
+            const SizedBox(height: 32),
             Text(
-              "All batteries",
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              softWrap: true,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium!
-                  .copyWith(fontSize: 18, color: Color(0xFF1D1F2C)),
+              "All Batteries",
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                fontSize: 18,
+                color: const Color(0xFF1D1F2C),
+              ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Container(
               width: double.infinity,
               height: 344,
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
+                color: CupertinoColors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Scrollbar(
                 controller: controller1,
-                interactive: true,
                 thumbVisibility: true,
-                scrollbarOrientation: ScrollbarOrientation.bottom,
                 child: SingleChildScrollView(
                   controller: controller1,
                   scrollDirection: Axis.horizontal,
                   child: SizedBox(
                     width: 1000,
-                    child: buildProductInfoColumn(products),
+                    child: Column(
+                      children: [
+                        // Table Header
+                        Table(
+                          columnWidths: const {
+                            0: FlexColumnWidth(2),
+                            1: FlexColumnWidth(2),
+                            2: FlexColumnWidth(2),
+                            3: FlexColumnWidth(2),
+                            4: FlexColumnWidth(1),
+                            5: FlexColumnWidth(2),
+                          },
+                          children: [
+                            TableRow(
+                              decoration: const BoxDecoration(
+                                color: Color(0xffF6F6FA),
+                              ),
+                              children: [
+                                _buildHeaderCell('Product Name'),
+                                _buildHeaderCell('Serial Number'),
+                                _buildHeaderCell('Purchase Date'),
+                                _buildHeaderCell('Warranty Left'),
+                                _buildHeaderCell('Status'),
+                                _buildHeaderCell('Action'),
+                              ],
+                            ),
+                            ...usertDetailProvider.singleUserData.data?.batteries
+                                ?.map((battery) => _buildDataRow([
+                              battery.name ?? 'N/A',
+                              battery.serialNumber ?? 'N/A',
+                              battery.purchaseDate ?? 'N/A',
+                              battery.warrantyLeft != null
+                                  ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
+                                  : 'N/A',
+                              Row(
+                                children: [
+                                  ClipOval(
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: battery.status == "Active"
+                                            ? Colors.green
+                                            : Colors.amberAccent,
+                                      ),
+                                      padding: const EdgeInsets.all(4.0),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8.0),
+                                  Text(
+                                    battery.status ?? 'Unknown',
+                                    style: const TextStyle(
+                                      color: Color(0xff1D1F2C),
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      debugPrint(
+                                          'Viewing battery: ${battery.name}');
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Icon(
+                                        Icons.visibility_outlined,
+                                        color: Color(0xFF4A4C56),
+                                        size: 20.0,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8.0),
+                                  GestureDetector(
+                                    onTap: () {
+                                      debugPrint(
+                                          'Deleting battery: ${battery.name}');
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Icon(
+                                        Icons.delete,
+                                        color: Colors.redAccent,
+                                        size: 20.0,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ]))
+                                .toList() ??
+                                [],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             Text(
               "Requested for Warranty",
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              softWrap: true,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium!
-                  .copyWith(fontSize: 18, color: Color(0xFF1D1F2C)),
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                fontSize: 18,
+                color: const Color(0xFF1D1F2C),
+              ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Container(
               width: double.infinity,
-              height: 216,
-              padding: EdgeInsets.all(16),
+              height: 344,
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                color: CupertinoColors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Scrollbar(
-                controller: controller2,
-                interactive: true,
+                controller: controller1,
                 thumbVisibility: true,
-                scrollbarOrientation: ScrollbarOrientation.bottom,
                 child: SingleChildScrollView(
-                  controller: controller2,
+                  controller: controller1,
                   scrollDirection: Axis.horizontal,
                   child: SizedBox(
                     width: 1000,
-                    child: buildProductInfoColumn(products),
+                    child: Column(
+                      children: [
+                        // Table Header
+                        Table(
+                          columnWidths: const {
+                            0: FlexColumnWidth(2),
+                            1: FlexColumnWidth(2),
+                            2: FlexColumnWidth(2),
+                            3: FlexColumnWidth(2),
+                            4: FlexColumnWidth(1),
+                            5: FlexColumnWidth(2),
+                          },
+                          children: [
+                            TableRow(
+                              decoration: const BoxDecoration(
+                                color: Color(0xffF6F6FA),
+                              ),
+                              children: [
+                               // _buildHeaderCell('Product Name'),
+                                _buildHeaderCell('Serial Number'),
+                                _buildHeaderCell('Purchase Date'),
+                                //_buildHeaderCell('Warranty Left'),
+                                _buildHeaderCell('Status'),
+                                _buildHeaderCell('Action'),
+                              ],
+                            ),
+                            ...usertDetailProvider.singleUserData.data?.warranties
+                                ?.map((battery) => _buildDataRow([
+                            //  battery.name ?? 'N/A',
+                              battery.serialNumber ?? 'N/A',
+                              battery.requestDate ?? 'N/A',
+                              // battery.warrantyLeft != null
+                              //     ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
+                              //     : 'N/A',
+                              Row(
+                                children: [
+                                  ClipOval(
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: battery.status == "Active"
+                                            ? Colors.green
+                                            : Colors.amberAccent,
+                                      ),
+                                      padding: const EdgeInsets.all(4.0),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8.0),
+                                  Text(
+                                    battery.status ?? 'Unknown',
+                                    style: const TextStyle(
+                                      color: Color(0xff1D1F2C),
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Icon(
+                                        Icons.visibility_outlined,
+                                        color: Color(0xFF4A4C56),
+                                        size: 20.0,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8.0),
+                                  GestureDetector(
+                                    onTap: () {
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Icon(
+                                        Icons.delete,
+                                        color: Colors.redAccent,
+                                        size: 20.0,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ]))
+                                .toList() ??
+                                [],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            )
           ],
         ),
       ),
     );
   }
 
-  Column buildProductInfoColumn(List<Map<String, dynamic>> products) {
-    return Column(children: [
-      Container(
-        decoration: BoxDecoration(
-          color: Color(0xFFF6F8FA),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
+  Widget _buildHeaderCell(String text) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 14,
+          color: Color(0xff1D1F2C),
+          fontWeight: FontWeight.w500,
         ),
-        child: BodyHeader(),
+        textAlign: TextAlign.left,
       ),
-      ProductInfo(products: products)
-    ]);
+    );
+  }
+
+  TableRow _buildDataRow(List<dynamic> cells) {
+    return TableRow(
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Color(0xffE9E6F5), width: 1),
+        ),
+      ),
+      children: cells.map((cell) {
+        if (cell is Row) {
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: cell,
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            cell,
+            textAlign: TextAlign.left,
+            style: const TextStyle(
+              color: Color(0xff1D1F2C),
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Column buildProductInfoColumn(List<Map<String, dynamic>> products) {
+    return Column(
+      children: [
+        Container(
+          decoration: const BoxDecoration(
+            color: Color(0xFFF6F8FA),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
+          child: const BodyHeader(),
+        ),
+        ProductInfo(products: products),
+      ],
+    );
   }
 }
