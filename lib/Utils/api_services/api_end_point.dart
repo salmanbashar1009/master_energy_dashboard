@@ -1,5 +1,10 @@
 class AppUrls {
   AppUrls._();
   static const String baseUrl = 'http://192.168.40.47:3000';
-  static const String login = 'http://192.168.40.47:3000/users/login';
+  static const String login = '$baseUrl/users/login';
+  static const String allBattery = '$baseUrl/battery/my-batteries';
+  static const String allUsers = '$baseUrl/users/stats';
+
+
+
 }

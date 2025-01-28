@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 
+import '../Utils/api_services/api_end_point.dart';
+import '../Utils/api_services/network_caller.dart';
+import '../model/all_users_model.dart';
+import 'login_provider.dart';
+
 class UserProfileProvider extends ChangeNotifier {
-  UserProfileProvider() {
-    countTotalUser();
-  }
 
   // User data
   late final List<Map<String, dynamic>> _userData = [
@@ -199,49 +201,46 @@ class UserProfileProvider extends ChangeNotifier {
 
     // Other user data goes here...
   ];
-  late List<Map<String, dynamic>> _battaryData = [
-    {
-      "Product Name": "Battery-1",
-      "Serial Number": "EE-EE-LL-JJ",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "09",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-2",
-      "Serial Number": "AA-BB-CC-DD",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "08",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-3",
-      "Serial Number": "FF-GG-HH-II",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "07",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-4",
-      "Serial Number": "JJ-KK-LL-MM",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "06",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-5",
-      "Serial Number": "NN-OO-PP-QQ",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "05",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
+  UserProfileProvider(this.loginProvider) {
+    fetchUserData();
+  }
+  LoginProvider loginProvider;
 
-  ];
+  AllUsersModel _allUsersModel=AllUsersModel();
+
+  AllUsersModel get allUsersModel =>_allUsersModel;
+
+
+
+
+  Future<void> fetchUserData() async {
+    debugPrint("\nUser token profile : ${loginProvider.userData?.token}\n");
+
+    try {
+      // Make API call using NetworkCaller
+      final response = await NetworkCaller().getRequest(
+        AppUrls.allUsers,
+        token: loginProvider.userData?.token,
+      );
+
+      debugPrint("\nResponse Data all: ${response.responseData}\n");
+      debugPrint("Status Code: ${response.statusCode}");
+
+      // Handle response success
+      if (response.isSuccess) {
+        // Parse response data into BatteryModel
+        _allUsersModel = AllUsersModel.fromJson(response.responseData);
+        debugPrint("\nAllUser Model Data: ${_allUsersModel.users}\n");
+
+        notifyListeners(); // Notify listeners of data update
+      } else {
+        debugPrint("\nFailed to fetch battery data: ${response.responseData['message'] ?? 'Unknown error'}.\n");
+      }
+    } catch (e) {
+      // Log and handle any errors
+      debugPrint('Error Fetching Battery Data: $e');
+    }
+  }
   //SINGLE user data
   List<Map<String, dynamic>> _singleUserData = [];
 
