@@ -22,6 +22,7 @@ import 'package:battary_warranty_dashboard/view_models/notification_provider.dar
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/splash_screen_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -84,6 +85,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProxyProvider<LoginProvider,UserProfileProvider>(
           create: (_) => UserProfileProvider(LoginProvider()),
           update: (_, loginProvider, userProfileProvider) => UserProfileProvider(loginProvider),
+        ),
+        ChangeNotifierProxyProvider<LoginProvider,UsertDetailProvider>(
+          create: (_) => UsertDetailProvider(LoginProvider()),
+          update: (_, loginProvider, usertDetailProvider) => UsertDetailProvider(loginProvider),
         ),
 
         ChangeNotifierProvider<GlobalSearchProvider>(

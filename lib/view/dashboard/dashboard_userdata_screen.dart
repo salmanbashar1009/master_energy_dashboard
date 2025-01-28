@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/user_profile_provider.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class DashboardUserdataScreen extends StatelessWidget {
   DashboardUserdataScreen({super.key});
@@ -11,6 +12,7 @@ class DashboardUserdataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final userProfileProvider = Provider.of<UserProfileProvider>(context);
     final allUsersModel = userProfileProvider.allUsersModel;
+    final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
     final users = allUsersModel.users ?? [];
     final currentPage = userProfileProvider.currentPage;
     final totalPages = userProfileProvider.totalPages;
@@ -20,6 +22,8 @@ class DashboardUserdataScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         width: double.infinity,
+        padding: const EdgeInsets.only(left: 2, top: 16, bottom: 16),
+
         decoration: BoxDecoration(
           color: CupertinoColors.white,
           borderRadius: BorderRadius.circular(20),
@@ -31,7 +35,8 @@ class DashboardUserdataScreen extends StatelessWidget {
             controller: verticalControiller,
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: 978,
+              width: 1000,
+
               child: Column(
                 children: [
                   // Table with rows
@@ -94,14 +99,17 @@ class DashboardUserdataScreen extends StatelessWidget {
                               child: Row(
                                 children: [
                                   GestureDetector(
-                                    onTap: () {
+
+                                    onTap: ()async {
+                                      await  usertDetailProvider.setId(user.id!);
+
                                       userProfileProvider.fetchSingleUserData(user.id!);
                                       Provider.of<DashboardMenuProvider>(
                                         context,
                                         listen: false,
-                                      ).setSelectedIndex(1);
 
-                                      Provider.of<DashboardMenuProvider>(context,listen: false).toggleIsUserDetailScreen(true);
+                                      ).setSelectedIndex(6);
+
 
                                     },
                                     child: Container(
@@ -136,7 +144,7 @@ class DashboardUserdataScreen extends StatelessWidget {
                       alignment: Alignment.bottomRight,
                       child: GestureDetector(
                         onTap: () {
-                          // Logic for "view all" link
+
                         },
                         child: Text(
                           "view all",
