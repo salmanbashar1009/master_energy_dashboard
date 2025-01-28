@@ -29,159 +29,158 @@ class AllWarrantyScreen extends StatelessWidget {
             // Filter and Search Inputs
             allWarrantyProvider.isFilterPress
                 ? Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 26, vertical: 10),
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Color(0xffFFFFFF),
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.all(34),
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.1,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Product Name",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: Color(0xff1D1F2C),
-                                                  fontSize: 14),
-                                        ),
-                                        SizedBox(
-                                          height: 23.h,
-                                        ), // Label for Name
-
-                                        SizedBox(
-                                          child: TextField(
-                                            controller: allWarrantyProvider
-                                                .productNameController, // Bind controller to TextField
-                                            onChanged: (value) {
-                                              allWarrantyProvider
-                                                  .updateProductName(value);
-                                            },
-                                            decoration: InputDecoration(
-                                              fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: allWarrantyProvider
-                                                      .productName.isNotEmpty
-                                                  ? IconButton(
-                                                      icon: Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        allWarrantyProvider
-                                                            .clearProductName();
-                                                      },
-                                                    )
-                                                  : null,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(width: 10.w),
-                                  SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.1,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Product Serial",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: Color(0xff1D1F2C),
-                                                  fontSize: 14),
-                                        ),
-                                        SizedBox(
-                                          height: 23.h,
-                                        ), // Label for Name
-
-                                        SizedBox(
-                                          child: TextField(
-                                            controller: allWarrantyProvider
-                                                .productSerialController, // Bind controller to TextField
-                                            onChanged: (value) {
-                                              allWarrantyProvider
-                                                  .updateProductSerial(value);
-                                            },
-                                            decoration: InputDecoration(
-                                              fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: allWarrantyProvider
-                                                      .productSerial.isNotEmpty
-                                                  ? IconButton(
-                                                      icon: Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        allWarrantyProvider
-                                                            .clearProductSerial();
-                                                      },
-                                                    )
-                                                  : null,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
+                  padding: const EdgeInsets.only(right: 32.0,bottom: 16,left: 32),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Container(
+                          width: 1000,
+                          padding: EdgeInsets.symmetric(vertical: 20,horizontal: 2),
+                          decoration: BoxDecoration(
+                            color: Color(0xffFFFFFF),
+                            borderRadius: BorderRadius.circular(12.r),
                           ),
-                          SizedBox(width: 10.w),
-                        ],
-                      ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              SizedBox(
+                                width:
+                                    MediaQuery.of(context).size.width * 0.245,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Product Name",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: Color(0xff1D1F2C),
+                                              fontSize: 14),
+                                    ),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ), // Label for Name
+
+                                    SizedBox(
+                                      child: TextField(
+                                        controller: allWarrantyProvider
+                                            .productNameController, // Bind controller to TextField
+                                        onChanged: (value) {
+                                          allWarrantyProvider
+                                              .updateProductName(value);
+                                        },
+                                        decoration: InputDecoration(
+                                          fillColor: Color(0xffFFFFFF),
+                                          suffixIcon: allWarrantyProvider
+                                                  .productName.isNotEmpty
+                                              ? IconButton(
+                                                  icon: Icon(Icons.cancel),
+                                                  onPressed: () {
+                                                    allWarrantyProvider
+                                                        .clearProductName();
+                                                  },
+                                                )
+                                              : null,
+                                          border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                width:
+                                    MediaQuery.of(context).size.width * 0.245,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Product Serial",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: Color(0xff1D1F2C),
+                                              fontSize: 14),
+                                    ),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ), // Label for Name
+
+                                    SizedBox(
+                                      child: TextField(
+                                        controller: allWarrantyProvider
+                                            .productSerialController, // Bind controller to TextField
+                                        onChanged: (value) {
+                                          allWarrantyProvider
+                                              .updateProductSerial(value);
+                                        },
+                                        decoration: InputDecoration(
+                                          fillColor: Color(0xffFFFFFF),
+                                          suffixIcon: allWarrantyProvider
+                                                  .productSerial.isNotEmpty
+                                              ? IconButton(
+                                                  icon: Icon(Icons.cancel),
+                                                  onPressed: () {
+                                                    allWarrantyProvider
+                                                        .clearProductSerial();
+                                                  },
+                                                )
+                                              : null,
+                                          border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            borderSide: BorderSide(
+                                                color: Color(0xffDFE1E7)),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 10.w),
+                      ],
                     ),
-                  )
+                  ),
+                )
                 : Text(""),
             SizedBox(
               height: 16.h,
