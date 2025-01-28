@@ -22,7 +22,7 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: EdgeInsets.all(32),
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -45,12 +45,10 @@ class DashboardScreen extends StatelessWidget {
               //   ),
               // ),
 
-              SizedBox(
-                height: 20.h,
-              ),
+
               UserCountWidget(),
               SizedBox(
-                height: 20,
+                height: 32.h,
               ),
               Align(
                   alignment: Alignment.topLeft,
@@ -60,11 +58,11 @@ class DashboardScreen extends StatelessWidget {
                           color: Color(0xff070707),
                           fontWeight: FontWeight.w800))),
               SizedBox(
-                height: 18.h,
+                height: 16.h,
               ),
               Container(
                 width: double.infinity,
-                height: 250,
+                height: 450,
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
                     color: CupertinoColors.white,
@@ -86,7 +84,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               Container(
                 width: double.infinity,
-                height: 250,
+                height: 390,
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
                     color: CupertinoColors.white,
