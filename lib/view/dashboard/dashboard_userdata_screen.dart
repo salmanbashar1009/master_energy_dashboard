@@ -35,7 +35,7 @@ class DashboardUserdataScreen extends StatelessWidget {
             controller: verticalControiller,
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: 1000,
+              width: 978,
 
               child: Column(
                 children: [
