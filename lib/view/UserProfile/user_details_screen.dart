@@ -402,6 +402,7 @@ class UserDetailsScreen extends StatelessWidget {
   }
 
   Column buildProductInfoColumn(List<Map<String, dynamic>> products) {
+
     return Column(
       children: [
         Container(
@@ -417,5 +418,6 @@ class UserDetailsScreen extends StatelessWidget {
         ProductInfo(products: products),
       ],
     );
+
   }
 }
