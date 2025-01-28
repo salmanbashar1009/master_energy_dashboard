@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
@@ -90,7 +89,7 @@ class DashboardUserdataScreen extends StatelessWidget {
                                           listen: false)
                                       .toggleIsUserDetailScreen(true);
                                   Provider.of<DashboardMenuProvider>(context,
-                                      listen: false)
+                                          listen: false)
                                       .setSelectedIndex(1);
                                 },
                                 child: Container(
