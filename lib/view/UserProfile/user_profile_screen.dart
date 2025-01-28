@@ -266,122 +266,124 @@ class UserProfileScreen extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: SizedBox(
                   width: 1000,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        // Table with rows
-                        Table(
-                          columnWidths: const <int, TableColumnWidth>{
-                            0: FlexColumnWidth(2),
-                            1: FlexColumnWidth(2),
-                            2: FlexColumnWidth(2),
-                            3: FlexColumnWidth(2),
-                            4: FlexColumnWidth(1),
-                          },
-                          children: [
-                            // Table Header Row
-                            TableRow(
-                              decoration: const BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(9),
-                                  topRight: Radius.circular(9),
-                                ),
-                                color: Color(0xffF6F6FA),
-                              ),
-                              children: [
-                                _buildHeaderCell('User Name'),
-                                _buildHeaderCell('E-Mail'),
-                                _buildHeaderCell('Active Battery'),
-                                _buildHeaderCell('Total Battery'),
-                                _buildHeaderCell('Action'),
-                              ],
-                            ),
-                            // Dynamic Data Rows
-                            ...users.map((user) {
-                              final activeBatteries = user.activeBatteries ?? 0;
-                              final totalBatteries = user.totalBatteries ?? 0;
-
-                              return TableRow(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          // Table with rows
+                          Table(
+                            columnWidths: const <int, TableColumnWidth>{
+                              0: FlexColumnWidth(2),
+                              1: FlexColumnWidth(2),
+                              2: FlexColumnWidth(2),
+                              3: FlexColumnWidth(2),
+                              4: FlexColumnWidth(1),
+                            },
+                            children: [
+                              // Table Header Row
+                              TableRow(
+                                decoration: const BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(9),
+                                    topRight: Radius.circular(9),
                                   ),
+                                  color: Color(0xffF6F6FA),
                                 ),
                                 children: [
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            userProfileProvider.fetchSingleUserData(user.id!);
-                                            Provider.of<DashboardMenuProvider>(
-                                              context,
-                                              listen: false,
-                                            ).toggleIsUserDetailScreen(true);
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xFFF6F8FA),
-                                              borderRadius: BorderRadius.circular(8),
-                                            ),
-                                            child: const Icon(
-                                              Icons.visibility_outlined,
-                                              color: Color(0xFF4A4C56),
-                                              size: 20.0,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                  _buildHeaderCell('User Name'),
+                                  _buildHeaderCell('E-Mail'),
+                                  _buildHeaderCell('Active Battery'),
+                                  _buildHeaderCell('Total Battery'),
+                                  _buildHeaderCell('Action'),
+                                ],
+                              ),
+                              // Dynamic Data Rows
+                              ...users.map((user) {
+                                final activeBatteries = user.activeBatteries ?? 0;
+                                final totalBatteries = user.totalBatteries ?? 0;
+
+                                return TableRow(
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
                                     ),
                                   ),
-                                ],
-                              );
-                            }).toList(),
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () {
+                                              userProfileProvider.fetchSingleUserData(user.id!);
+                                              Provider.of<DashboardMenuProvider>(
+                                                context,
+                                                listen: false,
+                                              ).toggleIsUserDetailScreen(true);
+                                            },
+                                            child: Container(
+                                              padding: const EdgeInsets.all(6),
+                                              width: 30,
+                                              height: 30,
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFFF6F8FA),
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: const Icon(
+                                                Icons.visibility_outlined,
+                                                color: Color(0xFF4A4C56),
+                                                size: 20.0,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }).toList(),
 
-                          ],
-                        ),
-                        // Pagination controls (if needed)
-                        Transform.translate(
-                          offset: const Offset(0, 12),
-                          child: Align(
-                            alignment: Alignment.bottomRight,
-                            child: GestureDetector(
-                              onTap: () {
-                                // Logic for "view all" link
-                              },
-                              child: Text(
-                                "view all",
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  fontSize: 12,
-                                  color: const Color(0xff777980),
-                                  decoration: TextDecoration.underline,
+                            ],
+                          ),
+                          // Pagination controls (if needed)
+                          Transform.translate(
+                            offset: const Offset(0, 12),
+                            child: Align(
+                              alignment: Alignment.bottomRight,
+                              child: GestureDetector(
+                                onTap: () {
+                                  // Logic for "view all" link
+                                },
+                                child: Text(
+                                  "view all",
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    fontSize: 12,
+                                    color: const Color(0xff777980),
+                                    decoration: TextDecoration.underline,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
