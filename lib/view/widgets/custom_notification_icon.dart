@@ -24,13 +24,11 @@ class CustomNotificationIcon extends StatelessWidget {
           padding: EdgeInsets.all(6.r),
           decoration: BoxDecoration(
               shape: BoxShape.circle, border: Border.all(color: Colors.grey)),
-          child: ClipOval(
-            child: Image.asset(
-              'assets/icons/notification_fill.png',
-              width: 18,
-              height: 18,
-              fit: BoxFit.contain,
-            ),
+          child: Image.asset(
+            'assets/icons/notification_fill.png',
+            width: 18,
+            height: 18,
+            fit: BoxFit.contain,
           ),
         ),
         Positioned(
