@@ -27,7 +27,6 @@ class DashboardMenuProvider with ChangeNotifier {
     NotificationScreen(),
     AdminProfileScreen(),
     WarrantyDetailScreen(),
-    UserDetailsScreen()
   ];
 
   List<Widget> get screens => _screens;
