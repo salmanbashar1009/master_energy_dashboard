@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class DashboardBattarydataScreen extends StatelessWidget {
   const DashboardBattarydataScreen({super.key});
@@ -12,70 +13,90 @@ class DashboardBattarydataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
      final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-
-
+    final userProfileProvider = Provider.of<UserProfileProvider>(context);
     final batteryModel = allWarrantyProvider.batteryModel;
     final batteries = batteryModel?.batteries;
+
+    final allUsersModel = userProfileProvider.allUsersModel;
+    final warrenty = allUsersModel.warranties ?? [];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(1.0),
-          child: Scrollbar(
-            thumbVisibility: true,
+        Scrollbar(
+          thumbVisibility: true,
+          controller: verticalControiller,
+          child: SingleChildScrollView(
             controller: verticalControiller,
-            child: SingleChildScrollView(
-              controller: verticalControiller,
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: 1000,
-                child: Column(
-                  children: [
-                    Table(
-                      columnWidths: const <int, TableColumnWidth>{
-                        0: FlexColumnWidth(2), // Adjust column widths as needed
-                        1: FlexColumnWidth(2),
-                        2: FlexColumnWidth(2),
-                        3: FlexColumnWidth(2),
-                        4: FlexColumnWidth(1),
-                        5: FlexColumnWidth(2),
-                      },
-                      children: [
-                        // Table Header Row
-                        TableRow(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              width: 978,
+              child: Column(
+                children: [
+                  Table(
+                    columnWidths: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(2), // Adjust column widths as needed
+                      1: FlexColumnWidth(2),
+                      2: FlexColumnWidth(2),
+                      3: FlexColumnWidth(2),
+                      4: FlexColumnWidth(2),
+                      5: FlexColumnWidth(1),
+                    },
+                    children: [
+                      // Table Header Row
+                      TableRow(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(9),
+                            topRight: Radius.circular(9),
+                          ),
+                          color: Color(
+                              0xffF6F6FA), // Background color for the header
+                        ),
+                        children: [
+                          _buildHeaderCell('Product Name'),
+                          _buildHeaderCell('Serial Number'),
+                          _buildHeaderCell('Purchase Date'),
+                          _buildHeaderCell('Warranty Left'),
+                          _buildHeaderCell('Status'),
+                          _buildHeaderCell('Action'),
+                        ],
+                      ),
+                      // Check if batteries are available
+                      ...warrenty.take(5).map((warranty) {
+                        // final activeBatteries = warranty.activeBatteries ?? 0;
+                        // final totalBatteries = warranty.totalBatteries ?? 0;
+
+                        return TableRow(
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(9),
-                              topRight: Radius.circular(9),
+                            border: Border(
+                              bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
                             ),
-                            color: Color(
-                                0xffF6F6FA), // Background color for the header
                           ),
                           children: [
-                            _buildHeaderCell('Product Name'),
-                            _buildHeaderCell('Serial Number'),
-                            _buildHeaderCell('Purchase Date'),
-                            _buildHeaderCell('Warranty Left'),
-                            _buildHeaderCell('Status'),
-                            _buildHeaderCell('Action'),
-                          ],
-                        ),
-                        // Check if batteries are available
-                        if (batteries != null)
-                          ...batteries.take(2).map((battery) => _buildDataRow([
-                            "${battery.name}",
-                            "${battery.serialNumber}",
-                            "${battery.purchaseDate}",
-                            battery.warrantyLeft != null
-                                ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
-                                : 'N/A',
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(warranty.batterySerialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                            ),
+
                             Row(
                               children: [
                                 ClipOval(
                                   child: Container(
                                     decoration: BoxDecoration(
-                                      color: battery.status == "Active"
+                                      color: warranty.status == "Active"
                                           ? Colors.green
                                           : Colors.amberAccent,
                                     ),
@@ -83,20 +104,17 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: 8.0),
-                                Text(battery.status ?? 'Unknown',
-                                    style: TextStyle(
-                                        color: Color(0xff1D1F2C),
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w500)),
+                                Text("${warranty.status}",style: TextStyle(
+                                  color: Color(0xff1D1F2C),
+                                  fontSize: 10,fontWeight: FontWeight.w500
+                                ),),
                               ],
                             ),
                             Row(
                               children: [
                                 GestureDetector(
                                   onTap: () {
-                                    // View details logic
-                                    debugPrint(
-                                        'Viewing battery: ${battery.name}');
+
                                   },
                                   child: Container(
                                     padding: EdgeInsets.all(6),
@@ -116,9 +134,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                 SizedBox(width: 8.0),
                                 GestureDetector(
                                   onTap: () {
-                                    // Delete logic
-                                    debugPrint(
-                                        'Deleting battery: ${battery.name}');
+
                                   },
                                   child: Container(
                                     padding: EdgeInsets.all(6),
@@ -137,35 +153,36 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                          ]))
-                      ],
-                    ),
-                    // Pagination controls (if needed)
-                    Transform.translate(
-                      offset: Offset(0, 12),
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: GestureDetector(
-                          onTap: () {
-                            Provider.of<DashboardMenuProvider>(context,
-                                listen: false)
-                                .setSelectedIndex(2);
-                          },
-                          child: Text(
-                            "view all",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                fontSize: 12,
-                                color: Color(0xff777980),
-                                decoration: TextDecoration.underline),
-                          ),
+                          ],
+                        );
+                      }).toList(),
+                    ],
+                  ),
+                  // Pagination controls (if needed)
+                  Transform.translate(
+                    offset: Offset(0, 12),
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: GestureDetector(
+                        onTap: () {
+                          Provider.of<DashboardMenuProvider>(context,
+                              listen: false)
+                              .setSelectedIndex(2);
+                        },
+                        child: Text(
+                          "view all",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                              fontSize: 12,
+                              color: Color(0xff777980),
+                              decoration: TextDecoration.underline),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

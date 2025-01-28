@@ -11,7 +11,7 @@ import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:battary_warranty_dashboard/view/splash_screen/splash_screen.dart';
 import 'package:battary_warranty_dashboard/view/temp_tabbar/table_screen.dart';
-import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/warranty_request_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_managment_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
@@ -20,9 +20,11 @@ import 'package:battary_warranty_dashboard/view_models/global_search_provider.da
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/registration_request_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/splash_screen_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -89,6 +91,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProxyProvider<LoginProvider,UsertDetailProvider>(
           create: (_) => UsertDetailProvider(LoginProvider()),
           update: (_, loginProvider, usertDetailProvider) => UsertDetailProvider(loginProvider),
+        ),
+        ChangeNotifierProxyProvider<LoginProvider,RegistrationRequestProvider>(
+          create: (_) => RegistrationRequestProvider(LoginProvider()),
+          update: (_, loginProvider, uegistrationRequestProvider) => RegistrationRequestProvider(loginProvider),
+        ),
+        ChangeNotifierProxyProvider<LoginProvider,WarentyRequestProvider>(
+          create: (_) => WarentyRequestProvider(LoginProvider()),
+          update: (_, loginProvider, warentyRequestProvider) => WarentyRequestProvider(loginProvider),
         ),
 
         ChangeNotifierProvider<GlobalSearchProvider>(
@@ -188,8 +198,8 @@ class MyApp extends StatelessWidget {
                     AdminOverviewScreen(),
                 '/${RouteName.AdminProfileScreen}': (context) =>
                     AdminProfileScreen(),
-                '/${RouteName.AllWarrantyScreen} }': (context) =>
-                    AllWarrantyScreen(),
+                // '/${RouteName.AllWarrantyScreen} }': (context) =>
+                //     AllWarrantyScreen(),
                 '/${RouteName.DashboardBattarydataScreen}': (context) =>
                     DashboardBattarydataScreen(),
                 '/${RouteName.DashboardScreen}': (context) => DashboardScreen(),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
+import '../../view_models/registration_request_provider.dart';
 import '../../view_models/user_profile_provider.dart';
 import '../../view_models/usert_detail_provider.dart';
 
@@ -20,6 +21,9 @@ class UserProfileScreen extends StatelessWidget {
     final paginatedData = userProfileProvider.paginatedData;
     final ScrollController verticalScrollController = ScrollController();
     final ScrollController horizontalScrollController = ScrollController();
+
+    final registrationRequestProvider = context.watch<RegistrationRequestProvider>();
+
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
       body: SingleChildScrollView(
@@ -338,6 +342,7 @@ class UserProfileScreen extends StatelessWidget {
                                     children: [
                                       GestureDetector(
                                         onTap: () async {
+                                          registrationRequestProvider.fetchregisterrequestData();
                                           debugPrint("\nUser ID : ${user.id}\n");
                                         await  usertDetailProvider.setId(user.id!);
                                            userProfileProvider.fetchSingleUserData(user.id!);
