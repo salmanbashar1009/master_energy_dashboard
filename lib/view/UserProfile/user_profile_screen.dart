@@ -176,6 +176,7 @@ class UserProfileScreen extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
+
                                         Text(
                                           "User Email",
                                           style: Theme.of(context)
@@ -220,6 +221,7 @@ class UserProfileScreen extends StatelessWidget {
                                               ),
                                               focusedBorder:
                                                   OutlineInputBorder(
+
                                                 borderRadius:
                                                     BorderRadius.circular(
                                                         8.r),
