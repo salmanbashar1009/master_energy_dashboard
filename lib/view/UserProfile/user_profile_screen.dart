@@ -21,16 +21,13 @@ class UserProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
       body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            SizedBox(
-              height: 20,
-            ),
+        child: Padding(
+          padding:  EdgeInsets.all(32.r),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
 
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30.w),
-              child: Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("User Management",
@@ -72,197 +69,193 @@ class UserProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-            userProfileProvider.isFilterPress
-                ? Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 26, vertical: 10),
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          // Filter container
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Color(0xffFFFFFF),
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.all(34),
-                              child: Row(
-                                children: [
-                                  // Product Name Filter
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.1,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "User Name",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: Color(0xff1D1F2C),
-                                                  fontSize: 14),
-                                        ),
-                                        SizedBox(
-                                          height: 23.h,
-                                        ), // Label for Name
-                                        SizedBox(
-                                          child: TextField(
-                                            controller: userProfileProvider
-                                                .nameController,
-                                            onChanged: (value) {
-                                              userProfileProvider
-                                                  .updateNameFilter(
-                                                      value); // Update name in the provider
-                                            },
-                                            decoration: InputDecoration(
-                                              fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .usernameFilter
-                                                      .isNotEmpty
-                                                  ? IconButton(
-                                                      icon:
-                                                          Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear name
-                                                      },
-                                                    )
-                                                  : null,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              focusedBorder:
-                                                  OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              enabledBorder:
-                                                  OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
+              userProfileProvider.isFilterPress
+                  ? Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            // Filter container
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Color(0xffFFFFFF),
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(34),
+                                child: Row(
+                                  children: [
+                                    // Product Name Filter
+                                    SizedBox(
+                                      width: MediaQuery.of(context).size.width *
+                                          0.1,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "User Name",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    color: Color(0xff1D1F2C),
+                                                    fontSize: 14),
+                                          ),
+                                          SizedBox(
+                                            height: 23.h,
+                                          ), // Label for Name
+                                          SizedBox(
+                                            child: TextField(
+                                              controller: userProfileProvider
+                                                  .nameController,
+                                              onChanged: (value) {
+                                                userProfileProvider
+                                                    .updateNameFilter(
+                                                        value); // Update name in the provider
+                                              },
+                                              decoration: InputDecoration(
+                                                fillColor: Color(0xffFFFFFF),
+                                                suffixIcon: userProfileProvider
+                                                        .usernameFilter
+                                                        .isNotEmpty
+                                                    ? IconButton(
+                                                        icon:
+                                                            Icon(Icons.cancel),
+                                                        onPressed: () {
+                                                          userProfileProvider
+                                                              .clearFilters(); // Clear name
+                                                        },
+                                                      )
+                                                    : null,
+                                                border: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
+                                                focusedBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
+                                                enabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                      width: 10
-                                          .w), // Spacing between name and email fields
+                                    SizedBox(
+                                        width: 10
+                                            .w), // Spacing between name and email fields
 
-                                  // Product Serial Filter (Email)
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.1,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
+                                    // Product Serial Filter (Email)
+                                    SizedBox(
+                                      width: MediaQuery.of(context).size.width *
+                                          0.1,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
 
-                                        Text(
-                                          "User Email",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: Color(0xff1D1F2C),
-                                                  fontSize: 14),
-                                        ), // Label for Email
-                                        SizedBox(
-                                          height: 23.h,
-                                        ), // Label for Name
+                                          Text(
+                                            "User Email",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    color: Color(0xff1D1F2C),
+                                                    fontSize: 14),
+                                          ), // Label for Email
+                                          SizedBox(
+                                            height: 23.h,
+                                          ), // Label for Name
 
-                                        SizedBox(
-                                          child: TextField(
-                                            controller: userProfileProvider
-                                                .emailController,
-                                            onChanged: (value) {
-                                              userProfileProvider
-                                                  .updateEmailFilter(
-                                                      value); // Update email in the provider
-                                            },
-                                            decoration: InputDecoration(
-                                              fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .emailFilter.isNotEmpty
-                                                  ? IconButton(
-                                                      icon:
-                                                          Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear email
-                                                      },
-                                                    )
-                                                  : null,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              focusedBorder:
-                                                  OutlineInputBorder(
+                                          SizedBox(
+                                            child: TextField(
+                                              controller: userProfileProvider
+                                                  .emailController,
+                                              onChanged: (value) {
+                                                userProfileProvider
+                                                    .updateEmailFilter(
+                                                        value); // Update email in the provider
+                                              },
+                                              decoration: InputDecoration(
+                                                fillColor: Color(0xffFFFFFF),
+                                                suffixIcon: userProfileProvider
+                                                        .emailFilter.isNotEmpty
+                                                    ? IconButton(
+                                                        icon:
+                                                            Icon(Icons.cancel),
+                                                        onPressed: () {
+                                                          userProfileProvider
+                                                              .clearFilters(); // Clear email
+                                                        },
+                                                      )
+                                                    : null,
+                                                border: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
+                                                focusedBorder:
+                                                    OutlineInputBorder(
 
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
-                                              ),
-                                              enabledBorder:
-                                                  OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8.r),
-                                                borderSide: BorderSide(
-                                                    color: Color(0xffDFE1E7)),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
+                                                enabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.r),
+                                                  borderSide: BorderSide(
+                                                      color: Color(0xffDFE1E7)),
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(width: 10.w),
-                        ],
+                            SizedBox(width: 10.w),
+                          ],
+                        ),
                       ),
-                    ),
-                  )
-                : Text(""),
-            SizedBox(
-              height: 40.h,
-            ),
-            // Table with rows
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Container(
+                    )
+                  : Text(""),
+              SizedBox(
+                height: 18,
+              ),
+              // Table with rows
+          Container(
             width: double.infinity,
-            padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16),
             decoration: BoxDecoration(
-              color: CupertinoColors.white,
+              color: Colors.white,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Scrollbar(
@@ -273,127 +266,130 @@ class UserProfileScreen extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: SizedBox(
                   width: 1000,
-                  child: Column(
-                    children: [
-                      // Table with rows
-                      Table(
-                        columnWidths: const <int, TableColumnWidth>{
-                          0: FlexColumnWidth(2),
-                          1: FlexColumnWidth(2),
-                          2: FlexColumnWidth(2),
-                          3: FlexColumnWidth(2),
-                          4: FlexColumnWidth(1),
-                        },
-                        children: [
-                          // Table Header Row
-                          TableRow(
-                            decoration: const BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(9),
-                                topRight: Radius.circular(9),
-                              ),
-                              color: Color(0xffF6F6FA),
-                            ),
-                            children: [
-                              _buildHeaderCell('User Name'),
-                              _buildHeaderCell('E-Mail'),
-                              _buildHeaderCell('Active Battery'),
-                              _buildHeaderCell('Total Battery'),
-                              _buildHeaderCell('Action'),
-                            ],
-                          ),
-                          // Dynamic Data Rows
-                          ...users.map((user) {
-                            final activeBatteries = user.activeBatteries ?? 0;
-                            final totalBatteries = user.totalBatteries ?? 0;
-
-                            return TableRow(
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        // Table with rows
+                        Table(
+                          columnWidths: const <int, TableColumnWidth>{
+                            0: FlexColumnWidth(2),
+                            1: FlexColumnWidth(2),
+                            2: FlexColumnWidth(2),
+                            3: FlexColumnWidth(2),
+                            4: FlexColumnWidth(1),
+                          },
+                          children: [
+                            // Table Header Row
+                            TableRow(
+                              decoration: const BoxDecoration(
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(9),
+                                  topRight: Radius.circular(9),
                                 ),
+                                color: Color(0xffF6F6FA),
                               ),
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          userProfileProvider.fetchSingleUserData(user.id!);
-                                          Provider.of<DashboardMenuProvider>(
-                                            context,
-                                            listen: false,
-                                          ).setSelectedIndex(5);
-                                        },
-                                        child: Container(
-                                          padding: const EdgeInsets.all(6),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFFF6F8FA),
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                          child: const Icon(
-                                            Icons.visibility_outlined,
-                                            color: Color(0xFF4A4C56),
-                                            size: 20.0,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                _buildHeaderCell('User Name'),
+                                _buildHeaderCell('E-Mail'),
+                                _buildHeaderCell('Active Battery'),
+                                _buildHeaderCell('Total Battery'),
+                                _buildHeaderCell('Action'),
+                              ],
+                            ),
+                            // Dynamic Data Rows
+                            ...users.map((user) {
+                              final activeBatteries = user.activeBatteries ?? 0;
+                              final totalBatteries = user.totalBatteries ?? 0;
+
+                              return TableRow(
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
                                   ),
                                 ),
-                              ],
-                            );
-                          }).toList(),
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            userProfileProvider.fetchSingleUserData(user.id!);
+                                            Provider.of<DashboardMenuProvider>(
+                                              context,
+                                              listen: false,
+                                            ).toggleIsUserDetailScreen(true);
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.all(6),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFFF6F8FA),
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: const Icon(
+                                              Icons.visibility_outlined,
+                                              color: Color(0xFF4A4C56),
+                                              size: 20.0,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }).toList(),
 
-                        ],
-                      ),
-                      // Pagination controls (if needed)
-                      Transform.translate(
-                        offset: const Offset(0, 12),
-                        child: Align(
-                          alignment: Alignment.bottomRight,
-                          child: GestureDetector(
-                            onTap: () {
-                              // Logic for "view all" link
-                            },
-                            child: Text(
-                              "view all",
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                fontSize: 12,
-                                color: const Color(0xff777980),
-                                decoration: TextDecoration.underline,
+                          ],
+                        ),
+                        // Pagination controls (if needed)
+                        Transform.translate(
+                          offset: const Offset(0, 12),
+                          child: Align(
+                            alignment: Alignment.bottomRight,
+                            child: GestureDetector(
+                              onTap: () {
+                                // Logic for "view all" link
+                              },
+                              child: Text(
+                                "view all",
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  fontSize: 12,
+                                  color: const Color(0xff777980),
+                                  decoration: TextDecoration.underline,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
+          )
+            ],
           ),
-        )
-          ],
         ),
       ),
     );
