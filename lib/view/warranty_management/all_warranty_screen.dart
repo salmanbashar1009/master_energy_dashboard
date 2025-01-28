@@ -26,7 +26,6 @@ class AllWarrantyScreen extends StatelessWidget {
               height: 20,
             ),
 
-
             // Filter and Search Inputs
             allWarrantyProvider.isFilterPress
                 ? Padding(
@@ -185,15 +184,15 @@ class AllWarrantyScreen extends StatelessWidget {
                   )
                 : Text(""),
             SizedBox(
-              height: 40.h,
+              height: 16.h,
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 32),
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.only(left: 16,top: 16,bottom: 16),
+                padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: CupertinoColors.white,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Scrollbar(
@@ -204,7 +203,7 @@ class AllWarrantyScreen extends StatelessWidget {
                     controller: verticalScroll,
                     scrollDirection: Axis.horizontal,
                     child: SizedBox(
-                      width: 1000,
+                      width: 978,
                       child: Column(
                         children: [
                           // Table with rows
