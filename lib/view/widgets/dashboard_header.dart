@@ -2,6 +2,7 @@ import 'package:battary_warranty_dashboard/view/widgets/custom_notification_icon
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/global_search_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class DashboardHeader extends StatelessWidget {
@@ -11,7 +12,7 @@ class DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final globalSearchProvider = context.watch<GlobalSearchProvider>();
     return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+      mainAxisAlignment:  MainAxisAlignment.end,
       children: [
         MediaQuery.of(context).size.width >= 900
             ? SizedBox()
@@ -23,89 +24,92 @@ class DashboardHeader extends StatelessWidget {
                   Icons.menu,
                   color: Colors.grey,
                 )),
-        Spacer(),
-        Container(
-            width: MediaQuery.of(context).size.width < 400 ? 180 : 250,
-            height: 48,
-            padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
-            decoration: BoxDecoration(
-                border: Border.all(color: Color(0xFFDFE1E7)),
-                borderRadius: BorderRadius.circular(10)),
-            child: Row(
-              children: [
-                MediaQuery.of(context).size.width > 375
-                    ? Image.asset(
-                        "assets/images/search.png",
-                        width: 18,
-                        height: 18,
-                        fit: BoxFit.contain,
-                      )
-                    : SizedBox(),
-                Expanded(
-                  child: TextFormField(
-                    controller: globalSearchProvider
-                        .searchController, // Link the controller
-                    onChanged: (value) {
-                      globalSearchProvider.searchData(value); // Perform search
-                    },
-                    decoration: InputDecoration(
-                      contentPadding: EdgeInsets.only(left: 10),
-                      hintText: "Search anything…",
-                      hintStyle: Theme.of(context)
-                          .textTheme
-                          .bodyMedium!
-                          .copyWith(
-                              fontSize: 14,
-                              color: Colors.grey,
-                              fontWeight: FontWeight.w400),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
+        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.h,) : Spacer(),
+        Expanded(
+          child: Container(
+              // width: MediaQuery.of(context).size.width < 400 ? 200 : 300,
+              height: 48,
+              padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
+              decoration: BoxDecoration(
+                  border: Border.all(color: Color(0xFFDFE1E7)),
+                  borderRadius: BorderRadius.circular(10)),
+              child: Row(
+                children: [
+                  MediaQuery.of(context).size.width > 375
+                      ? Image.asset(
+                          "assets/images/search.png",
+                          width: 18,
+                          height: 18,
+                          fit: BoxFit.contain,
+                        )
+                      : SizedBox(),
+                  Expanded(
+                    child: TextFormField(
+                      controller: globalSearchProvider
+                          .searchController, // Link the controller
+                      onChanged: (value) {
+                        globalSearchProvider.searchData(value); // Perform search
+                      },
+                      decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
+                        hintText: "Search anything…",
+                        hintStyle: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .copyWith(
+                                fontSize: 14,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w400),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
                         ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
                         ),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
+                        errorBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
                         ),
-                      ),
-                      focusedErrorBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            )),
-        SizedBox(
-          width: 20,
+                ],
+              )),
         ),
-        CustomNotificationIcon(),
+        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.w,) : SizedBox(width: 20.w,),
+        FittedBox(child: CustomNotificationIcon()),
+        
         SizedBox(
-          width: 16,
+          width: 16.w,
         ),
-        GestureDetector(
-          onTap: () {
-            Provider.of<DashboardMenuProvider>(context, listen: false)
-                .setSelectedIndex(4);
-          },
-          child: Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.person,
-              size: 18,
-              color: Colors.white,
+        FittedBox(
+          child: GestureDetector(
+            onTap: () {
+              Provider.of<DashboardMenuProvider>(context, listen: false)
+                  .setSelectedIndex(4);
+            },
+            child: Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: Colors.black,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.person,
+                size: 18,
+                color: Colors.white,
+              ),
             ),
           ),
         ),
