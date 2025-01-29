@@ -101,20 +101,24 @@ class ProductInfo extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () {
+                                debugPrint("Delete action tapped");
+                              },
                               child: Container(
-                                  padding: EdgeInsets.all(6),
-                                  width: 30,
-                                  height: 30,
-                                  decoration: BoxDecoration(
-                                      color: Color(0xFFF6F8FA),
-                                      borderRadius: BorderRadius.circular(8)),
-                                  child: Image.asset(
-                                    "assets/images/delete.png",
-                                    fit: BoxFit.contain,
-                                    width: 16,
-                                    height: 16,
-                                  )),
+                                padding: const EdgeInsets.all(6),
+                                width: 30,
+                                height: 30,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF6F8FA),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Image.asset(
+                                  "assets/images/delete.png",
+                                  fit: BoxFit.contain,
+                                  width: 16,
+                                  height: 16,
+                                ),
+                              ),
                             ),
                             Spacer()
                           ],
