@@ -67,7 +67,7 @@ class DashboardUserdataScreen extends StatelessWidget {
                         ],
                       ),
                       // Dynamic Data Rows
-                      ...users.take(2).map((user) {
+                      ...users.take(5).map((user) {
                         final activeBatteries = user.activeBatteries ?? 0;
                         final totalBatteries = user.totalBatteries ?? 0;
 
