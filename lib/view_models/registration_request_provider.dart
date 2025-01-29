@@ -13,21 +13,12 @@ class RegistrationRequestProvider extends ChangeNotifier{
 
   RegisterdWarantyModel _registerdWarantyModel = RegisterdWarantyModel();
 
-  RegisterdWarantyModel get registerdWarantyModel => _registerdWarantyModel; // Getter to access data in the UI
+  RegisterdWarantyModel get registerdWarantyModel => _registerdWarantyModel;
 
   RegistrationRequestProvider(this.loginProvider) {
     fetchregisterrequestData();
   }
-  int _id = 0;
 
-  int get id => _id;
-
-  Future<void> setId(int ID) async {
-    _id = ID;
-    debugPrint("\nid in setId: $ID\n");
-    await fetchregisterrequestData();
-    notifyListeners();
-  }
 
   Batteries? _batteries;
   Batteries? get battery => _batteries;
@@ -42,6 +33,120 @@ class RegistrationRequestProvider extends ChangeNotifier{
     debugPrint("Single registrationwarrantDetail data : ${battery?.serialNumber}   name ${battery?.name}");
     fetchregisterrequestData();
     notifyListeners();
+  }
+
+// filter function start
+
+  String _batteryNameFilter = '';
+  String _serialFilter = '';
+
+  String get batteryNameFilter => _batteryNameFilter;
+  String get serialFilter => _serialFilter;
+
+  bool _isFilterPress = false;
+  bool get isFilterPress => _isFilterPress;
+
+  // Pagination Variables
+  int _currentPage = 1;
+  final int _itemsPerPage = 10;
+
+  // Controllers for TextFields
+  TextEditingController batteryNameController = TextEditingController();
+  TextEditingController serialNumberController = TextEditingController();
+
+  // Toggle Filter UI
+  void toggleFilter() {
+    _isFilterPress = !_isFilterPress;
+    notifyListeners();
+  }
+
+  // Set Battery Name Filter
+  void setBatteryNameFilter(String value) {
+    _batteryNameFilter = value.toLowerCase();
+    _currentPage = 1; // Reset pagination when filtering
+    notifyListeners();
+  }
+
+  // Set Serial Number Filter
+  void setSerialFilter(String value) {
+    _serialFilter = value.toLowerCase();
+    _currentPage = 1; // Reset pagination when filtering
+    notifyListeners();
+  }
+  void updateBatteryFilter(String value) {
+    _batteryNameFilter = value;
+    _currentPage = 1; // Reset to the first page
+    notifyListeners();
+  }
+
+  void updateSerialFilter(String value) {
+    _serialFilter = value;
+    _currentPage = 1; // Reset to the first page
+    notifyListeners();
+  }
+  // Clear all filters
+  void clearFilters() {
+    _batteryNameFilter = '';
+    _serialFilter = '';
+    batteryNameController.clear();
+    serialNumberController.clear();
+    _currentPage = 1; // Reset pagination
+    notifyListeners();
+  }
+
+
+  int _id = 0;
+
+  int get id => _id;
+
+  Future<void> setId(int ID) async {
+    _id = ID;
+    debugPrint("\nid in setId: $ID\n");
+    await fetchregisterrequestData();
+    notifyListeners();
+  }
+  // Get Filtered Battery Data
+  List<Batteries> get filteredBatteries {
+    if (_registerdWarantyModel.batteries == null || _registerdWarantyModel.batteries!.isEmpty) {
+      return [];
+    }
+
+    return _registerdWarantyModel.batteries!.where((battery) {
+      final matchesBatteryName = _batteryNameFilter.isEmpty ||
+          (battery.name?.toLowerCase().contains(_batteryNameFilter) ?? false);
+
+      final matchesSerial = _serialFilter.isEmpty ||
+          (battery.serialNumber?.toLowerCase().contains(_serialFilter) ?? false);
+
+      return matchesBatteryName && matchesSerial;
+    }).toList();
+  }
+
+  // Get Paginated Battery Data
+  List<Batteries> get paginatedBatteries {
+    final startIndex = (_currentPage - 1) * _itemsPerPage;
+    final endIndex = startIndex + _itemsPerPage;
+
+    final filteredList = filteredBatteries;
+    return filteredList.sublist(
+        startIndex, endIndex > filteredList.length ? filteredList.length : endIndex);
+  }
+
+  // Pagination Methods
+  int get totalPages => (filteredBatteries.length / _itemsPerPage).ceil();
+
+  void nextPage() {
+    if (_currentPage < totalPages) {
+      _currentPage++;
+      notifyListeners();
+    }
+  }
+
+  void previousPage() {
+    if (_currentPage > 1) {
+      _currentPage--;
+      notifyListeners();
+    }
   }
 
 

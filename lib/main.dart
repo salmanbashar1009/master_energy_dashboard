@@ -22,7 +22,8 @@ import 'package:battary_warranty_dashboard/view_models/notification_provider.dar
 import 'package:battary_warranty_dashboard/view_models/obscure_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/registration_request_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/splash_screen_provider.dart';
-import 'package:battary_warranty_dashboard/view_models/user_profile_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/user_mangment_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/warrant_provider_tab_one.dart';
 import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
 import 'package:flutter/material.dart';
@@ -84,9 +85,9 @@ class MyApp extends StatelessWidget {
           create: (_) => NotificationProvider(),
         ),
 
-        ChangeNotifierProxyProvider<LoginProvider,UserProfileProvider>(
-          create: (_) => UserProfileProvider(LoginProvider()),
-          update: (_, loginProvider, userProfileProvider) => UserProfileProvider(loginProvider),
+        ChangeNotifierProxyProvider<LoginProvider,WarrantProviderTabOne>(
+          create: (_) => WarrantProviderTabOne(LoginProvider()),
+          update: (_, loginProvider, warrantProviderTabOne) => WarrantProviderTabOne(loginProvider),
         ),
         ChangeNotifierProxyProvider<LoginProvider,UsertDetailProvider>(
           create: (_) => UsertDetailProvider(LoginProvider()),
@@ -99,6 +100,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProxyProvider<LoginProvider,WarentyRequestProvider>(
           create: (_) => WarentyRequestProvider(LoginProvider()),
           update: (_, loginProvider, warentyRequestProvider) => WarentyRequestProvider(loginProvider),
+        ),
+  ChangeNotifierProxyProvider<LoginProvider,UserManagementProvider>(
+          create: (_) => UserManagementProvider(LoginProvider()),
+          update: (_, loginProvider, wserManagementProvider) => UserManagementProvider(loginProvider),
         ),
 
         ChangeNotifierProvider<GlobalSearchProvider>(
@@ -217,7 +222,7 @@ class MyApp extends StatelessWidget {
                 '/${RouteName.WarrantyDetailScreen}': (context) =>
                     AllWarrantyDetailScreen(),
                 '/${RouteName.WarrantyManagementScreen}': (context) =>
-                    WarrantyManagementScreen(),
+                    WarrantyManagmentScreen(),
               },
 
               // home: AdminOverviewScreen(),

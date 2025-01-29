@@ -48,7 +48,12 @@ class DashboardHeader extends StatelessWidget {
                       controller: globalSearchProvider
                           .searchController, // Link the controller
                       onChanged: (value) {
-                        globalSearchProvider.searchData(value); // Perform search
+                      //
+                      // if(Provider.of<DashboardMenuProvider>(context, listen: false).selectedIndex == 0 ?){
+                      //
+                      // }
+
+                        // globalSearchProvider.searchData(value); // Perform search
                       },
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.only(left: 10),

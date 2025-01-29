@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../view_models/all_warranty_provider.dart';
-import '../../../view_models/user_profile_provider.dart';
+import '../../../view_models/user_mangment_provider.dart';
+import '../../../view_models/warrant_provider_tab_one.dart';
 
 class UserCountWidget extends StatelessWidget {
   const UserCountWidget({super.key});
@@ -11,7 +12,7 @@ class UserCountWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final userProfileProvider = context.watch<UserProfileProvider>();
+    final userManagementProvider = context.watch<UserManagementProvider>();
 
     return Row(
       children: [
@@ -27,7 +28,7 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${userProfileProvider.allUsersModel.statistics?.totalBatteries}",
+                  "${userManagementProvider.allUsersModel.statistics?.totalBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
                         color: Color(0xff1F1F1F),
@@ -71,7 +72,7 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${userProfileProvider.allUsersModel.statistics?.activeBatteries}",
+                  "${userManagementProvider.allUsersModel.statistics?.activeBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
                         color: Color(0xff1F1F1F),
@@ -115,7 +116,7 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${userProfileProvider.allUsersModel.statistics?.activeUsers}",
+                  "${userManagementProvider.allUsersModel.statistics?.activeUsers}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
                         color: Color(0xff1F1F1F),

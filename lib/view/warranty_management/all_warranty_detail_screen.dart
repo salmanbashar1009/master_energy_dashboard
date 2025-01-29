@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
 class AllWarrantyDetailScreen extends StatelessWidget {
   final Map<String, dynamic>? battary;
@@ -10,7 +10,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = context.watch<UserProfileProvider>();
+    final userProfileProvider = context.watch<WarrantProviderTabOne>();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),

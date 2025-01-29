@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../../view_models/user_profile_provider.dart';
+import '../../../view_models/user_mangment_provider.dart';
+import '../../../view_models/warrant_provider_tab_one.dart';
 
 class UserInfoTile extends StatelessWidget {
   const UserInfoTile({
@@ -11,7 +12,7 @@ class UserInfoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = context.watch<UserProfileProvider>();
+    final userManagementProvider = context.watch<UserManagementProvider>();
     return Container(
       width: double.infinity,
       height: 120,
@@ -61,7 +62,7 @@ class UserInfoTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${userProfileProvider.singleUserData[0]["name"]}',
+                    '${userManagementProvider.singleUserData[0]["name"]}',
                     softWrap: true,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
@@ -82,7 +83,7 @@ class UserInfoTile extends StatelessWidget {
                         ),
                         TextSpan(
                           text:
-                          '${userProfileProvider.singleUserData[0]["email"]}',
+                          '${userManagementProvider.singleUserData[0]["email"]}',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: const Color(0xFF4A4C56),
                           ),
