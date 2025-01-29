@@ -4,7 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/registration_request_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/user_mangment_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 import '../../view_models/usert_detail_provider.dart';
 
 class UserProfileScreen extends StatelessWidget {
@@ -12,15 +13,12 @@ class UserProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = Provider.of<UserProfileProvider>(context);
+    final userManagementProvider = Provider.of<UserManagementProvider>(context);
     final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
-    final allUsersModel = userProfileProvider.allUsersModel;
+    final allUsersModel = userManagementProvider.allUsersModel;
     final users = allUsersModel.users ?? [];
-    final currentPage = userProfileProvider.currentPage;
-    final totalPages = userProfileProvider.totalPages;
-    final paginatedData = userProfileProvider.paginatedData;
     final ScrollController verticalScrollController = ScrollController();
-    final ScrollController horizontalScrollController = ScrollController();
+
 
     final registrationRequestProvider = context.watch<RegistrationRequestProvider>();
 
@@ -46,7 +44,7 @@ class UserProfileScreen extends StatelessWidget {
                           fontWeight: FontWeight.w800)),
                   GestureDetector(
                     onTap: () {
-                      userProfileProvider.toggleFilter();
+                      userManagementProvider.toggleFilter();
                     },
                     child: Container(
                       padding: EdgeInsets.only(
@@ -79,7 +77,7 @@ class UserProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            userProfileProvider.isFilterPress
+            userManagementProvider.isFilterPress
                 ? Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 26, vertical: 10),
@@ -120,26 +118,12 @@ class UserProfileScreen extends StatelessWidget {
                                         ), // Label for Name
                                         SizedBox(
                                           child: TextField(
-                                            controller: userProfileProvider
-                                                .nameController,
-                                            onChanged: (value) {
-                                              userProfileProvider
-                                                  .updateNameFilter(
-                                                      value); // Update name in the provider
-                                            },
+                                            controller: userManagementProvider.nameController,
+                                            onChanged: userManagementProvider.updateNameFilter,
                                             decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .usernameFilter
-                                                      .isNotEmpty
-                                                  ? IconButton(
-                                                      icon:
-                                                          Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear name
-                                                      },
-                                                    )
+                                              suffixIcon: userManagementProvider.nameFilter.isNotEmpty
+                                                  ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
                                                   : null,
                                               border: OutlineInputBorder(
                                                 borderRadius:
@@ -198,25 +182,12 @@ class UserProfileScreen extends StatelessWidget {
 
                                         SizedBox(
                                           child: TextField(
-                                            controller: userProfileProvider
-                                                .emailController,
-                                            onChanged: (value) {
-                                              userProfileProvider
-                                                  .updateEmailFilter(
-                                                      value); // Update email in the provider
-                                            },
+                                            controller: userManagementProvider.emailController,
+                                            onChanged: userManagementProvider.updateEmailFilter,
                                             decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .emailFilter.isNotEmpty
-                                                  ? IconButton(
-                                                      icon:
-                                                          Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear email
-                                                      },
-                                                    )
+                                              suffixIcon: userManagementProvider.emailFilter.isNotEmpty
+                                                  ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
                                                   : null,
                                               border: OutlineInputBorder(
                                                 borderRadius:
@@ -309,7 +280,7 @@ class UserProfileScreen extends StatelessWidget {
                             ],
                           ),
                           // Dynamic Data Rows
-                          ...users.map((user) {
+                          ...userManagementProvider.paginatedUsers.map((user) {
                             final activeBatteries = user.activeBatteries ?? 0;
                             final totalBatteries = user.totalBatteries ?? 0;
 
@@ -345,7 +316,7 @@ class UserProfileScreen extends StatelessWidget {
                                           registrationRequestProvider.fetchregisterrequestData();
                                           debugPrint("\nUser ID : ${user.id}\n");
                                         await  usertDetailProvider.setId(user.id!);
-                                           userProfileProvider.fetchSingleUserData(user.id!);
+                                          userManagementProvider.fetchSingleUserData(user.id!);
                                           Provider.of<DashboardMenuProvider>(
                                             context,
                                             listen: false,
@@ -376,24 +347,26 @@ class UserProfileScreen extends StatelessWidget {
                         ],
                       ),
                       // Pagination controls (if needed)
-                      Transform.translate(
-                        offset: const Offset(0, 12),
-                        child: Align(
-                          alignment: Alignment.bottomRight,
-                          child: GestureDetector(
-                            onTap: () {
-                              // Logic for "view all" link
-                            },
-                            child: Text(
-                              "view all",
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                fontSize: 12,
-                                color: const Color(0xff777980),
-                                decoration: TextDecoration.underline,
+                      SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Page ${userManagementProvider} of ${userManagementProvider.totalPages}"),
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: Icon(Icons.arrow_back),
+                                onPressed: userManagementProvider.previousPage,
+                                disabledColor: Colors.grey,
                               ),
-                            ),
+                              IconButton(
+                                icon: Icon(Icons.arrow_forward),
+                                onPressed: userManagementProvider.nextPage,
+                                disabledColor: Colors.grey,
+                              ),
+                            ],
                           ),
-                        ),
+                        ],
                       ),
                     ],
                   ),

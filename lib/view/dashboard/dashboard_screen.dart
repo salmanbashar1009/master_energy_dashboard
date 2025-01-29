@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
 import 'dashboard_battarydata_screen.dart';
 import 'dashboard_userdata_screen.dart';
@@ -16,8 +16,6 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final userProfileProvider = context.watch<UserProfileProvider>();
 
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),

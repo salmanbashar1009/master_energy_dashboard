@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/user_mangment_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 import '../../view_models/usert_detail_provider.dart';
 
 class DashboardBattarydataScreen extends StatelessWidget {
@@ -13,11 +14,11 @@ class DashboardBattarydataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
      final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final userProfileProvider = Provider.of<UserProfileProvider>(context);
+    final userManagementProvider = Provider.of<UserManagementProvider>(context);
     final batteryModel = allWarrantyProvider.batteryModel;
     final batteries = batteryModel?.batteries;
 
-    final allUsersModel = userProfileProvider.allUsersModel;
+    final allUsersModel = userManagementProvider.allUsersModel;
     final warrenty = allUsersModel.warranties ?? [];
 
     return Column(

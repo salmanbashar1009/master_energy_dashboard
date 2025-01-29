@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 import '../../view_models/usert_detail_provider.dart';
 
 class AllWarrentyRequestScreen extends StatelessWidget {
@@ -12,19 +12,17 @@ class AllWarrentyRequestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
-    // final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final userProfileProvider = Provider.of<UserProfileProvider>(context);
-    // final batteryModel = allWarrantyProvider.batteryModel;
-    // final batteries = batteryModel?.batteries;
+    final warrantProviderTabOne = Provider.of<WarrantProviderTabOne>(context);
 
-    final allUsersModel = userProfileProvider.allUsersModel;
+
+    final allUsersModel = warrantProviderTabOne.allUsersModel;
     final warranty = allUsersModel.warranties ?? [];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: 16.h,),
-        userProfileProvider.isFilterPress
+        warrantProviderTabOne.isFilterPress
             ? Padding(
           padding:
           EdgeInsets.symmetric(horizontal: 26, vertical: 10),
@@ -52,7 +50,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Battery Name",
+                                "User Name",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -65,26 +63,12 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                               ), // Label for Name
                               SizedBox(
                                 child: TextField(
-                                  controller: userProfileProvider
-                                      .nameController,
-                                  onChanged: (value) {
-                                    userProfileProvider
-                                        .updateNameFilter(
-                                        value); // Update name in the provider
-                                  },
+                                  controller: warrantProviderTabOne.batteryNameController,
+                                  onChanged: warrantProviderTabOne.updateBatteryFilter,
                                   decoration: InputDecoration(
                                     fillColor: Color(0xffFFFFFF),
-                                    suffixIcon: userProfileProvider
-                                        .usernameFilter
-                                        .isNotEmpty
-                                        ? IconButton(
-                                      icon:
-                                      Icon(Icons.cancel),
-                                      onPressed: () {
-                                        userProfileProvider
-                                            .clearFilters(); // Clear name
-                                      },
-                                    )
+                                    suffixIcon: warrantProviderTabOne.batteryNameFilter.isNotEmpty
+                                        ? IconButton(icon: Icon(Icons.cancel), onPressed: warrantProviderTabOne.clearFilters)
                                         : null,
                                     border: OutlineInputBorder(
                                       borderRadius:
@@ -129,7 +113,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             children: [
 
                               Text(
-                                "Battery Serial",
+                                "User Email",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -143,25 +127,12 @@ class AllWarrentyRequestScreen extends StatelessWidget {
 
                               SizedBox(
                                 child: TextField(
-                                  controller: userProfileProvider
-                                      .emailController,
-                                  onChanged: (value) {
-                                    userProfileProvider
-                                        .updateEmailFilter(
-                                        value); // Update email in the provider
-                                  },
+                                  controller: warrantProviderTabOne.serialNumberController,
+                                  onChanged: warrantProviderTabOne.updateSerialFilter,
                                   decoration: InputDecoration(
                                     fillColor: Color(0xffFFFFFF),
-                                    suffixIcon: userProfileProvider
-                                        .emailFilter.isNotEmpty
-                                        ? IconButton(
-                                      icon:
-                                      Icon(Icons.cancel),
-                                      onPressed: () {
-                                        userProfileProvider
-                                            .clearFilters(); // Clear email
-                                      },
-                                    )
+                                    suffixIcon: warrantProviderTabOne.serialFilter.isNotEmpty
+                                        ? IconButton(icon: Icon(Icons.cancel), onPressed: warrantProviderTabOne.clearFilters)
                                         : null,
                                     border: OutlineInputBorder(
                                       borderRadius:
@@ -253,7 +224,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             ],
                           ),
                           // Check if batteries are available
-                          ...warranty.map((warranty) {
+                          ...warrantProviderTabOne.paginatedBatteries.map((warranty) {
 
                             return TableRow(
                               decoration: BoxDecoration(
@@ -303,12 +274,39 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                  child: Row(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
+
+                                Row(
+                                  children: [
+                                    GestureDetector(
+                             // await warranty.
+                            // userProfileProvider.fetchSingleUserData(user.id!);
+                                      onTap: () {
+                                        debugPrint("\n\n id warranty ${warranty.id}");
+                                        warrantProviderTabOne.warrantDetail(warranty.id!);
+                                        Provider.of<DashboardMenuProvider>(
+                                          context,
+                                          listen: false,
+                                        ).setSelectedIndex(5);
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(6),
+                                        width: 30,
+                                        height: 30,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFF6F8FA),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Icon(
+                                          Icons.visibility_outlined,
+                                          color: Color(0xFF4A4C56),
+                                          size: 20.0,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 8.0),
+                                    GestureDetector(
+                                      onTap: () {
+
 
                                         },
                                         child: Container(
@@ -360,28 +358,26 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                         ],
                       ),
                       // Pagination controls (if needed)
-                      Transform.translate(
-                        offset: Offset(0, 12),
-                        child: Align(
-                          alignment: Alignment.bottomRight,
-                          child: GestureDetector(
-                            onTap: () {
-                              Provider.of<DashboardMenuProvider>(context,
-                                  listen: false)
-                                  .setSelectedIndex(2);
-                            },
-                            child: Text(
-                              "view all",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                  fontSize: 12,
-                                  color: Color(0xff777980),
-                                  decoration: TextDecoration.underline),
-                            ),
+                      SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Page ${warrantProviderTabOne} of ${warrantProviderTabOne.totalPages}"),
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: Icon(Icons.arrow_back),
+                                onPressed: warrantProviderTabOne.previousPage,
+                                disabledColor: Colors.grey,
+                              ),
+                              IconButton(
+                                icon: Icon(Icons.arrow_forward),
+                                onPressed: warrantProviderTabOne.nextPage,
+                                disabledColor: Colors.grey,
+                              ),
+                            ],
                           ),
-                        ),
+                        ],
                       ),
                     ],
                   ),

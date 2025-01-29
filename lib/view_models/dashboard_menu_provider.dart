@@ -23,14 +23,21 @@ class DashboardMenuProvider with ChangeNotifier {
   bool get isUserDetailsScreen => _isUserDetailsScreen;
 
   final List<Widget> _screens = [
+
     DashboardScreen(),
     UserManagementScreen(),
-    WarrantyManagementScreen(),
+    WarrantyManagmentScreen(),
+
     NotificationScreen(),
+
     AdminProfileScreen(),
+
     AllWarrantyDetailScreen(),
+
     UserDetailsScreen(),
+
     RegistrationRequestDetailScreen(),
+
     WarrentyRequestDetailsScreen(),
   ];
 
