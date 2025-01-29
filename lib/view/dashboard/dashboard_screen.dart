@@ -28,23 +28,6 @@ class DashboardScreen extends StatelessWidget {
             children: [
 
 
-              // Expanded(
-              //   child: ListView.builder(
-              //     itemCount: allWarrantyProvider.batteryModel.batteries?.length ?? 0,
-              //     itemBuilder: (context, index) {
-              //       final battery = allWarrantyProvider.batteryModel.batteries![index];
-              //       return ListTile(
-              //         leading: battery.image != null
-              //             ? Image.network(battery.image!)
-              //             : Icon(Icons.battery_full),
-              //         title: Text(battery.name ?? 'No Name'),
-              //         subtitle: Text('Serial: ${battery.serialNumber ?? 'Unknown'}'),
-              //         trailing: Text('Status: ${battery.status ?? 'Unknown'}'),
-              //       );
-              //     },
-              //   ),
-              // ),
-
 
               UserCountWidget(),
               SizedBox(
