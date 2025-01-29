@@ -15,8 +15,9 @@ class WarrantyRequestScreen extends StatelessWidget {
 
     return SingleChildScrollView(
       child: Column(
-mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
+
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           SizedBox(height: 16.h,),
           warentyRequestProvider.isFilterPress
@@ -326,7 +327,7 @@ mainAxisAlignment: MainAxisAlignment.start,
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("Page ${warentyRequestProvider} of ${warentyRequestProvider.totalPages}"),
+                              Text("Page ${warentyRequestProvider.currentPage} of ${warentyRequestProvider.totalPages}"),
                               Row(
                                 children: [
                                   IconButton(

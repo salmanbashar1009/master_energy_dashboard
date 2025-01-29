@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
@@ -58,6 +57,8 @@ class WarentyRequestProvider extends ChangeNotifier{
 
   // Pagination Variables
   int _currentPage = 1;
+
+  int get currentPage => _currentPage;
   final int _itemsPerPage = 10;
 
   // Controllers for TextFields

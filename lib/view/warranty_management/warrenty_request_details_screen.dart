@@ -17,6 +17,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),
       child: Column(
+
         children: [
 
           SizedBox(height: 36.h,),

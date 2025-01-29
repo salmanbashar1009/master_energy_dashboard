@@ -35,7 +35,9 @@ class UserManagementProvider extends ChangeNotifier {
   bool get isFilterPress => _isFilterPress;
 
   int _currentPage = 1;
+  int get currentPage => _currentPage;
   final int _itemsPerPage = 5;
+
 
   void toggleFilter() {
     _isFilterPress = !_isFilterPress;

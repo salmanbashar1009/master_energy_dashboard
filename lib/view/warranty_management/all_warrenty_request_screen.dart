@@ -19,7 +19,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
     final warranty = allUsersModel.warranties ?? [];
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         SizedBox(height: 16.h,),
         warrantProviderTabOne.isFilterPress
@@ -328,7 +328,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Page ${warrantProviderTabOne} of ${warrantProviderTabOne.totalPages}"),
+                          Text("Page ${warrantProviderTabOne.currentPage} of ${warrantProviderTabOne.totalPages}"),
                           Row(
                             children: [
                               IconButton(

@@ -148,7 +148,9 @@ class DashboardUserdataScreen extends StatelessWidget {
                       alignment: Alignment.bottomRight,
                       child: GestureDetector(
                         onTap: () {
-
+                          Provider.of<DashboardMenuProvider>(context,
+                              listen: false)
+                              .setSelectedIndex(1);
                         },
                         child: Text(
                           "view all",

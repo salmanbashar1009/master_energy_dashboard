@@ -351,7 +351,7 @@ class UserProfileScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Page ${userManagementProvider} of ${userManagementProvider.totalPages}"),
+                          Text("Page ${userManagementProvider.currentPage} of ${userManagementProvider.totalPages}"),
                           Row(
                             children: [
                               IconButton(
