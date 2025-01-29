@@ -19,6 +19,158 @@ mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 16.h,),
+          warentyRequestProvider.isFilterPress
+              ? Padding(
+            padding:
+            EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  // Filter container
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Color(0xffFFFFFF),
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(34),
+                      child: Row(
+                        children: [
+                          // Product Name Filter
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width *
+                                0.1,
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "User Name",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                      color: Color(0xff1D1F2C),
+                                      fontSize: 14),
+                                ),
+                                SizedBox(
+                                  height: 23.h,
+                                ), // Label for Name
+                                SizedBox(
+                                  child: TextField(
+                                    controller: warentyRequestProvider.batteryNameController,
+                                    onChanged: warentyRequestProvider.updateBatteryFilter,
+                                    decoration: InputDecoration(
+                                      fillColor: Color(0xffFFFFFF),
+                                      suffixIcon: warentyRequestProvider.batteryNameFilter.isNotEmpty
+                                          ? IconButton(icon: Icon(Icons.cancel), onPressed: warentyRequestProvider.clearFilters)
+                                          : null,
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      focusedBorder:
+                                      OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      enabledBorder:
+                                      OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                              width: 10
+                                  .w), // Spacing between name and email fields
+
+                          // Product Serial Filter (Email)
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width *
+                                0.1,
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+
+                                Text(
+                                  "User Email",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                      color: Color(0xff1D1F2C),
+                                      fontSize: 14),
+                                ), // Label for Email
+                                SizedBox(
+                                  height: 23.h,
+                                ), // Label for Name
+
+                                SizedBox(
+                                  child: TextField(
+                                    controller: warentyRequestProvider.serialNumberController,
+                                    onChanged: warentyRequestProvider.updateSerialFilter,
+                                    decoration: InputDecoration(
+                                      fillColor: Color(0xffFFFFFF),
+                                      suffixIcon: warentyRequestProvider.serialFilter.isNotEmpty
+                                          ? IconButton(icon: Icon(Icons.cancel), onPressed: warentyRequestProvider.clearFilters)
+                                          : null,
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      focusedBorder:
+                                      OutlineInputBorder(
+
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                      enabledBorder:
+                                      OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(
+                                            8.r),
+                                        borderSide: BorderSide(
+                                            color: Color(0xffDFE1E7)),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10.w),
+                ],
+              ),
+            ),
+          )
+              : Text(""),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 32),
             child: Align(
@@ -72,8 +224,8 @@ mainAxisAlignment: MainAxisAlignment.start,
                                 ],
                               ),
                               // Check if batteries are available
-                              if(warentyRequestProvider.warentyRequestModel.warranties != null)
-                              ...warentyRequestProvider.warentyRequestModel.warranties!.map((warranty) {
+
+                              ...warentyRequestProvider.paginatedBatteries.map((warranty) {
 
                                 return TableRow(
                                   decoration: BoxDecoration(
@@ -83,20 +235,22 @@ mainAxisAlignment: MainAxisAlignment.start,
                                   ),
                                   children: [
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8),
-                                      child: Text(warranty.battery?.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(warranty.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(vertical: 8),
                                       child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8),
-                                      child: Text("${warranty.battery?.purchaseDate}", style: TextStyle(fontSize: 12)),
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text("${warranty.purchaseDate}", style: TextStyle(fontSize: 12)),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8),
-                                      child: Text("${warranty.battery?.warrantyLeft?.day}", style: TextStyle(fontSize: 12)),
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text("${warranty.warrantyLeft?.day}", style: TextStyle(fontSize: 12)),
+
                                     ),
 
                                     Padding(
@@ -121,36 +275,29 @@ mainAxisAlignment: MainAxisAlignment.start,
                                         ],
                                       ),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8),
-                                      child: Row(
-                                        children: [
+                                    Row(
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            warentyRequestProvider.warrantRequestDetail(warranty.id!);
 
-                                          GestureDetector(
-                                            onTap: () {
-                                              warentyRequestProvider.warrantRequestDetail(warranty.id!);
-                                              Provider.of<DashboardMenuProvider>(
-                                                context,
-                                                listen: false,
-                                              ).setSelectedIndex(8);
-                                            },
-                                            child: Container(
-                                                padding:
-                                                const EdgeInsets.all(6),
-                                                width: 30,
-                                                height: 30,
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                  const Color(0xFFF6F8FA),
-                                                  borderRadius:
-                                                  BorderRadius.circular(
-                                                      8),
-                                                ),
-                                                child: Image.asset(
-                                                  "assets/images/view.png",
-                                                  width: 16,
-                                                  height: 16,
-                                                )
+                                            Provider.of<DashboardMenuProvider>(
+                                              context,listen: false
+                                            ).setSelectedIndex(8);
+                                          },
+                                          child: Container(
+                                            padding: EdgeInsets.all(6),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFF6F8FA),
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: Icon(
+                                              Icons.visibility_outlined,
+                                              color: Color(0xFF4A4C56),
+                                              size: 20.0,
+
                                             ),
                                           ),
                                           const SizedBox(width: 16),
@@ -184,28 +331,26 @@ mainAxisAlignment: MainAxisAlignment.start,
 
                           ),
                           // Pagination controls (if needed)
-                          Transform.translate(
-                            offset: Offset(0, 12),
-                            child: Align(
-                              alignment: Alignment.bottomRight,
-                              child: GestureDetector(
-                                onTap: () {
-                                  Provider.of<DashboardMenuProvider>(context,
-                                      listen: false)
-                                      .setSelectedIndex(2);
-                                },
-                                child: Text(
-                                  "view all",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(
-                                      fontSize: 12,
-                                      color: Color(0xff777980),
-                                      decoration: TextDecoration.underline),
-                                ),
+                          SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Page ${warentyRequestProvider} of ${warentyRequestProvider.totalPages}"),
+                              Row(
+                                children: [
+                                  IconButton(
+                                    icon: Icon(Icons.arrow_back),
+                                    onPressed: warentyRequestProvider.previousPage,
+                                    disabledColor: Colors.grey,
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.arrow_forward),
+                                    onPressed: warentyRequestProvider.nextPage,
+                                    disabledColor: Colors.grey,
+                                  ),
+                                ],
                               ),
-                            ),
+                            ],
                           ),
                         ],
                       ),

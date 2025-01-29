@@ -2,7 +2,8 @@ import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.d
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/user_mangment_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 import '../../view_models/usert_detail_provider.dart';
 
 class DashboardUserdataScreen extends StatelessWidget {
@@ -10,13 +11,10 @@ class DashboardUserdataScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = Provider.of<UserProfileProvider>(context);
-    final allUsersModel = userProfileProvider.allUsersModel;
+    final userManagementProvider = Provider.of<UserManagementProvider>(context);
+    final allUsersModel = userManagementProvider.allUsersModel;
     final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
-    final users = allUsersModel.users ?? [];
-    final currentPage = userProfileProvider.currentPage;
-    final totalPages = userProfileProvider.totalPages;
-    final paginatedData = userProfileProvider.paginatedData;
+    final users = userManagementProvider.filteredUserList ?? [];
     final ScrollController verticalControiller = ScrollController();
 
     return Scaffold(
@@ -103,7 +101,7 @@ class DashboardUserdataScreen extends StatelessWidget {
                                     onTap: ()async {
                                       await  usertDetailProvider.setId(user.id!);
 
-                                      userProfileProvider.fetchSingleUserData(user.id!);
+                                      userManagementProvider.fetchSingleUserData(user.id!);
                                       Provider.of<DashboardMenuProvider>(
                                         context,
                                         listen: false,
