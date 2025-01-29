@@ -56,6 +56,7 @@ class DashboardHeader extends StatelessWidget {
                         // globalSearchProvider.searchData(value); // Perform search
                       },
                       decoration: InputDecoration(
+
                         contentPadding: EdgeInsets.only(left: 10),
                         hintText: "Search anything…",
                         hintStyle: Theme.of(context)

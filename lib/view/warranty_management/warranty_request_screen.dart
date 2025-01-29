@@ -194,6 +194,7 @@ mainAxisAlignment: MainAxisAlignment.start,
 
                         children: [
                           Table(
+                            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                             columnWidths: const <int, TableColumnWidth>{
                               0: FlexColumnWidth(2), // Adjust column widths as needed
                               1: FlexColumnWidth(2),
@@ -236,9 +237,10 @@ mainAxisAlignment: MainAxisAlignment.start,
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: Text(warranty.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.all(8.0),
+                                      padding: const EdgeInsets.symmetric(vertical: 8),
                                       child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
                                     ),
                                     Padding(
@@ -248,26 +250,30 @@ mainAxisAlignment: MainAxisAlignment.start,
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: Text("${warranty.warrantyLeft?.day}", style: TextStyle(fontSize: 12)),
+
                                     ),
 
-                                    Row(
-                                      children: [
-                                        ClipOval(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: warranty.status == "Active"
-                                                  ? Colors.green
-                                                  : Colors.amberAccent,
+                                    Padding(
+                                      padding:const EdgeInsets.symmetric(vertical: 8),
+                                      child: Row(
+                                        children: [
+                                          ClipOval(
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                color: warranty.status == "Active"
+                                                    ? Colors.green
+                                                    : Colors.amberAccent,
+                                              ),
+                                              padding: const EdgeInsets.all(4.0),
                                             ),
-                                            padding: const EdgeInsets.all(4.0),
                                           ),
-                                        ),
-                                        SizedBox(width: 8.0),
-                                        Text("${warranty.status}",style: TextStyle(
-                                            color: Color(0xff1D1F2C),
-                                            fontSize: 10,fontWeight: FontWeight.w500
-                                        ),),
-                                      ],
+                                          SizedBox(width: 8.0),
+                                          Text("${warranty.status}",style: TextStyle(
+                                              color: Color(0xff1D1F2C),
+                                              fontSize: 10,fontWeight: FontWeight.w500
+                                          ),),
+                                        ],
+                                      ),
                                     ),
                                     Row(
                                       children: [
@@ -291,35 +297,38 @@ mainAxisAlignment: MainAxisAlignment.start,
                                               Icons.visibility_outlined,
                                               color: Color(0xFF4A4C56),
                                               size: 20.0,
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 8.0),
-                                        GestureDetector(
-                                          onTap: () {
 
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF6F8FA),
-                                              borderRadius: BorderRadius.circular(8),
-                                            ),
-                                            child: Icon(
-                                              Icons.delete,
-                                              color: Colors.redAccent,
-                                              size: 20.0,
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(width: 16),
+                                          GestureDetector(
+                                            onTap: () {},
+                                            child: Container(
+                                                padding:
+                                                const EdgeInsets.all(6),
+                                                width: 30,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(
+                                                      0xFFF6F8FA),
+                                                  borderRadius:
+                                                  BorderRadius.circular(
+                                                      8),
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/images/delete.png",
+                                                  width: 16,
+                                                  height: 16,
+                                                )),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 );
                               }).toList(),
                             ],
+
                           ),
                           // Pagination controls (if needed)
                           SizedBox(height: 10),
