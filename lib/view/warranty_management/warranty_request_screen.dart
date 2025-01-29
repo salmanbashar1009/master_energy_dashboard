@@ -71,6 +71,7 @@ mainAxisAlignment: MainAxisAlignment.start,
                                 ],
                               ),
                               // Check if batteries are available
+                              if(warentyRequestProvider.warentyRequestModel.warranties != null)
                               ...warentyRequestProvider.warentyRequestModel.warranties!.map((warranty) {
 
                                 return TableRow(
@@ -120,6 +121,11 @@ mainAxisAlignment: MainAxisAlignment.start,
                                       children: [
                                         GestureDetector(
                                           onTap: () {
+                                            warentyRequestProvider.warrantRequestDetail(warranty.id!);
+                                            Provider.of<DashboardMenuProvider>(
+                                              context,
+                                              listen: false,
+                                            ).setSelectedIndex(8);
 
                                           },
                                           child: Container(

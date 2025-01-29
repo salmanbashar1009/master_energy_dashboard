@@ -116,6 +116,11 @@ class RegistrationRequestScreen extends StatelessWidget {
                                       GestureDetector(
                                         onTap: () {
 
+                                          registrationRequestProvider.registrationWarrantyDetail(warranty.id!);
+                                          Provider.of<DashboardMenuProvider>(
+                                            context,
+                                            listen: false,
+                                          ).setSelectedIndex(7);
                                         },
                                         child: Container(
                                           padding: EdgeInsets.all(6),
