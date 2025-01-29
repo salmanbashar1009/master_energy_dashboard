@@ -68,7 +68,7 @@ class AllWarrantyProvider extends ChangeNotifier {
     try {
       // Make API call using NetworkCaller
       final response = await NetworkCaller().getRequest(
-        AppUrls.allBattery,
+        AppUrls.allwarrenty,
         token: loginProvider.userData?.token,
       );
 

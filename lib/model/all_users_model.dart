@@ -122,7 +122,7 @@ class Users {
 class Warranties {
   int? id;
   String? serialNumber;
-  String? batterySerialNumber;
+  String? batteryName;
   String? status;
   String? warrantyStatus;
   String? requestDate;
@@ -132,7 +132,7 @@ class Warranties {
   Warranties(
       {this.id,
         this.serialNumber,
-        this.batterySerialNumber,
+        this.batteryName,
         this.status,
         this.warrantyStatus,
         this.requestDate,
@@ -142,7 +142,7 @@ class Warranties {
   Warranties.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     serialNumber = json['serialNumber'];
-    batterySerialNumber = json['batterySerialNumber'];
+    batteryName = json['batteryName'];
     status = json['status'];
     warrantyStatus = json['warrantyStatus'];
     requestDate = json['requestDate'];
@@ -154,7 +154,7 @@ class Warranties {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['serialNumber'] = this.serialNumber;
-    data['batterySerialNumber'] = this.batterySerialNumber;
+    data['batteryName'] = this.batteryName;
     data['status'] = this.status;
     data['warrantyStatus'] = this.warrantyStatus;
     data['requestDate'] = this.requestDate;

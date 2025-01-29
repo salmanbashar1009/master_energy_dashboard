@@ -12,10 +12,10 @@ class AllWarrentyRequestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
-    final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+    // final allWarrantyProvider = context.watch<AllWarrantyProvider>();
     final userProfileProvider = Provider.of<UserProfileProvider>(context);
-    final batteryModel = allWarrantyProvider.batteryModel;
-    final batteries = batteryModel?.batteries;
+    // final batteryModel = allWarrantyProvider.batteryModel;
+    // final batteries = batteryModel?.batteries;
 
     final allUsersModel = userProfileProvider.allUsersModel;
     final warranty = allUsersModel.warranties ?? [];
@@ -24,6 +24,185 @@ class AllWarrentyRequestScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: 16.h,),
+        userProfileProvider.isFilterPress
+            ? Padding(
+          padding:
+          EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                // Filter container
+                Container(
+                  decoration: BoxDecoration(
+                    color: Color(0xffFFFFFF),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(34),
+                    child: Row(
+                      children: [
+                        // Product Name Filter
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width *
+                              0.1,
+                          child: Column(
+                            crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Battery Name",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                    color: Color(0xff1D1F2C),
+                                    fontSize: 14),
+                              ),
+                              SizedBox(
+                                height: 23.h,
+                              ), // Label for Name
+                              SizedBox(
+                                child: TextField(
+                                  controller: userProfileProvider
+                                      .nameController,
+                                  onChanged: (value) {
+                                    userProfileProvider
+                                        .updateNameFilter(
+                                        value); // Update name in the provider
+                                  },
+                                  decoration: InputDecoration(
+                                    fillColor: Color(0xffFFFFFF),
+                                    suffixIcon: userProfileProvider
+                                        .usernameFilter
+                                        .isNotEmpty
+                                        ? IconButton(
+                                      icon:
+                                      Icon(Icons.cancel),
+                                      onPressed: () {
+                                        userProfileProvider
+                                            .clearFilters(); // Clear name
+                                      },
+                                    )
+                                        : null,
+                                    border: OutlineInputBorder(
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                    focusedBorder:
+                                    OutlineInputBorder(
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                    enabledBorder:
+                                    OutlineInputBorder(
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                            width: 10
+                                .w), // Spacing between name and email fields
+
+                        // Product Serial Filter (Email)
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width *
+                              0.1,
+                          child: Column(
+                            crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                            children: [
+
+                              Text(
+                                "Battery Serial",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                    color: Color(0xff1D1F2C),
+                                    fontSize: 14),
+                              ), // Label for Email
+                              SizedBox(
+                                height: 23.h,
+                              ), // Label for Name
+
+                              SizedBox(
+                                child: TextField(
+                                  controller: userProfileProvider
+                                      .emailController,
+                                  onChanged: (value) {
+                                    userProfileProvider
+                                        .updateEmailFilter(
+                                        value); // Update email in the provider
+                                  },
+                                  decoration: InputDecoration(
+                                    fillColor: Color(0xffFFFFFF),
+                                    suffixIcon: userProfileProvider
+                                        .emailFilter.isNotEmpty
+                                        ? IconButton(
+                                      icon:
+                                      Icon(Icons.cancel),
+                                      onPressed: () {
+                                        userProfileProvider
+                                            .clearFilters(); // Clear email
+                                      },
+                                    )
+                                        : null,
+                                    border: OutlineInputBorder(
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                    focusedBorder:
+                                    OutlineInputBorder(
+
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                    enabledBorder:
+                                    OutlineInputBorder(
+                                      borderRadius:
+                                      BorderRadius.circular(
+                                          8.r),
+                                      borderSide: BorderSide(
+                                          color: Color(0xffDFE1E7)),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+              ],
+            ),
+          ),
+        )
+            : Text(""),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 32),
           child: Container(
@@ -88,7 +267,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: Text(warranty.batterySerialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                  child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
@@ -121,8 +300,15 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                 Row(
                                   children: [
                                     GestureDetector(
+                             // await warranty.
+                            // userProfileProvider.fetchSingleUserData(user.id!);
                                       onTap: () {
-
+                                        debugPrint("\n\n id warranty ${warranty.id}");
+                                        userProfileProvider.warrantDetail(warranty.id!);
+                                        Provider.of<DashboardMenuProvider>(
+                                          context,
+                                          listen: false,
+                                        ).setSelectedIndex(5);
                                       },
                                       child: Container(
                                         padding: EdgeInsets.all(6),
