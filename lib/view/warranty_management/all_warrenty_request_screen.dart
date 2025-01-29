@@ -223,6 +223,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Table(
+                        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                         columnWidths: const <int, TableColumnWidth>{
                           0: FlexColumnWidth(2), // Adjust column widths as needed
                           1: FlexColumnWidth(2),
@@ -262,24 +263,24 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                               ),
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 16.0),
+                                  padding: const EdgeInsets.symmetric(vertical: 8),
                                   child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
                                 ),
                                 Padding(
-                                  padding:const EdgeInsets.only(top: 16.0),
+                                  padding:const EdgeInsets.symmetric(vertical: 8),
                                   child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 16.0),
+                                  padding:const EdgeInsets.symmetric(vertical: 8),
                                   child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
                                 ),
                                 Padding(
-                                  padding:const EdgeInsets.only(top: 16.0),
+                                  padding:const EdgeInsets.symmetric(vertical: 8),
                                   child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
                                 ),
 
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 16),
+                                  padding: const EdgeInsets.symmetric(vertical: 8),
                                   child: Center(
                                     child: Row(
                                       children: [
@@ -307,7 +308,9 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       GestureDetector(
-                                        onTap: () {},
+                                        onTap: () {
+
+                                        },
                                         child: Container(
                                             padding:
                                             const EdgeInsets.all(6),
@@ -434,3 +437,5 @@ class AllWarrentyRequestScreen extends StatelessWidget {
     );
   }
 }
+
+
