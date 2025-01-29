@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../view_models/all_warranty_provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/user_profile_provider.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class DashboardBattarydataScreen extends StatelessWidget {
   const DashboardBattarydataScreen({super.key});
@@ -12,10 +13,12 @@ class DashboardBattarydataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScrollController verticalControiller = ScrollController();
      final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-
-
+    final userProfileProvider = Provider.of<UserProfileProvider>(context);
     final batteryModel = allWarrantyProvider.batteryModel;
     final batteries = batteryModel?.batteries;
+
+    final allUsersModel = userProfileProvider.allUsersModel;
+    final warrenty = allUsersModel.warranties ?? [];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,82 +63,99 @@ class DashboardBattarydataScreen extends StatelessWidget {
                         ],
                       ),
                       // Check if batteries are available
-                      if (batteries != null)
-                        ...batteries.take(2).map((battery) => _buildDataRow([
-                          "${battery.name}",
-                          "${battery.serialNumber}",
-                          "${battery.purchaseDate}",
-                          battery.warrantyLeft != null
-                              ? '${battery.warrantyLeft?.month ?? 0} months, ${battery.warrantyLeft?.day ?? 0} days'
-                              : 'N/A',
-                          Row(
-                            children: [
-                              ClipOval(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: battery.status == "Active"
-                                        ? Colors.green
-                                        : Colors.amberAccent,
-                                  ),
-                                  padding: const EdgeInsets.all(4.0),
-                                ),
-                              ),
-                              SizedBox(width: 8.0),
-                              Text(battery.status ?? 'Unknown',
-                                  style: TextStyle(
-                                      color: Color(0xff1D1F2C),
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w500)),
-                            ],
+                      ...warrenty.take(5).map((warranty) {
+                        // final activeBatteries = warranty.activeBatteries ?? 0;
+                        // final totalBatteries = warranty.totalBatteries ?? 0;
+
+                        return TableRow(
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
+                            ),
                           ),
-                          Row(
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  // View details logic
-                                  debugPrint(
-                                      'Viewing battery: ${battery.name}');
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(6),
-                                  width: 30,
-                                  height: 30,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFF6F8FA),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Icon(
-                                    Icons.visibility_outlined,
-                                    color: Color(0xFF4A4C56),
-                                    size: 20.0,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 8.0),
-                              GestureDetector(
-                                onTap: () {
-                                  // Delete logic
-                                  debugPrint(
-                                      'Deleting battery: ${battery.name}');
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(6),
-                                  width: 30,
-                                  height: 30,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFF6F8FA),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Icon(
-                                    Icons.delete,
-                                    color: Colors.redAccent,
-                                    size: 20.0,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(warranty.batterySerialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                            ),
+
+                            Row(
+                              children: [
+                                ClipOval(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: warranty.status == "Active"
+                                          ? Colors.green
+                                          : Colors.amberAccent,
+                                    ),
+                                    padding: const EdgeInsets.all(4.0),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ]))
+                                SizedBox(width: 8.0),
+                                Text("${warranty.status}",style: TextStyle(
+                                  color: Color(0xff1D1F2C),
+                                  fontSize: 10,fontWeight: FontWeight.w500
+                                ),),
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.all(6),
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFF6F8FA),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Icon(
+                                      Icons.visibility_outlined,
+                                      color: Color(0xFF4A4C56),
+                                      size: 20.0,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 8.0),
+                                GestureDetector(
+                                  onTap: () {
+
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.all(6),
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFF6F8FA),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Icon(
+                                      Icons.delete,
+                                      color: Colors.redAccent,
+                                      size: 20.0,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      }).toList(),
                     ],
                   ),
                   // Pagination controls (if needed)

@@ -6,6 +6,10 @@ class AppUrls {
   static const String allUsers = '$baseUrl/users/stats';
   static const String dashboardData = '$baseUrl/users/stats';
 
+
+  static const String registerRequest = '$baseUrl/battery/get-pending';
+  static const String warrantyRequest = '$baseUrl/warranty/get-pending';
+
   static  String singleUserData(id) => '$baseUrl/users/complete-profile/${id}';
 
 
