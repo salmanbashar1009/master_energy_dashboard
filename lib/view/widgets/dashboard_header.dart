@@ -45,12 +45,10 @@ class DashboardHeader extends StatelessWidget {
                       : SizedBox(),
                   Expanded(
                     child: TextFormField(
-                      controller: globalSearchProvider
-                          .searchController, // Link the controller
-                      onChanged: (value) {
-                        globalSearchProvider.searchData(value); // Perform search
-                      },
-                      decoration: InputDecoration(
+                      // controller: globalSearchProvider
+                      //     .searchController, // Link the controller
+                       onChanged:  (value) => GlobalSearchProvider().searchUsers(value) ,
+                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.only(left: 10),
                         hintText: "Search anything…",
                         hintStyle: Theme.of(context)
