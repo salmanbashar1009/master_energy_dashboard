@@ -27,6 +27,7 @@ class DashboardHeader extends StatelessWidget {
         MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.h,) : Spacer(),
         Expanded(
           child: Container(
+
               // width: MediaQuery.of(context).size.width < 400 ? 200 : 300,
               height: 48,
               padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
