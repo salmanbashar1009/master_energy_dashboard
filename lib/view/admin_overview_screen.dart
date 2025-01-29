@@ -2,13 +2,19 @@ import 'package:battary_warranty_dashboard/view/reject_warrenty/reject_warrenty.
 import 'package:battary_warranty_dashboard/view/widgets/dashboard_header.dart';
 import 'package:battary_warranty_dashboard/view/widgets/drawer_menu.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/global_search_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-class AdminOverviewScreen extends StatelessWidget {
+class AdminOverviewScreen extends StatefulWidget {
   const AdminOverviewScreen({super.key});
 
+  @override
+  State<AdminOverviewScreen> createState() => _AdminOverviewScreenState();
+}
+
+class _AdminOverviewScreenState extends State<AdminOverviewScreen> {
 //you can delete this if u want.....
   void showreject(BuildContext context) {
     showDialog(
@@ -17,9 +23,17 @@ class AdminOverviewScreen extends StatelessWidget {
           return RejectWarrenty();
         });
   }
+
 //=======================================================
 
-//------------------------------------------------------------------------------
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Provider.of<GlobalSearchProvider>(context, listen: false).userFilter();
+  }
+
   @override
   Widget build(BuildContext context) {
     final dashboardProvider = context.watch<DashboardMenuProvider>();
