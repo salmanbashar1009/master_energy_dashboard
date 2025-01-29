@@ -1,11 +1,12 @@
 import 'package:battary_warranty_dashboard/view/warranty_management/registration_request_screen.dart';
-import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_detail_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/all_warrenty_request_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
+import '../../view_models/user_profile_provider.dart';
 import 'warranty_request_screen.dart';
 
 class WarrantyManagementScreen extends StatelessWidget {
@@ -14,6 +15,7 @@ class WarrantyManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+    final userProfileProvider = context.watch<UserProfileProvider>();
     return
       // allWarrantyProvider.isDetailsShow
       //   ? WarrantyDetailScreen()
@@ -61,7 +63,7 @@ class WarrantyManagementScreen extends StatelessWidget {
                         ),
                         GestureDetector(
                           onTap: () {
-                            //allWarrantyProvider.toggleFilter();
+                            userProfileProvider.toggleFilter();
                           },
                           child: Container(
                             padding: EdgeInsets.only(

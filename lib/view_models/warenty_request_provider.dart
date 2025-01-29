@@ -40,6 +40,24 @@ class WarentyRequestProvider extends ChangeNotifier{
     notifyListeners();
   }
 
+
+  //
+
+  Warranties? _warranty;
+  Warranties? get warranty => _warranty;
+
+  void warrantRequestDetail(int id) {
+    _warranty = warentyRequestModel.warranties?.firstWhere(
+          (warrantyId) => warrantyId.id == id,
+
+    );
+    debugPrint("\n${warranty.toString()}\n");
+
+    debugPrint("Single warranty request data : ${warranty?.serialNumber}   name ${warranty?.requestDate}");
+    fetchregisterrequestData();
+    notifyListeners();
+  }
+
   // Fetch Battery Data
   Future<void> fetchregisterrequestData() async {
     debugPrint("\nUser token : ${loginProvider.userData?.token}\n");

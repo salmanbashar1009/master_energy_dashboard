@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 
 import '../Utils/api_services/api_end_point.dart';
@@ -11,42 +13,7 @@ class UserProfileProvider extends ChangeNotifier {
   late final List<Map<String, dynamic>> _userData = [
 
     {
-      "name": "wahab",
-      "email": "wahab@gmail.com",
-      "battary": [
-        {
-          "Product Name": "Battery-1",
-          "Serial Number": "EE-EE-LL-JJ",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "09",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-2",
-          "Serial Number": "AA-BB-CC-DD",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "08",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-        {
-          "Product Name": "Battery-3",
-          "Serial Number": "FF-GG-HH-II",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "07",
-          "Status": "Expired",
-          "Action": "Contact Support",
-        },
-        {
-          "Product Name": "Battery-4",
-          "Serial Number": "JJ-KK-LL-MM",
-          "Issue Date": "12-2-2024",
-          "Warranty Left": "06",
-          "Status": "Active",
-          "Action": "Renew",
-        },
-      ]
+
     },
 
     // Other user data goes here...
@@ -60,8 +27,26 @@ class UserProfileProvider extends ChangeNotifier {
 
   AllUsersModel get allUsersModel =>_allUsersModel;
 
+//All warranty detail
 
 
+
+
+
+  Warranties? _warranty;
+  Warranties? get warranty => _warranty;
+
+  void warrantDetail(int id) {
+    _warranty = allUsersModel.warranties?.firstWhere(
+          (warrantyId) => warrantyId.id == id,
+
+    );
+debugPrint("\n${warranty.toString()}\n");
+
+    debugPrint("Single warranty data : ${warranty?.serialNumber}   name ${warranty?.batteryName}");
+     fetchUserData();
+    notifyListeners();
+  }
 
   Future<void> fetchUserData() async {
     debugPrint("\nUser token profile : ${loginProvider.userData?.token}\n");
@@ -91,6 +76,7 @@ class UserProfileProvider extends ChangeNotifier {
       debugPrint('Error Fetching Battery Data: $e');
     }
   }
+
   //SINGLE user data
   List<Map<String, dynamic>> _singleUserData = [];
 
@@ -113,19 +99,6 @@ class UserProfileProvider extends ChangeNotifier {
     debugPrint("Single user data : ${_singleUserData[0]["name"]}");
 
     notifyListeners(); // Notify listeners about the change
-  }
-
-
-
-
-  //
-  int _totalUser = 0;
-
-  int get totalUser => _totalUser;
-
-  void countTotalUser() {
-    _totalUser = _userData.length;
-    notifyListeners();
   }
 
   //

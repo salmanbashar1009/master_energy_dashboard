@@ -29,6 +29,24 @@ class RegistrationRequestProvider extends ChangeNotifier{
     notifyListeners();
   }
 
+  Batteries? _batteries;
+  Batteries? get battery => _batteries;
+
+  void registrationWarrantyDetail(int id) {
+    _batteries = registerdWarantyModel?.batteries?.firstWhere(
+          (warrantyId) => warrantyId.id == id,
+
+    );
+    debugPrint("\n${battery.toString()}\n");
+
+    debugPrint("Single registrationwarrantDetail data : ${battery?.serialNumber}   name ${battery?.name}");
+    fetchregisterrequestData();
+    notifyListeners();
+  }
+
+
+
+
   // Fetch Battery Data
   Future<void> fetchregisterrequestData() async {
     debugPrint("\nUser token : ${loginProvider.userData?.token}\n");

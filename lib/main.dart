@@ -12,7 +12,7 @@ import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:battary_warranty_dashboard/view/splash_screen/splash_screen.dart';
 import 'package:battary_warranty_dashboard/view/temp_tabbar/table_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_request_screen.dart';
-import 'package:battary_warranty_dashboard/view/warranty_management/warranty_detail_screen.dart';
+import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty_detail_screen.dart';
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_managment_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
@@ -215,7 +215,7 @@ class MyApp extends StatelessWidget {
                 '/${RouteName.UserProfileScreen}': (context) =>
                     UserProfileScreen(),
                 '/${RouteName.WarrantyDetailScreen}': (context) =>
-                    WarrantyDetailScreen(),
+                    AllWarrantyDetailScreen(),
                 '/${RouteName.WarrantyManagementScreen}': (context) =>
                     WarrantyManagementScreen(),
               },
