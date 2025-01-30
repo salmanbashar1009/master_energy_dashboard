@@ -14,7 +14,7 @@ class RegistrationRequestScreen extends StatelessWidget {
 
     return SingleChildScrollView(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           SizedBox(height: 16.h,),
           registrationRequestProvider.isFilterPress
@@ -256,7 +256,7 @@ class RegistrationRequestScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text("Page ${registrationRequestProvider} of ${registrationRequestProvider.totalPages}"),
+                            Text("Page ${registrationRequestProvider.currentPage} of ${registrationRequestProvider.totalPages}"),
                             Row(
                               children: [
                                 IconButton(

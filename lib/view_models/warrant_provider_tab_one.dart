@@ -52,9 +52,17 @@ debugPrint("\n${warranty.toString()}\n");
 
   bool _isFilterPress = false;
   bool get isFilterPress => _isFilterPress;
-
+  void toggleFilter() {
+    _isFilterPress = !_isFilterPress;
+    notifyListeners();
+  }
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
   // Pagination Variables
   int _currentPage = 1;
+  int get currentPage => _currentPage;
   final int _itemsPerPage = 10;
 
   // Controllers for TextFields
@@ -62,10 +70,7 @@ debugPrint("\n${warranty.toString()}\n");
   TextEditingController serialNumberController = TextEditingController();
 
   // Toggle Filter UI
-  void toggleFilter() {
-    _isFilterPress = !_isFilterPress;
-    notifyListeners();
-  }
+
 
   // Set Battery Name Filter
   void setBatteryNameFilter(String value) {
@@ -111,8 +116,8 @@ debugPrint("\n${warranty.toString()}\n");
         .map((warranty) => warranty)
         .where((battery) => battery != null)
         .where((battery) =>
-    (_batteryNameFilter.isEmpty || battery!.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
-        (_serialFilter.isEmpty || battery!.serialNumber?.toLowerCase().contains(_serialFilter) == true))
+    (_batteryNameFilter.isEmpty || battery.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
+        (_serialFilter.isEmpty || battery.serialNumber?.toLowerCase().contains(_serialFilter) == true))
         .toList()
         .cast<Warranties>();
   }

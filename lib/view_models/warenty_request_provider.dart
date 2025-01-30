@@ -58,6 +58,8 @@ class WarentyRequestProvider extends ChangeNotifier{
 
   // Pagination Variables
   int _currentPage = 1;
+
+  int get currentPage => _currentPage;
   final int _itemsPerPage = 10;
 
   // Controllers for TextFields
@@ -69,7 +71,10 @@ class WarentyRequestProvider extends ChangeNotifier{
     _isFilterPress = !_isFilterPress;
     notifyListeners();
   }
-
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
   // Set Battery Name Filter
   void setBatteryNameFilter(String value) {
     _batteryNameFilter = value.toLowerCase();

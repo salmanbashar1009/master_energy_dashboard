@@ -234,7 +234,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               ),child:  Row(
                               children: [
                                Icon(Icons.cancel_rounded,color: Color(0xffFF0000),),
-                                Text("Expired",style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                Text("Reject",style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: Color(0xffFF6161),
                                     fontSize: 16,
                                     fontWeight: FontWeight.w400
