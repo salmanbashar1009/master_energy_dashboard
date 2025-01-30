@@ -225,7 +225,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                               ),
                               // Check if batteries are available
 
-                              ...warentyRequestProvider.paginatedBatteries.map((warranty) {
+                              ...warentyRequestProvider.paginatedWarranties.map((warranty) {
 
                                 return TableRow(
                                   decoration: BoxDecoration(
@@ -236,7 +236,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(warranty.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                      child: Text(warranty.battery?.name ?? 'N/A', style: TextStyle(fontSize: 12)),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
@@ -244,11 +244,11 @@ class WarrantyRequestScreen extends StatelessWidget {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text("${warranty.purchaseDate}", style: TextStyle(fontSize: 12)),
+                                      child: Text("${warranty.battery?.purchaseDate}", style: TextStyle(fontSize: 12)),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text("${warranty.warrantyLeft?.day}", style: TextStyle(fontSize: 12)),
+                                      child: Text("${warranty.battery?.warrantyLeft}", style: TextStyle(fontSize: 12)),
                                     ),
 
                                     Row(
@@ -275,7 +275,8 @@ class WarrantyRequestScreen extends StatelessWidget {
                                         GestureDetector(
                                           onTap: () {
                                             debugPrint("\n Warranty ID : ${warranty.id}\n");
-                                            debugPrint("\n Warranty name : ${warranty.name}\n");
+
+
                                             debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
                                             warentyRequestProvider.warrantRequestDetail(warranty.id!);
 

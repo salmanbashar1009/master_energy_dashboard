@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
+import '../../view_models/dashboard_menu_provider.dart';
 import '../../view_models/registration_request_provider.dart';
 
 class RegistrationRequestDetailScreen extends StatelessWidget {
@@ -226,6 +227,8 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () async {
+
+
                                 int? batteryId = registrationRequestProvider.battery?.id;
                                 if (batteryId != null) {
                                   await registrationRequestProvider.requestAccept(batteryId);
@@ -236,12 +239,24 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                       context: context,
                                       builder: (BuildContext context) {
                                         return AlertDialog(
-
+                                          title: Row(
+                                            children: [
+                                              Icon(Icons.warning_amber_rounded, color: Colors.red),
+                                              SizedBox(width: 8),
+                                              Text("Confirm Approve"),
+                                            ],
+                                          ),
                                           content: Text("registration approved successfully."),
                                           actions: [
                                             TextButton(
                                               onPressed: () {
-                                                Navigator.of(context).pop(); // Close the dialog
+                                                Navigator.of(context).pop(true); // Confirm rejection
+                                                Provider.of<DashboardMenuProvider>(
+                                                  context,
+                                                  listen: false,
+
+                                                ).setSelectedIndex(2);
+
                                               },
                                               child: Text("OK"),
                                             ),
@@ -257,6 +272,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(99),
                                   color: Color(0xffECFAF2),
+
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -273,6 +289,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+
                               ),
                             ),
 
@@ -299,13 +316,27 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                   actions: [
                     TextButton(
                       onPressed: () {
-                        Navigator.of(context).pop(false); // Cancel rejection
+
+                        Navigator.of(context).pop(true); // Confirm rejection
+                        Provider.of<DashboardMenuProvider>(
+                          context,
+                          listen: false,
+
+                        ).setSelectedIndex(2);
+
                       },
                       child: Text("Cancel"),
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(true); // Confirm rejection
+
+                        Provider.of<DashboardMenuProvider>(
+                          context,
+                          listen: false,
+
+                        ).setSelectedIndex(2);
+
                       },
                       child: Text("Reject", style: TextStyle(color: Colors.red)),
                     ),
@@ -325,7 +356,15 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                   builder: (BuildContext context) {
                     return AlertDialog(
 
-                      content: Text("registration request rejected successfully."),
+                      title: Row(
+                        children: [
+                          Icon(Icons.cancel, color: Colors.red),
+                          SizedBox(width: 8),
+                          Text("Request Rejected"),
+                        ],
+                      ),
+                      content: Text("registration request has been rejected successfully."),
+
                       actions: [
                         TextButton(
                           onPressed: () {
