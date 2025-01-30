@@ -26,14 +26,21 @@ import 'package:battary_warranty_dashboard/view_models/user_mangment_provider.da
 import 'package:battary_warranty_dashboard/view_models/warrant_provider_tab_one.dart';
 import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
 
+import 'firebase_options.dart';
+
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized(); // Ensure Flutter binding is initialized
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   await Hive.initFlutter();
   await Hive.openBox('user'); // Open the Hive box for login data
@@ -41,7 +48,7 @@ void main() async {
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
 
-  runApp(MyApp());
+  runApp( MyApp()); // Run the application
 }
 
 class MyApp extends StatelessWidget {

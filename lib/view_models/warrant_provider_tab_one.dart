@@ -56,6 +56,10 @@ debugPrint("\n${warranty.toString()}\n");
     _isFilterPress = !_isFilterPress;
     notifyListeners();
   }
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
   // Pagination Variables
   int _currentPage = 1;
   int get currentPage => _currentPage;
