@@ -2,9 +2,6 @@ import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
-import '../../view_models/all_warranty_provider.dart';
-
 class WarrentyRequestDetailsScreen extends StatelessWidget {
   final Map<String, dynamic>? battary;
 
@@ -161,36 +158,45 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 50.h,),
 
-                    Text(
-                      "Remaining Warranty (12-month warranty)",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: Color(0xff000000),
-                        fontWeight: FontWeight.w400,
+
+                    TextField(
+
+                      decoration: InputDecoration(
+                        fillColor: Color(0xffFFFFFF),
+                        hintText: "Enter months",
+                        hintStyle: TextStyle(color: Color(0xffD2D2D5),fontWeight: FontWeight.w400,fontSize: 16),
+                        border: OutlineInputBorder(
+                          borderRadius:
+                          BorderRadius.circular(
+                              8.r),
+                          borderSide: BorderSide(
+                              color: Color(0xffDFE1E7)),
+                        ),
+                        focusedBorder:
+                        OutlineInputBorder(
+                          borderRadius:
+                          BorderRadius.circular(
+                              8.r),
+                          borderSide: BorderSide(
+                              color: Color(0xffDFE1E7)),
+                        ),
+                        enabledBorder:
+                        OutlineInputBorder(
+                          borderRadius:
+                          BorderRadius.circular(
+                              8.r),
+                          borderSide: BorderSide(
+                              color: Color(0xffDFE1E7)),
+                        ),
                       ),
                     ),
-
-
-                    SizedBox(height: 12.h),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.25,
-                      child: LinearProgressIndicator(
-                        color: Color(0xffED7876),
-                        minHeight: 16.h,
-                        borderRadius: BorderRadius.circular(20),
-                        value: 0.2,
-                        backgroundColor: Color(0xffE9E9EA),
-                      ),
-                    ),
-
 
                     SizedBox(height: 48.h),
 
                     SizedBox(
                       height: 20,
                     ),
-                    // allWarrantyProvider.singleBattery['Status'] =="Expired"
-                    //     ?
+
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -204,39 +210,57 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                         SizedBox(height: 20.h,),
                         Row(
                           children: [
-                            Container(
-                              padding: EdgeInsets.symmetric(vertical: 12,horizontal:60 ),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(99),
-                                  color: Color(0xffECFAF2)
-                              ),child:  Row(
-                              children: [
-                                Icon(Icons.check,color: Color(0xff00B96B),),
-                                Text("Approve",style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: Color(0xff067647),
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400
-                                ),)
-                              ],
-                            ),
+                            GestureDetector(
+                              onTap: (){
+                                 warentyRequestProvider.warrantyRequstAccept(
+                                    warentyRequestProvider.warranty!.id!);
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(vertical: 12,horizontal:60 ),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(99),
+                                    color: Color(0xffECFAF2)
+                                ),child:  Row(
+                                children: [
+                                  Icon(Icons.check,color: Color(0xff00B96B),),
+                                  Text("Approve",style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Color(0xff067647),
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w400
+                                  ),)
+                                ],
+                              ),
+                              ),
                             ),
                             SizedBox(width: 10,),
 
-                            Container(
-                              padding: EdgeInsets.symmetric(vertical: 12,horizontal:60 ),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(99),
-                                  color: Color(0xffFFEDED)
-                              ),child:  Row(
-                              children: [
-                                Icon(Icons.crop_square_sharp,color: Color(0xffFF0000),),
-                                Text("Expired",style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: Color(0xffFF6161),
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400
-                                ),)
-                              ],
-                            ),
+                            GestureDetector(
+                              onTap: (){
+                                warentyRequestProvider.warrantyRequstReject(
+                                    warentyRequestProvider.warranty!.id!);
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(vertical: 12,horizontal:60 ),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(99),
+                                    color: Color(0xffFFEDED)
+                                ),child:  Row(
+                                children: [
+                                       Image.asset(
+                                      "assets/icons/reject.png",
+                                      color: Color(0xffFF0000),
+                                      height: 12,
+                                      width: 12,
+                                    ),
+                                  SizedBox(width: 8,),
+                                  Text("Reject",style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Color(0xffFF6161),
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w400
+                                  ),)
+                                ],
+                              ),
+                              ),
                             ),
 
                           ],

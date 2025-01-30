@@ -50,7 +50,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "User Name",
+                                "Battery Name",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -113,7 +113,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             children: [
 
                               Text(
-                                "User Email",
+                                "Serial Number",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -299,6 +299,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                     SizedBox(width: 8.0),
                                     GestureDetector(
                                       onTap: () {
+                                        warrantProviderTabOne.allWarrantyDeleteByIndex(warranty.id!) ;
 
                                       },
                                       child: Container(

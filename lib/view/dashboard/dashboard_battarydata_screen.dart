@@ -135,6 +135,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                 SizedBox(width: 8.0),
                                 GestureDetector(
                                   onTap: () {
+                                    userManagementProvider.warrantyRequestDeleteByIndex(warranty.id!);
 
                                   },
                                   child: Container(

@@ -76,7 +76,7 @@ class UserDetailsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const UserInfoTile(),
+            //const UserInfoTile(),
             const SizedBox(height: 32),
             Text(
               "All Batteries",
@@ -233,10 +233,10 @@ class UserDetailsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Scrollbar(
-                controller: controller1,
+                controller: controller2,
                 thumbVisibility: true,
                 child: SingleChildScrollView(
-                  controller: controller1,
+                  controller: controller2,
                   scrollDirection: Axis.horizontal,
                   child: SizedBox(
                     width: 1000,

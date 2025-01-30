@@ -50,6 +50,8 @@ class DashboardMenuProvider with ChangeNotifier {
     notifyListeners();
   }
 
+
+
   void toggleNotificationContent() {
     _showNotificationContent = !_showNotificationContent;
     notifyListeners();
