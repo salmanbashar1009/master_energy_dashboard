@@ -1,4 +1,5 @@
 import 'package:battary_warranty_dashboard/Utils/route_name.dart';
+import 'package:battary_warranty_dashboard/services/notification_services.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/user_profile_screen.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/widgets/user_info_tile.dart';
@@ -26,11 +27,14 @@ import 'package:battary_warranty_dashboard/view_models/user_mangment_provider.da
 import 'package:battary_warranty_dashboard/view_models/warrant_provider_tab_one.dart';
 import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
+
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +44,14 @@ void main() async {
 
   // Ensure ScreenUtil is ready
   await ScreenUtil.ensureScreenSize();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions
+        .currentPlatform, // Firebase options for the current platform
+  );
+
+  // FirebaseMessagingService messagingService = FirebaseMessagingService();
+  // await messagingService.initialize();
 
   runApp(MyApp());
 }
