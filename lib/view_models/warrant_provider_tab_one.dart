@@ -116,8 +116,8 @@ debugPrint("\n${warranty.toString()}\n");
         .map((warranty) => warranty)
         .where((battery) => battery != null)
         .where((battery) =>
-    (_batteryNameFilter.isEmpty || battery!.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
-        (_serialFilter.isEmpty || battery!.serialNumber?.toLowerCase().contains(_serialFilter) == true))
+    (_batteryNameFilter.isEmpty || battery.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
+        (_serialFilter.isEmpty || battery.serialNumber?.toLowerCase().contains(_serialFilter) == true))
         .toList()
         .cast<Warranties>();
   }
