@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../view_models/user_mangment_provider.dart';
+
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
 
@@ -45,48 +47,53 @@ class DashboardHeader extends StatelessWidget {
                         )
                       : SizedBox(),
                   Expanded(
-                    child: TextFormField(
-                      controller: globalSearchProvider
-                          .searchController, // Link the controller
-                      onChanged: (value) {
-                      //
-                      // if(Provider.of<DashboardMenuProvider>(context, listen: false).selectedIndex == 0 ?){
-                      //
-                      // }
+                    child: Consumer<DashboardMenuProvider>(
+                      builder: (context, dashboardMenuProvider, child) {
+                        return TextFormField(
+                          controller: globalSearchProvider
+                              .searchController, // Link the controller
+                          onChanged: (value) {
 
-                        // globalSearchProvider.searchData(value); // Perform search
-                      },
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 10),
-                        hintText: "Search anything…",
-                        hintStyle: Theme.of(context)
-                            .textTheme
-                            .bodyMedium!
-                            .copyWith(
-                                fontSize: 14,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.w400),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
+                          if(dashboardMenuProvider.selectedIndex == 0){
+                        context.read<UserManagementProvider>().globalSearch(globalSearchProvider
+                            .searchController.text);
+                          }
+
+                            // globalSearchProvider.searchData(value); // Perform search
+                          },
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(left: 10),
+                            hintText: "Search anything…",
+                            hintStyle: Theme.of(context)
+                                .textTheme
+                                .bodyMedium!
+                                .copyWith(
+                                    fontSize: 14,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w400),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
+                              ),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
+                              ),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
+                              ),
+                            ),
                           ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                      ),
+                        );
+                      }
                     ),
                   ),
                 ],

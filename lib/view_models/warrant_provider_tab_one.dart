@@ -9,15 +9,6 @@ import 'login_provider.dart';
 
 class WarrantProviderTabOne extends ChangeNotifier {
 
-  // User data
-  late final List<Map<String, dynamic>> _userData = [
-
-    {
-
-    },
-
-    // Other user data goes here...
-  ];
   WarrantProviderTabOne(this.loginProvider) {
     fetchUserData();
   }
@@ -27,6 +18,16 @@ class WarrantProviderTabOne extends ChangeNotifier {
 
   Warranties? _warranty;
   Warranties? get warranty => _warranty;
+
+
+  /// DELETE WARRANTY BY ID
+  void allWarrantyDeleteByIndex(int id) {
+    if (_allUsersModel.warranties != null) {
+      _allUsersModel.warranties!.removeWhere((warranty) => warranty.id == id);
+      notifyListeners();
+    }
+  }
+
 
   void warrantDetail(int id) {
     _warranty = allUsersModel.warranties?.firstWhere(
@@ -147,6 +148,7 @@ debugPrint("\n${warranty.toString()}\n");
       notifyListeners();
     }
   }
+
 
 
   Future<void> fetchUserData() async {

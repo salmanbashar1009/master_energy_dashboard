@@ -7,13 +7,14 @@ import 'package:flutter/cupertino.dart';
 import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
 import '../model/all_users_model.dart';
+import 'dashboard_menu_provider.dart';
 import 'login_provider.dart';
 
 class UserManagementProvider extends ChangeNotifier {
-  UserManagementProvider(this.loginProvider) {
+  UserManagementProvider(this.loginProvider, this.dashboardMenuProvider) {
     fetchUserData();
   }
-
+  final DashboardMenuProvider dashboardMenuProvider;
   LoginProvider loginProvider;
 
   AllUsersModel _allUsersModel = AllUsersModel();
@@ -41,9 +42,18 @@ class UserManagementProvider extends ChangeNotifier {
 
   void toggleFilter() {
     _isFilterPress = !_isFilterPress;
+  if(dashboardMenuProvider.selectedIndex == 0  || dashboardMenuProvider.selectedIndex == 2 )
+    {
+      _isFilterPress =false;
+    }
     notifyListeners();
   }
-
+  void warrantyRequestDeleteByIndex(int id) {
+    if (_allUsersModel.warranties != null) {
+      _allUsersModel.warranties!.removeWhere((battery) => battery.id == id);
+      notifyListeners();
+    }
+  }
   void setNameFilter(String value) {
     _nameFilter = value.toLowerCase();
     _currentPage = 1;

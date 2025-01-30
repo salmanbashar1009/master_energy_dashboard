@@ -101,9 +101,9 @@ class MyApp extends StatelessWidget {
           create: (_) => WarentyRequestProvider(LoginProvider()),
           update: (_, loginProvider, warentyRequestProvider) => WarentyRequestProvider(loginProvider),
         ),
-  ChangeNotifierProxyProvider<LoginProvider,UserManagementProvider>(
-          create: (_) => UserManagementProvider(LoginProvider()),
-          update: (_, loginProvider, wserManagementProvider) => UserManagementProvider(loginProvider),
+  ChangeNotifierProxyProvider2<LoginProvider,DashboardMenuProvider,UserManagementProvider>(
+          create: (_) => UserManagementProvider(LoginProvider(),DashboardMenuProvider()),
+          update: (_, loginProvider,dashboardMenuProvider, userManagementProvider) => UserManagementProvider(loginProvider,dashboardMenuProvider),
         ),
 
         ChangeNotifierProvider<GlobalSearchProvider>(

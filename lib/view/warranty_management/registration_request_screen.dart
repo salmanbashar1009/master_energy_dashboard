@@ -45,7 +45,7 @@ class RegistrationRequestScreen extends StatelessWidget {
                               CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "User Name",
+                                  "Battery Name",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -108,7 +108,7 @@ class RegistrationRequestScreen extends StatelessWidget {
                               children: [
 
                                 Text(
-                                  "User Email",
+                                  "Serial Number",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -243,7 +243,9 @@ class RegistrationRequestScreen extends StatelessWidget {
                                       ),
                                       IconButton(
                                         icon: Icon(Icons.delete, color: Colors.redAccent),
-                                        onPressed: () {},
+                                        onPressed: () {
+                                          registrationRequestProvider.registrationDeleteByIndex(warranty.id!) ;
+                                        },
                                       ),
                                     ],
                                   ),

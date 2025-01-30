@@ -8,6 +8,11 @@ class AppUrls {
   static const String dashboardData = '$baseUrl/users/stats';
 
 
+  static  String registrationrequestAccept(id) => '$baseUrl/battery/registration/accept/${id}';
+
+
+
+
   static const String registerRequest = '$baseUrl/battery/get-pending';
   static const String warrantyRequest = '$baseUrl/warranty/get-pending';
 

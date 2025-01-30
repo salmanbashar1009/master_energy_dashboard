@@ -4,14 +4,10 @@ import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
 import '../model/waranty_request.dart';
 import 'login_provider.dart';
-
+import 'package:http/http.dart' as http;
 class WarentyRequestProvider extends ChangeNotifier{
 
   LoginProvider loginProvider;
-
-  WarentyRequestModel _warentyRequestModel = WarentyRequestModel();
-
-  WarentyRequestModel get warentyRequestModel => _warentyRequestModel; // Getter to access data in the UI
 
   WarentyRequestProvider(this.loginProvider) {
     fetchregisterrequestData();
@@ -32,19 +28,32 @@ class WarentyRequestProvider extends ChangeNotifier{
 
 
 
+  WarentyRequestModel _warentyRequestModel = WarentyRequestModel();
+
+  WarentyRequestModel get warentyRequestModel => _warentyRequestModel; // Getter to access data in the UI
+
   Warranties? _warranty;
   Warranties? get warranty => _warranty;
 
+  List<Warranties> _warrantyList = [];
+  Warranties? _selectedWarranty;
+
+  List<Warranties> get warrantyList => _warrantyList;
+  Warranties? get selectedWarranty => _selectedWarranty;
+
+
   void warrantRequestDetail(int id) {
-    _warranty = warentyRequestModel?.warranties?.firstWhere(
-          (warrantyId) => warrantyId.id == id,
-
+    _warranty = _warrantyList.firstWhere(
+          (warranty) => warranty.id == id,
+      orElse: () => Warranties(), // Returns empty if not found
     );
-    debugPrint("\n${warranty.toString()}\n");
-
-    debugPrint("Single warranty request data : ${warranty?.serialNumber}   name ${warranty?.requestDate}");
-    fetchregisterrequestData();
     notifyListeners();
+  }
+  void warrantyRequestDeleteByIndex(int id) {
+    if (_warentyRequestModel.warranties != null) {
+      _warentyRequestModel.warranties!.removeWhere((battery) => battery.id == id);
+      notifyListeners();
+    }
   }
 
   String _batteryNameFilter = '';
@@ -153,7 +162,55 @@ class WarentyRequestProvider extends ChangeNotifier{
 
 
 
+  Future<void> warrantyRequstAccept(int id) async {
+    try {
+      // Define the API endpoint
+      final url = Uri.parse('http://192.168.40.47:3000/warranty/approve/$id');
 
+      // Define headers with Authorization token
+      final headers = {
+        'Authorization': ' ${loginProvider.userData?.token }',
+
+      };
+
+      // Make PATCH request
+      final response = await http.patch(url, headers: headers);
+
+      // Check if request was successful
+      if (response.statusCode == 200) {
+        print("✅ Request Accepted Successfully: accepted");
+      } else {
+        print(" Request Failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (err) {
+      print("Error in requestAccept(): $err");
+    }
+  }
+
+  Future<void> warrantyRequstReject(int id) async {
+    try {
+      // Define the API endpoint
+      final url = Uri.parse('http://192.168.40.47:3000/warranty/reject/$id');
+
+      // Define headers with Authorization token
+      final headers = {
+        'Authorization': ' ${loginProvider.userData?.token }',
+
+      };
+
+      // Make PATCH request
+      final response = await http.patch(url, headers: headers);
+
+      // Check if request was successful
+      if (response.statusCode == 200) {
+        print("✅ Request rejected Successfully: rejected");
+      } else {
+        print(" Request Failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (err) {
+      print("Error in requestAccept(): $err");
+    }
+  }
   // Fetch Battery Data
   Future<void> fetchregisterrequestData() async {
     debugPrint("\nUser token : ${loginProvider.userData?.token}\n");
