@@ -71,7 +71,10 @@ class WarentyRequestProvider extends ChangeNotifier{
     _isFilterPress = !_isFilterPress;
     notifyListeners();
   }
-
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
   // Set Battery Name Filter
   void setBatteryNameFilter(String value) {
     _batteryNameFilter = value.toLowerCase();

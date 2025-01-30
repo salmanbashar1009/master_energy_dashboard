@@ -56,6 +56,10 @@ debugPrint("\n${warranty.toString()}\n");
     _isFilterPress = !_isFilterPress;
     notifyListeners();
   }
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
   // Pagination Variables
   int _currentPage = 1;
   int get currentPage => _currentPage;
@@ -112,8 +116,8 @@ debugPrint("\n${warranty.toString()}\n");
         .map((warranty) => warranty)
         .where((battery) => battery != null)
         .where((battery) =>
-    (_batteryNameFilter.isEmpty || battery!.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
-        (_serialFilter.isEmpty || battery!.serialNumber?.toLowerCase().contains(_serialFilter) == true))
+    (_batteryNameFilter.isEmpty || battery.batteryName?.toLowerCase().contains(_batteryNameFilter) == true) &&
+        (_serialFilter.isEmpty || battery.serialNumber?.toLowerCase().contains(_serialFilter) == true))
         .toList()
         .cast<Warranties>();
   }
