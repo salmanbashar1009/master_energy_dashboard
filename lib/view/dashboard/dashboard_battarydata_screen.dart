@@ -35,6 +35,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Table(
+                    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                     columnWidths: const <int, TableColumnWidth>{
                       0: FlexColumnWidth(2), // Adjust column widths as needed
                       1: FlexColumnWidth(2),
@@ -111,49 +112,52 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                 ),),
                               ],
                             ),
-                            Row(
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
 
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(6),
-                                    width: 30,
-                                    height: 30,
-                                    decoration: BoxDecoration(
-                                      color: Color(0xFFF6F8FA),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Icon(
-                                      Icons.visibility_outlined,
-                                      color: Color(0xFF4A4C56),
-                                      size: 20.0,
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Icon(
+                                        Icons.visibility_outlined,
+                                        color: Color(0xFF4A4C56),
+                                        size: 20.0,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                SizedBox(width: 8.0),
-                                GestureDetector(
-                                  onTap: () {
-                                    userManagementProvider.warrantyRequestDeleteByIndex(warranty.id!);
+                                  SizedBox(width: 8.0),
+                                  GestureDetector(
+                                    onTap: () {
+                                      userManagementProvider.warrantyRequestDeleteByIndex(warranty.id!);
 
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(6),
-                                    width: 30,
-                                    height: 30,
-                                    decoration: BoxDecoration(
-                                      color: Color(0xFFF6F8FA),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Icon(
-                                      Icons.delete,
-                                      color: Colors.redAccent,
-                                      size: 20.0,
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(6),
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFFF6F8FA),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Icon(
+                                        Icons.delete,
+                                        color: Colors.redAccent,
+                                        size: 20.0,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ],
                         );
