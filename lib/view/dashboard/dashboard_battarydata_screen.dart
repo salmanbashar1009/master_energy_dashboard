@@ -78,19 +78,19 @@ class DashboardBattarydataScreen extends StatelessWidget {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
+                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12)),
+                              child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 13)),
                             ),
 
                             Row(
@@ -108,7 +108,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
                                 SizedBox(width: 8.0),
                                 Text("${warranty.status}",style: TextStyle(
                                   color: Color(0xff1D1F2C),
-                                  fontSize: 10,fontWeight: FontWeight.w500
+                                  fontSize: 13,fontWeight: FontWeight.w500
                                 ),),
                               ],
                             ),
