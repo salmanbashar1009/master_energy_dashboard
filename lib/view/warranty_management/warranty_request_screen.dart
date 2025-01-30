@@ -48,7 +48,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                               CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "User Name",
+                                  "Battery Name",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -111,7 +111,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                               children: [
 
                                 Text(
-                                  "User Email",
+                                  "Serial Number",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -274,6 +274,9 @@ class WarrantyRequestScreen extends StatelessWidget {
                                       children: [
                                         GestureDetector(
                                           onTap: () {
+                                            debugPrint("\n Warranty ID : ${warranty.id}\n");
+                                            debugPrint("\n Warranty name : ${warranty.name}\n");
+                                            debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
                                             warentyRequestProvider.warrantRequestDetail(warranty.id!);
 
                                             Provider.of<DashboardMenuProvider>(
@@ -298,6 +301,10 @@ class WarrantyRequestScreen extends StatelessWidget {
                                         SizedBox(width: 8.0),
                                         GestureDetector(
                                           onTap: () {
+
+
+
+                                            warentyRequestProvider.warrantyRequestDeleteByIndex(warranty.id!);
 
                                           },
                                           child: Container(

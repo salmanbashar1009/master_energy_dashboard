@@ -20,7 +20,7 @@ class UsertDetailProvider extends ChangeNotifier {
 
   Future<void> setId(int ID) async {
     _id = ID;
-    debugPrint("\nid in setId: $ID\n");
+    debugPrint("\n Single user  id in setId: $ID\n");
     await fetchSingleUserData();
     notifyListeners();
   }
