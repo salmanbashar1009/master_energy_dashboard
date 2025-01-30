@@ -228,6 +228,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                             GestureDetector(
                               onTap: () async {
 
+
                                 int? batteryId = registrationRequestProvider.battery?.id;
                                 if (batteryId != null) {
                                   await registrationRequestProvider.requestAccept(batteryId);
@@ -255,6 +256,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                   listen: false,
 
                                                 ).setSelectedIndex(2);
+
                                               },
                                               child: Text("OK"),
                                             ),
@@ -270,6 +272,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(99),
                                   color: Color(0xffECFAF2),
+
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -286,6 +289,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+
                               ),
                             ),
 
@@ -312,23 +316,27 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                   actions: [
                     TextButton(
                       onPressed: () {
+
                         Navigator.of(context).pop(true); // Confirm rejection
                         Provider.of<DashboardMenuProvider>(
                           context,
                           listen: false,
 
                         ).setSelectedIndex(2);
+
                       },
                       child: Text("Cancel"),
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(true); // Confirm rejection
+
                         Provider.of<DashboardMenuProvider>(
                           context,
                           listen: false,
 
                         ).setSelectedIndex(2);
+
                       },
                       child: Text("Reject", style: TextStyle(color: Colors.red)),
                     ),
@@ -347,6 +355,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                   context: context,
                   builder: (BuildContext context) {
                     return AlertDialog(
+
                       title: Row(
                         children: [
                           Icon(Icons.cancel, color: Colors.red),
@@ -355,6 +364,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                         ],
                       ),
                       content: Text("registration request has been rejected successfully."),
+
                       actions: [
                         TextButton(
                           onPressed: () {

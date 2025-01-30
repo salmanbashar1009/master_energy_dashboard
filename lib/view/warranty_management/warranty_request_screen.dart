@@ -276,6 +276,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                                           onTap: () {
                                             debugPrint("\n Warranty ID : ${warranty.id}\n");
 
+
                                             debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
                                             warentyRequestProvider.warrantRequestDetail(warranty.id!);
 

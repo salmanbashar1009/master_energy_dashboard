@@ -39,11 +39,12 @@ class DashboardUserdataScreen extends StatelessWidget {
                 children: [
                   // Table with rows
                   Table(
+                    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                     columnWidths: const <int, TableColumnWidth>{
                       0: FlexColumnWidth(2),
-                      1: FlexColumnWidth(2),
-                      2: FlexColumnWidth(2),
-                      3: FlexColumnWidth(2),
+                      1: FlexColumnWidth(2.5),
+                      2: FlexColumnWidth(1.5),
+                      3: FlexColumnWidth(1.5),
                       4: FlexColumnWidth(1),
                     },
                     children: [
@@ -74,6 +75,7 @@ class DashboardUserdataScreen extends StatelessWidget {
                             border: Border(
                               bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
                             ),
+
                           ),
                           children: [
                             Padding(

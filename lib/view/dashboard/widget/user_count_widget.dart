@@ -28,6 +28,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   "${userManagementProvider.allUsersModel.statistics?.totalBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
@@ -43,15 +46,18 @@ class UserCountWidget extends StatelessWidget {
                       height: 20.r,
                     ),
                     SizedBox(width: 8.w),
-                    Text(
-                      "Total Batteries",
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14,
-                            color: Color(0xff1F1F1F),
-                          ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                      softWrap: true,
+                    Flexible(
+                      child: Text(
+                      
+                        "Total Batteries",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontSize: 14,
+                              color: Color(0xff1F1F1F),
+                            ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        softWrap: true,
+                      ),
                     ),
                   ],
                 ),
@@ -72,6 +78,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   "${userManagementProvider.allUsersModel.statistics?.activeBatteries}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
@@ -87,15 +96,18 @@ class UserCountWidget extends StatelessWidget {
                       height: 20.r,
                     ),
                     SizedBox(width: 8.w),
-                    Text(
-                      "Active Batteries",
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14,
-                            color: Color(0xff1F1F1F),
-                          ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                      softWrap: true,
+                    Flexible(
+                      child: Text(
+
+                        "Active Batteries",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontSize: 14,
+                              color: Color(0xff1F1F1F),
+                            ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        softWrap: true,
+                      ),
                     ),
                   ],
                 ),
@@ -116,6 +128,9 @@ class UserCountWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   "${userManagementProvider.allUsersModel.statistics?.activeUsers}",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
@@ -131,15 +146,17 @@ class UserCountWidget extends StatelessWidget {
                       height: 20.r,
                     ),
                     SizedBox(width: 8.w),
-                    Text(
-                      "Active User",
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 14,
-                            color: Color(0xff1F1F1F),
-                          ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                      softWrap: true,
+                    Flexible(
+                      child: Text(
+                        "Active User",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontSize: 14,
+                              color: Color(0xff1F1F1F),
+                            ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        softWrap: true,
+                      ),
                     ),
                   ],
                 ),

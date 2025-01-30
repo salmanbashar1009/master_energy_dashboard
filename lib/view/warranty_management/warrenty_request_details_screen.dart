@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+
 import '../../view_models/dashboard_menu_provider.dart';
+
 class WarrentyRequestDetailsScreen extends StatelessWidget {
   final Map<String, dynamic>? battary;
 
@@ -213,6 +215,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                         Row(
                           children: [
                             GestureDetector(
+
                               onTap: () async {
                                 int? warrantyId = warentyRequestProvider.selectedWarranty?.id;
                                 if (warrantyId != null) {
@@ -310,12 +313,14 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+
                               ),
                             ),
 
                             SizedBox(width: 10,),
 
                             GestureDetector(
+
                               onTap: () async {
 
                                 //debugPrint("\n\n warrenty request Id ${"${warentyRequestProvider.selectedWarranty?.battery?.name ?? ""}",}");
@@ -404,6 +409,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Image.asset(
+
                                       "assets/icons/reject.png",
                                       color: Color(0xffFF0000),
                                       height: 12,
@@ -420,6 +426,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+
                               ),
                             ),
 
