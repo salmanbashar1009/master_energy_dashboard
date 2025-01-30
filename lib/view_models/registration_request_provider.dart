@@ -1,7 +1,7 @@
 
 
 import 'package:flutter/cupertino.dart';
-
+import 'package:http/http.dart' as http;
 import '../Utils/api_services/api_end_point.dart';
 import '../Utils/api_services/network_caller.dart';
 import '../model/registerd_request_model.dart';
@@ -17,6 +17,7 @@ class RegistrationRequestProvider extends ChangeNotifier{
 
   RegistrationRequestProvider(this.loginProvider) {
     fetchregisterrequestData();
+
   }
 
 
@@ -33,6 +34,13 @@ class RegistrationRequestProvider extends ChangeNotifier{
     debugPrint("Single registrationwarrantDetail data : ${battery?.serialNumber}   name ${battery?.name}");
     fetchregisterrequestData();
     notifyListeners();
+  }
+
+  void registrationDeleteByIndex(int id) {
+    if (_registerdWarantyModel.batteries != null) {
+      _registerdWarantyModel.batteries!.removeWhere((battery) => battery.id == id);
+      notifyListeners();
+    }
   }
 
 // filter function start
@@ -154,6 +162,56 @@ class RegistrationRequestProvider extends ChangeNotifier{
     }
   }
 
+
+  Future<void> requestAccept(int id) async {
+    try {
+      // Define the API endpoint
+      final url = Uri.parse('http://192.168.40.47:3000/battery/registration/accept/$id');
+
+      // Define headers with Authorization token
+      final headers = {
+        'Authorization': ' ${loginProvider.userData?.token }',
+
+      };
+
+      // Make PATCH request
+      final response = await http.patch(url, headers: headers);
+
+      // Check if request was successful
+      if (response.statusCode == 200) {
+        print("✅ Request Accepted Successfully: accepted");
+      } else {
+        print(" Request Failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (err) {
+      print("Error in requestAccept(): $err");
+    }
+  }
+
+  Future<void> requestRejected(int id) async {
+    try {
+      // Define the API endpoint
+      final url = Uri.parse('http://192.168.40.47:3000/battery/registration/reject/$id');
+
+      // Define headers with Authorization token
+      final headers = {
+        'Authorization': ' ${loginProvider.userData?.token }',
+
+      };
+
+      // Make PATCH request
+      final response = await http.patch(url, headers: headers);
+
+      // Check if request was successful
+      if (response.statusCode == 200) {
+        print("✅ Request rejected Successfully: rejected");
+      } else {
+        print(" Request Failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (err) {
+      print("Error in requestAccept(): $err");
+    }
+  }
 
 
 
