@@ -51,8 +51,8 @@ class DashboardUserdataScreen extends StatelessWidget {
                       TableRow(
                         decoration: const BoxDecoration(
                           borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            topRight: Radius.circular(10),
+                            topLeft: Radius.circular(9),
+                            topRight: Radius.circular(9),
                           ),
                           color: Color(0xffF6F6FA),
                         ),
@@ -124,10 +124,10 @@ class DashboardUserdataScreen extends StatelessWidget {
                                         color: const Color(0xFFF6F8FA),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
-                                      child: Image.asset(
-                                        "assets/images/view.png",
-                                        width: 16,
-                                        height: 16,
+                                      child: const Icon(
+                                        Icons.visibility_outlined,
+                                        color: Color(0xFF4A4C56),
+                                        size: 20.0,
                                       ),
                                     ),
                                   ),
@@ -148,7 +148,9 @@ class DashboardUserdataScreen extends StatelessWidget {
                       alignment: Alignment.bottomRight,
                       child: GestureDetector(
                         onTap: () {
-
+                          Provider.of<DashboardMenuProvider>(context,
+                              listen: false)
+                              .setSelectedIndex(1);
                         },
                         child: Text(
                           "view all",

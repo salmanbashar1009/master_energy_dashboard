@@ -48,6 +48,8 @@ class RegistrationRequestProvider extends ChangeNotifier{
 
   // Pagination Variables
   int _currentPage = 1;
+  int get currentPage => _currentPage;
+
   final int _itemsPerPage = 10;
 
   // Controllers for TextFields
