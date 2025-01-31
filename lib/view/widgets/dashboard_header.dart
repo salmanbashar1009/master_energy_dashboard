@@ -50,13 +50,15 @@ class DashboardHeader extends StatelessWidget {
                     child: Consumer<DashboardMenuProvider>(
                       builder: (context, dashboardMenuProvider, child) {
                         return TextFormField(
-                          controller: globalSearchProvider
-                              .searchController, // Link the controller
+                          controller:   context.read<UserManagementProvider>().searchController, // Link the controller
                           onChanged: (value) {
 
                           if(dashboardMenuProvider.selectedIndex == 0){
-                        context.read<UserManagementProvider>().globalSearch(globalSearchProvider
-                            .searchController.text);
+                        context.read<UserManagementProvider>().globalSearch(context.read<UserManagementProvider>().searchController.text);
+                          }
+
+                          if(dashboardMenuProvider.selectedIndex == 1){
+                            context.read<UserManagementProvider>().globalSearchUserManagement(context.read<UserManagementProvider>().searchController.text);
                           }
 
                             // globalSearchProvider.searchData(value); // Perform search

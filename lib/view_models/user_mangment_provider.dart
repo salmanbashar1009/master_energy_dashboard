@@ -1,7 +1,3 @@
-
-
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 
 import '../Utils/api_services/api_end_point.dart';
@@ -23,6 +19,7 @@ class UserManagementProvider extends ChangeNotifier {
 
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
 
   String _nameFilter = '';
   String _emailFilter = '';
@@ -175,6 +172,22 @@ class UserManagementProvider extends ChangeNotifier {
 
     notifyListeners(); // Notify listeners about the change
   }
+
+
+  void globalSearchUserManagement( String searchText){
+
+    if(_allUsersModel.users != null || _allUsersModel.users!.isNotEmpty){
+      _filteredUserList = _allUsersModel.users!.where((user){
+        return user.name!.contains(searchText)
+            ||
+            user.email!.contains(searchText);
+      }).toList();
+    }
+
+    notifyListeners();
+
+  }
+
 
   List<Users>? _userList;
   List<Users>? get userList => _userList;

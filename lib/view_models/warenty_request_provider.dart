@@ -49,12 +49,12 @@ class WarentyRequestProvider extends ChangeNotifier {
   }
 
   /// **Delete Warranty by ID**
-  void warrantyRequestDeleteByIndex(int id) {
-    if (_warentyRequestModel.warranties != null) {
-      _warentyRequestModel.warranties!.removeWhere((warranty) => warranty.id == id);
-      notifyListeners();
-    }
-  }
+  // void warrantyRequestDeleteByIndex(int id) {
+  //   if (_warentyRequestModel.warranties != null) {
+  //     _warentyRequestModel.warranties!.removeWhere((warranty) => warranty.id == id);
+  //     notifyListeners();
+  //   }
+  // }
 
   /// **Filtering Variables**
   String _serialFilter = '';
@@ -216,7 +216,7 @@ class WarentyRequestProvider extends ChangeNotifier {
         token: loginProvider.userData?.token,
       );
 
-      debugPrint("\nWarranty Data Fetch Response: ${response.responseData}\n");
+      debugPrint("\n Warranty request Data Fetch Response d: ${response.responseData}\n");
       debugPrint("Status Code: ${response.statusCode}");
 
       if (response.isSuccess) {
@@ -224,7 +224,7 @@ class WarentyRequestProvider extends ChangeNotifier {
         debugPrint("\nWarranty Data Fetch Successful: ${_warentyRequestModel.warranties?[0].serialNumber}\n");
         notifyListeners();
       } else {
-        debugPrint("\n❌ Failed to Fetch Warranty Data: ${response.responseData['message'] ?? 'Unknown error'}\n");
+        debugPrint("\n Failed to Fetch Warranty Data: ${response.responseData['message'] ?? 'Unknown error'}\n");
       }
     } catch (e) {
       debugPrint('Error Fetching Warranty Data: $e');
