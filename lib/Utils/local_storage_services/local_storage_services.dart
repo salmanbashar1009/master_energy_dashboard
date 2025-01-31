@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesService {
   // Save a string
-  static Future<void> saveToken(String token) async {
+  static Future<void> saveToken(String token, {required String key, required String value}) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString("userToken", token);
   }

@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 // Dummy classes for demonstration. Replace these with your actual imports.
 import '../../view_models/all_warranty_provider.dart';
-import '../warranty_management/warranty_detail_screen.dart';
+import '../warranty_management/all_warranty_detail_screen.dart';
 import '../warranty_management/warranty_managment_screen.dart';
 
 class VerticalTabs extends StatelessWidget {
@@ -69,9 +69,9 @@ class VerticalTabs extends StatelessWidget {
               child: TabBarView(
                 children: [
                   // Tab 1: Warranty Management
-                  allWarrantyProvider.isDetailsShow
-                      ? WarrantyDetailScreen()
-                      : WarrantyManagementScreen(),
+                  // allWarrantyProvider.isDetailsShow
+                  //     ? WarrantyDetailScreen()
+                  //     : WarrantyManagementScreen(),
                   // Tab 2: User Dashboard
                   Container(
                     alignment: Alignment.topLeft,

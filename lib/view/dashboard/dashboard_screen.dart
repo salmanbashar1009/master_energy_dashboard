@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/model/battery_model.dart';
 import 'package:battary_warranty_dashboard/view/dashboard/widget/user_count_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
 import 'dashboard_battarydata_screen.dart';
 import 'dashboard_userdata_screen.dart';
@@ -15,64 +16,64 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final allWarrantyProvider = context.watch<AllWarrantyProvider>();
-    final userProfileProvider = context.watch<UserProfileProvider>();
 
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 20.h,
-            ),
-            UserCountWidget(),
-            SizedBox(
-              height: 20,
-            ),
-            Align(
-                alignment: Alignment.topLeft,
-                child: Text("User Management",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 20.sp,
-                        color: Color(0xff070707),
-                        fontWeight: FontWeight.w800))),
-            SizedBox(
-              height: 18.h,
-            ),
-            Container(
-              width: double.infinity,
-              height: 250,
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
-              child: DashboardUserdataScreen(),
-            ),
-            SizedBox(
-              height: 32.h,
-            ),
-            Align(
-                alignment: Alignment.topLeft,
-                child: Text("Warranty Management",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 20.sp,
-                        color: Color(0xff070707),
-                        fontWeight: FontWeight.w800))),
-            SizedBox(
-              height: 18.h,
-            ),
-            Container(
-              width: double.infinity,
-              height: 250,
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(20)),
-              child: DashboardBattarydataScreen(),
-            ),
-          ],
+        padding: EdgeInsets.all(32),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+
+
+
+              UserCountWidget(),
+              SizedBox(
+                height: 32.h,
+              ),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: Text("User Management",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 20,
+                          color: Color(0xff070707),
+                          fontWeight: FontWeight.w800))),
+              SizedBox(
+                height: 16.h,
+              ),
+              Container(
+                width: double.infinity,
+                height: 450,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                    color: CupertinoColors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: DashboardUserdataScreen(),
+              ),
+              SizedBox(
+                height: 32.h,
+              ),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: Text("Warranty Management",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 20,
+                          color: Color(0xff070707),
+                          fontWeight: FontWeight.w800))),
+              SizedBox(
+                height: 18.h,
+              ),
+              Container(
+                width: double.infinity,
+                height: 390,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                    color: CupertinoColors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: DashboardBattarydataScreen(),
+              ),
+            ],
+          ),
         ),
       ),
     );

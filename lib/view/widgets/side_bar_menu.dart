@@ -3,7 +3,7 @@ import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.d
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
 class SideBarMenu extends StatelessWidget {
   final List<MenuItem> menuItems = [
@@ -15,7 +15,7 @@ class SideBarMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = context.watch<UserProfileProvider>();
+    final userProfileProvider = context.watch<WarrantProviderTabOne>();
 
     return ListView.builder(
       itemCount: menuItems.length,

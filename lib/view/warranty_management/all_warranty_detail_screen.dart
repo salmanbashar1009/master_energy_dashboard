@@ -1,26 +1,16 @@
-import 'package:battary_warranty_dashboard/view/reject_warrenty/reject_warrenty.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
-import '../../view_models/all_warranty_provider.dart';
-
-class WarrantyDetailScreen extends StatelessWidget {
+class AllWarrantyDetailScreen extends StatelessWidget {
   final Map<String, dynamic>? battary;
 
-  void showreject(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (context) {
-          return RejectWarrenty();
-        });
-  }
-
-  const WarrantyDetailScreen({super.key, this.battary});
+  const AllWarrantyDetailScreen({super.key, this.battary});
 
   @override
   Widget build(BuildContext context) {
-    final allWarrantyProvider = context.watch<AllWarrantyProvider>();
+    final userProfileProvider = context.watch<WarrantProviderTabOne>();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),
@@ -63,12 +53,11 @@ class WarrantyDetailScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      allWarrantyProvider.singleBattery['Product Name'] ??
-                          "Unknown Product",
+                      userProfileProvider.warranty?.batteryName ?? "",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 24.sp,
                           color: Color(0xff1D1F2C),
-                          fontWeight: FontWeight.w900),
+                          fontWeight: FontWeight.w500),
                     ),
                     SizedBox(height: 16.h),
                     RichText(
@@ -83,13 +72,12 @@ class WarrantyDetailScreen extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text: allWarrantyProvider
-                                    .singleBattery['Serial Number'] ??
-                                'N/A',
+                            text:
+                                "${userProfileProvider.warranty?.serialNumber}",
                             style: TextStyle(
                               fontSize: 16.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -100,7 +88,7 @@ class WarrantyDetailScreen extends StatelessWidget {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: 'Warranty Left: ',
+                            text: 'Issue date: ',
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: Color(0xff4A4C56),
@@ -109,11 +97,11 @@ class WarrantyDetailScreen extends StatelessWidget {
                           ),
                           TextSpan(
                             text:
-                                "${allWarrantyProvider.singleBattery['Warranty Left']} months",
+                                "${userProfileProvider.warranty?.serialNumber}",
                             style: TextStyle(
                               fontSize: 16.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -130,11 +118,11 @@ class WarrantyDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     Text(
-                      "${allWarrantyProvider.singleBattery['Warranty Left']} months remaining",
+                      "${userProfileProvider.warranty?.requestDate}",
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 16.sp,
                         color: Color(0xffE11E1B),
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -213,45 +201,6 @@ class WarrantyDetailScreen extends StatelessWidget {
                         )
                       ],
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    allWarrantyProvider.singleBattery['Status'] == "Expired"
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("Do you want to confirm the registration?"),
-                              SizedBox(
-                                height: 20.h,
-                              ),
-                              Row(
-                                children: [
-                                  OutlinedButton(
-                                      onPressed: () {},
-                                      child: Row(
-                                        children: [
-                                          Icon(Icons.check),
-                                          Text("Approve")
-                                        ],
-                                      )),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  OutlinedButton(
-                                      onPressed: () {
-                                        showreject(context);
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(Icons.crop_square_sharp),
-                                          Text("Expired")
-                                        ],
-                                      ))
-                                ],
-                              )
-                            ],
-                          )
-                        : Text("")
                   ],
                 ),
               ),

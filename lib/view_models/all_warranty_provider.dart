@@ -1,244 +1,149 @@
 import 'package:flutter/cupertino.dart';
+import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
+import '../Utils/api_services/api_end_point.dart';
+import '../Utils/api_services/network_caller.dart';
+import '../model/battery_model.dart';
 
 class AllWarrantyProvider extends ChangeNotifier {
-  AllWarrantyProvider() {
-    countActiveBatteries();
+  final LoginProvider loginProvider;
+
+  AllWarrantyProvider(this.loginProvider) {
+    fetchBatteryData();
   }
 
-  late List<Map<String, dynamic>> _battaryData = [
-    {
-      "Product Name": "Battery-1",
-      "Serial Number": "EE-EE-LL-JJ",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "09",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-2",
-      "Serial Number": "AA-BB-CC-DD",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "08",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-3",
-      "Serial Number": "FF-GG-HH-II",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "07",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-4",
-      "Serial Number": "JJ-KK-LL-MM",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "06",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-5",
-      "Serial Number": "NN-OO-PP-QQ",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "05",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-6",
-      "Serial Number": "RR-SS-TT-UU",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "04",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-7",
-      "Serial Number": "VV-WW-XX-YY",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "03",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-8",
-      "Serial Number": "ZZ-AA-BB-CC",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "02",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-    {
-      "Product Name": "Battery-9",
-      "Serial Number": "DD-EE-FF-GG",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "01",
-      "Status": "Expired",
-      "Action": "Contact Support",
-    },
-    {
-      "Product Name": "Battery-10",
-      "Serial Number": "HH-II-JJ-KK",
-      "Issue Date": "12-2-2024",
-      "Warranty Left": "12",
-      "Status": "Active",
-      "Action": "Renew",
-    },
-  ];
-//view all battery
+  // Battery Data Model
+  BattaryModel _batteryModel = BattaryModel();
+  BattaryModel get batteryModel => _batteryModel;
 
-  bool _isbackbuttonShow = false;
-  bool get isbackbuttonShow => _isbackbuttonShow;
-  bool _pressViewAll = false;
-  bool get pressViewAll => _pressViewAll;
-  void viewAllPress() {
-    _pressViewAll = !_pressViewAll;
-    _isbackbuttonShow = !_isbackbuttonShow;
-    notifyListeners();
-  }
+  // Search Filters
+  String _batteryNameFilter = '';
+  String _serialFilter = '';
 
-  //view all battery
-
-  int _currentPage = 1;
-  int _itemsPerPage = 8;
-
-  // Getters
-  //List<Map<String, dynamic>> get battaryData => _battaryData;
-  int get currentPage => _currentPage;
-  int get itemsPerPage => _itemsPerPage;
-  int get totalPages => (_battaryData.length / _itemsPerPage).ceil();
-  int get totalItems => _battaryData.length;
-
-  // Setters
-  void setUserData(List<Map<String, dynamic>> data) {
-    _battaryData = data;
-    notifyListeners();
-  }
-
-  void setCurrentPage(int page) {
-    _currentPage = page;
-    notifyListeners();
-  }
-
-  void setItemsPerPage(int items) {
-    _itemsPerPage = items;
-    _currentPage = 1; // Reset to the first page
-    notifyListeners();
-  }
-
-  List<Map<String, dynamic>> get paginatedData {
-    return _battaryData
-        .skip((_currentPage - 1) * _itemsPerPage)
-        .take(_itemsPerPage)
-        .toList();
-  }
-
-  List<Map<String, dynamic>> get batteryData {
-    if (_productName.isEmpty) {
-      return paginatedData;
-    } else {
-      return paginatedData
-          .where((battery) =>
-              battery["Product Name"]
-                  .toString()
-                  .toLowerCase()
-                  .contains(_productName.toLowerCase()) &&
-              battery["Serial Number"]
-                  .toString()
-                  .toLowerCase()
-                  .contains(_productSerial.toLowerCase()))
-          .toList(); // Convert the result to a list
-    }
-  }
-
-  //total active battary
-  int _allActiveBatteries = 0;
-
-  int get allActiveBatteries => _allActiveBatteries;
-
-  void countActiveBatteries() {
-    final activeBatteries = _battaryData.where((battery) {
-      return battery["Status"] == "Active";
-    }).toList();
-
-    _allActiveBatteries = activeBatteries.length;
-
-    notifyListeners();
-  }
-  //clear input field
-
-  String _productSerial = '';
-  TextEditingController productSerialController = TextEditingController();
-
-  String get productSerial => _productSerial;
-
-  void updateProductSerial(String value) {
-    _productSerial = value;
-    notifyListeners();
-  }
-
-  void clearProductSerial() {
-    _productSerial = '';
-    productSerialController.clear();
-    notifyListeners();
-  }
-
-  String _productName = '';
-  TextEditingController productNameController = TextEditingController();
-
-  String get productName => _productName;
-
-  void updateProductName(String value) {
-    _productName = value;
-    notifyListeners();
-  }
-
-  void clearProductName() {
-    _productName = '';
-    productNameController.clear();
-    notifyListeners();
-  }
-
-  // clear input field
-
-  //List<Map<String, dynamic>> get battaryData => _battaryData;
-
-  void addNotification(Map<String, dynamic> notification) {
-    _battaryData.add(notification);
-    notifyListeners();
-  }
+  String get batteryNameFilter => _batteryNameFilter;
+  String get serialFilter => _serialFilter;
 
   bool _isFilterPress = false;
-
   bool get isFilterPress => _isFilterPress;
 
+  // Pagination Variables
+  int _currentPage = 1;
+  final int _itemsPerPage = 10;
+
+  // Controllers for TextFields
+  TextEditingController batteryNameController = TextEditingController();
+  TextEditingController serialNumberController = TextEditingController();
+
+  // Toggle Filter UI
   void toggleFilter() {
     _isFilterPress = !_isFilterPress;
     notifyListeners();
   }
-
-  bool _isDetailsShow = false;
-  bool get isDetailsShow => _isDetailsShow;
-
-  void toggleDetailsShow() {
-    _isDetailsShow = !_isDetailsShow;
+  void resetSearchBar() {
+    _isFilterPress = false; // Automatically close search bar when switching tabs
+    notifyListeners();
+  }
+  // Set Battery Name Filter
+  void setBatteryNameFilter(String value) {
+    _batteryNameFilter = value.toLowerCase();
+    _currentPage = 1; // Reset pagination when filtering
     notifyListeners();
   }
 
-  void deleteBattery(int index) {
-    if (index >= 0 && index < _battaryData.length) {
-      _battaryData.removeAt(index);
+  // Set Serial Number Filter
+  void setSerialFilter(String value) {
+    _serialFilter = value.toLowerCase();
+    _currentPage = 1; // Reset pagination when filtering
+    notifyListeners();
+  }
+  void updateBatteryFilter(String value) {
+    _batteryNameFilter = value;
+    _currentPage = 1; // Reset to the first page
+    notifyListeners();
+  }
+
+  void updateSerialFilter(String value) {
+    _serialFilter = value;
+    _currentPage = 1; // Reset to the first page
+    notifyListeners();
+  }
+  // Clear all filters
+  void clearFilters() {
+    _batteryNameFilter = '';
+    _serialFilter = '';
+    batteryNameController.clear();
+    serialNumberController.clear();
+    _currentPage = 1; // Reset pagination
+    notifyListeners();
+  }
+
+  // Get Filtered Battery Data
+  List<Batteries> get filteredBatteries {
+    if (_batteryModel.batteries == null || _batteryModel.batteries!.isEmpty) {
+      return [];
+    }
+
+    return _batteryModel.batteries!.where((battery) {
+      final matchesBatteryName = _batteryNameFilter.isEmpty ||
+          (battery.name?.toLowerCase().contains(_batteryNameFilter) ?? false);
+
+      final matchesSerial = _serialFilter.isEmpty ||
+          (battery.serialNumber?.toLowerCase().contains(_serialFilter) ?? false);
+
+      return matchesBatteryName && matchesSerial;
+    }).toList();
+  }
+
+  // Get Paginated Battery Data
+  List<Batteries> get paginatedBatteries {
+    final startIndex = (_currentPage - 1) * _itemsPerPage;
+    final endIndex = startIndex + _itemsPerPage;
+
+    final filteredList = filteredBatteries;
+    return filteredList.sublist(
+        startIndex, endIndex > filteredList.length ? filteredList.length : endIndex);
+  }
+
+  // Pagination Methods
+  int get totalPages => (filteredBatteries.length / _itemsPerPage).ceil();
+
+  void nextPage() {
+    if (_currentPage < totalPages) {
+      _currentPage++;
       notifyListeners();
     }
   }
 
-  Map<String, dynamic> _singleBattery = {};
-  Map<String, dynamic> get singleBattery => _singleBattery;
+  void previousPage() {
+    if (_currentPage > 1) {
+      _currentPage--;
+      notifyListeners();
+    }
+  }
 
-  void setBattery(int index) {
-    _singleBattery = _battaryData[index];
-    notifyListeners();
+  // Fetch Battery Data from API
+  Future<void> fetchBatteryData() async {
+    debugPrint("\nUser token: ${loginProvider.userData?.token}\n");
+
+    try {
+      // API Call
+      final response = await NetworkCaller().getRequest(
+        AppUrls.allwarrenty,
+        token: loginProvider.userData?.token,
+      );
+
+      debugPrint("\nResponse Data: ${response.responseData}\n");
+      debugPrint("Status Code: ${response.statusCode}");
+
+      // Success Handling
+      if (response.isSuccess) {
+        _batteryModel = BattaryModel.fromJson(response.responseData);
+        debugPrint("\nBattery Model Data: ${_batteryModel.toString()}\n");
+        notifyListeners();
+      } else {
+        debugPrint("\nFailed to fetch battery data: ${response.responseData['message'] ?? 'Unknown error'}.\n");
+      }
+    } catch (e) {
+      debugPrint('Error Fetching Battery Data: $e');
+    }
   }
 }

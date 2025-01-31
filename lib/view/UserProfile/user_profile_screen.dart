@@ -3,22 +3,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_menu_provider.dart';
-import '../../view_models/user_profile_provider.dart';
+import '../../view_models/registration_request_provider.dart';
+import '../../view_models/user_mangment_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
+import '../../view_models/usert_detail_provider.dart';
 
 class UserProfileScreen extends StatelessWidget {
   const UserProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final userProfileProvider = context.watch<UserProfileProvider>();
-    final currentPage = userProfileProvider.currentPage;
-    final totalPages = userProfileProvider.totalPages;
-    final paginatedData = userProfileProvider.paginatedData;
+    final userManagementProvider = Provider.of<UserManagementProvider>(context);
+    final usertDetailProvider = Provider.of<UsertDetailProvider>(context);
+    final allUsersModel = userManagementProvider.allUsersModel;
+    final users = allUsersModel.users ?? [];
+    final ScrollController verticalScrollController = ScrollController();
+
+
+    final registrationRequestProvider = context.watch<RegistrationRequestProvider>();
 
     return Scaffold(
       backgroundColor: Color(0xffF4F4F4),
-      body: Padding(
-        padding: const EdgeInsets.all(1.0),
+      body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -33,16 +39,18 @@ class UserProfileScreen extends StatelessWidget {
                 children: [
                   Text("User Management",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 20.sp,
+                          fontSize: 20,
                           color: Color(0xff070707),
                           fontWeight: FontWeight.w800)),
                   GestureDetector(
                     onTap: () {
-                      userProfileProvider.toggleFilter();
+                      userManagementProvider.toggleFilter();
                     },
                     child: Container(
-                      padding: EdgeInsets.all(6),
+                      padding: EdgeInsets.only(
+                          top: 10, bottom: 10, right: 24, left: 16),
                       decoration: BoxDecoration(
+                        border: Border.all(color: Color(0xffD8D6F8)),
                         borderRadius: BorderRadius.circular(99),
                         color: const Color(0xffFFFFFF),
                       ),
@@ -54,7 +62,14 @@ class UserProfileScreen extends StatelessWidget {
                             width: 13,
                           ),
                           SizedBox(width: 6.w),
-                          Text("Filters")
+                          Text(
+                            "Filters",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    color: Color(0xff1D1F2C), fontSize: 14),
+                          )
                         ],
                       ),
                     ),
@@ -62,9 +77,10 @@ class UserProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            userProfileProvider.isFilterPress
+            userManagementProvider.isFilterPress
                 ? Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 26, vertical: 10),
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -82,48 +98,53 @@ class UserProfileScreen extends StatelessWidget {
                                 children: [
                                   // Product Name Filter
                                   SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.1,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.1,
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text("User Name"), // Label for Name
+                                        Text(
+                                          "User Name",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: Color(0xff1D1F2C),
+                                                  fontSize: 14),
+                                        ),
+                                        SizedBox(
+                                          height: 23.h,
+                                        ), // Label for Name
                                         SizedBox(
                                           child: TextField(
-                                            controller: userProfileProvider
-                                                .nameController,
-                                            onChanged: (value) {
-                                              userProfileProvider.updateNameFilter(
-                                                  value); // Update name in the provider
-                                            },
+                                            controller: userManagementProvider.nameController,
+                                            onChanged: userManagementProvider.updateNameFilter,
                                             decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .usernameFilter.isNotEmpty
-                                                  ? IconButton(
-                                                      icon: Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear name
-                                                      },
-                                                    )
+                                              suffixIcon: userManagementProvider.nameFilter.isNotEmpty
+                                                  ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
                                                   : null,
                                               border: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
-                                              focusedBorder: OutlineInputBorder(
+                                              focusedBorder:
+                                                  OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
-                                              enabledBorder: OutlineInputBorder(
+                                              enabledBorder:
+                                                  OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
@@ -139,48 +160,56 @@ class UserProfileScreen extends StatelessWidget {
 
                                   // Product Serial Filter (Email)
                                   SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.1,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.1,
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text("User Email"), // Label for Email
+
+                                        Text(
+                                          "User Email",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: Color(0xff1D1F2C),
+                                                  fontSize: 14),
+                                        ), // Label for Email
+                                        SizedBox(
+                                          height: 23.h,
+                                        ), // Label for Name
+
                                         SizedBox(
                                           child: TextField(
-                                            controller: userProfileProvider
-                                                .emailController,
-                                            onChanged: (value) {
-                                              userProfileProvider.updateEmailFilter(
-                                                  value); // Update email in the provider
-                                            },
+                                            controller: userManagementProvider.emailController,
+                                            onChanged: userManagementProvider.updateEmailFilter,
                                             decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
-                                              suffixIcon: userProfileProvider
-                                                      .emailFilter.isNotEmpty
-                                                  ? IconButton(
-                                                      icon: Icon(Icons.cancel),
-                                                      onPressed: () {
-                                                        userProfileProvider
-                                                            .clearFilters(); // Clear email
-                                                      },
-                                                    )
+                                              suffixIcon: userManagementProvider.emailFilter.isNotEmpty
+                                                  ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
                                                   : null,
                                               border: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
-                                              focusedBorder: OutlineInputBorder(
+                                              focusedBorder:
+                                                  OutlineInputBorder(
+
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
-                                              enabledBorder: OutlineInputBorder(
+                                              enabledBorder:
+                                                  OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(8.r),
+                                                    BorderRadius.circular(
+                                                        8.r),
                                                 borderSide: BorderSide(
                                                     color: Color(0xffDFE1E7)),
                                               ),
@@ -200,159 +229,152 @@ class UserProfileScreen extends StatelessWidget {
                     ),
                   )
                 : Text(""),
+            SizedBox(
+              height: 40.h,
+            ),
             // Table with rows
-            Padding(
-              padding: EdgeInsets.all(32),
-              child: Container(
-                width: double.infinity,
-                //height: 250,
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                    color: CupertinoColors.white,
-                    borderRadius: BorderRadius.circular(20)),
-
-                child: Column(
-                  children: [
-                    Table(
-                      columnWidths: const <int, TableColumnWidth>{
-                        0: FlexColumnWidth(1),
-                        1: FlexColumnWidth(2),
-                        2: FlexColumnWidth(2),
-                        3: FlexColumnWidth(1),
-                        4: FlexColumnWidth(1),
-                        5: FlexColumnWidth(1),
-                      },
-                      children: [
-                        // Table Header Row
-                        TableRow(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(9),
-                              topRight: Radius.circular(9),
+        Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16),
+            decoration: BoxDecoration(
+              color: CupertinoColors.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Scrollbar(
+              thumbVisibility: true,
+              controller: verticalScrollController,
+              child: SingleChildScrollView(
+                controller: verticalScrollController,
+                scrollDirection: Axis.horizontal,
+                child: SizedBox(
+                  width: 1000,
+                  child: Column(
+                    children: [
+                      // Table with rows
+                      Table(
+                        columnWidths: const <int, TableColumnWidth>{
+                          0: FlexColumnWidth(2),
+                          1: FlexColumnWidth(2),
+                          2: FlexColumnWidth(2),
+                          3: FlexColumnWidth(2),
+                          4: FlexColumnWidth(1),
+                        },
+                        children: [
+                          // Table Header Row
+                          TableRow(
+                            decoration: const BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(9),
+                                topRight: Radius.circular(9),
+                              ),
+                              color: Color(0xffF6F6FA),
                             ),
-                            color: Color(0xffF6F6FA),
+                            children: [
+                              _buildHeaderCell('User Name'),
+                              _buildHeaderCell('E-Mail'),
+                              _buildHeaderCell('Active Battery'),
+                              _buildHeaderCell('Total Battery'),
+                              _buildHeaderCell('Action'),
+                            ],
                           ),
-                          children: [
-                            _buildHeaderCell('User Name'),
-                            _buildHeaderCell('E-Mail'),
-                            _buildHeaderCell('Active battery'),
-                            _buildHeaderCell('Warranty left'),
-                            _buildHeaderCell('Action'),
-                          ],
-                        ),
-                        // Dynamic Data Rows
-                        ...paginatedData.asMap().entries.map((entry) {
-                          int index = entry.key; // Get the index
-                          var user = entry.value; // Get the user data
+                          // Dynamic Data Rows
+                          ...userManagementProvider.paginatedUsers.map((user) {
+                            final activeBatteries = user.activeBatteries ?? 0;
+                            final totalBatteries = user.totalBatteries ?? 0;
 
-                          final batteries = user['battary'] as List;
-                          final activeBatteries = batteries
-                              .where((b) => b['Status'] == 'Active')
-                              .length;
-                          final inactiveBatteries = batteries
-                              .where((b) => b['Status'] != 'Active')
-                              .length;
-
-                          return _buildDataRow([
-                            user["name"] ?? '',
-                            user["email"] ?? '',
-                            "$activeBatteries", // Active battery count
-                            "${user['battary'].length}", // Total batteries (for warranty left)
-                            Row(
+                            return TableRow(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(color: Color(0xffE9E6F5), width: 1), // Add border
+                                ),
+                              ),
                               children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    userProfileProvider.fetchSingleUserData(index);
-                                    Provider.of<DashboardMenuProvider>(context,
-                                            listen: false)
-                                        .setSelectedIndex(5);
-
-                        
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.all(8.0),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          8.0), // Rounded corners
-                                      color: const Color(
-                                          0xffF6F8FA), // Background color
-                                    ),
-                                    child: Icon(
-                                      Icons.visibility_outlined,
-                                      color:
-                                          const Color(0xFF4A4C56), // Icon color
-                                      size: 20.0, // Icon size
-                                    ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () async {
+                                          registrationRequestProvider.fetchregisterrequestData();
+                                          debugPrint("\nUser ID : ${user.id}\n");
+                                        await  usertDetailProvider.setId(user.id!);
+                                          userManagementProvider.fetchSingleUserData(user.id!);
+                                          Provider.of<DashboardMenuProvider>(
+                                            context,
+                                            listen: false,
+                                          ).setSelectedIndex(6);
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.all(6),
+                                          width: 30,
+                                          height: 30,
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFF6F8FA),
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                          child: const Icon(
+                                            Icons.visibility_outlined,
+                                            color: Color(0xFF4A4C56),
+                                            size: 20.0,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
-                            ),
-                          ]);
-                        }),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Row(
+                            );
+                          }).toList(),
+
+                        ],
+                      ),
+                      // Pagination controls (if needed)
+                      SizedBox(height: 10),
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          // Page navigation buttons
+                          Text("Page ${userManagementProvider.currentPage} of ${userManagementProvider.totalPages}"),
                           Row(
                             children: [
                               IconButton(
-                                icon:
-                                    const Icon(Icons.arrow_back_ios, size: 16),
-                                onPressed: currentPage > 1
-                                    ? () {
-                                        userProfileProvider
-                                            .setCurrentPage(currentPage - 1);
-                                      }
-                                    : null,
+                                icon: Icon(Icons.arrow_back),
+                                onPressed: userManagementProvider.previousPage,
+                                disabledColor: Colors.grey,
                               ),
-                              Text('Page $currentPage of $totalPages'),
                               IconButton(
-                                icon: const Icon(Icons.arrow_forward_ios,
-                                    size: 16),
-                                onPressed: currentPage < totalPages
-                                    ? () {
-                                        userProfileProvider
-                                            .setCurrentPage(currentPage + 1);
-                                      }
-                                    : null,
-                              ),
-                            ],
-                          ),
-                          // Items per page dropdown
-                          Row(
-                            children: [
-                              Text(
-                                "Showing ${(currentPage - 1) * userProfileProvider.itemsPerPage + 1} to ${((currentPage) * userProfileProvider.itemsPerPage).clamp(0, userProfileProvider.totalItems)} of ${userProfileProvider.totalItems} entries",
-                                style: TextStyle(fontSize: 14),
-                              ),
-                              SizedBox(width: 10),
-                              DropdownButton<int>(
-                                value: userProfileProvider.itemsPerPage,
-                                items: [5, 8,]
-                                    .map((e) => DropdownMenuItem<int>(
-                                          value: e,
-                                          child: Text("Show ${e.toString()}"),
-                                        ))
-                                    .toList(),
-                                onChanged: (value) {
-                                  userProfileProvider.setItemsPerPage(value!);
-                                },
+                                icon: Icon(Icons.arrow_forward),
+                                onPressed: userManagementProvider.nextPage,
+                                disabledColor: Colors.grey,
                               ),
                             ],
                           ),
                         ],
                       ),
-                    )
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-
-            // Pagination controls
+          ),
+        )
           ],
         ),
       ),
@@ -366,38 +388,13 @@ class UserProfileScreen extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 12.sp,
+          fontSize: 14,
           color: Color(0xff1D1F2C),
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w500,
         ),
         textAlign: TextAlign.left,
       ),
     );
   }
 
-  // Build data row
-  TableRow _buildDataRow(List<dynamic> cells) {
-    return TableRow(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.grey, width: 1),
-        ),
-      ),
-      children: cells.map((cell) {
-        if (cell is Row) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: cell,
-          );
-        }
-        return Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Text(
-            cell,
-            textAlign: TextAlign.left,
-          ),
-        );
-      }).toList(),
-    );
-  }
 }

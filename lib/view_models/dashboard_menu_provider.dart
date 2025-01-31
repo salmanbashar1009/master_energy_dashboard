@@ -1,12 +1,14 @@
-import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/user_management_screen.dart';
 import 'package:battary_warranty_dashboard/view/admin_profile_screen.dart';
 import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../view/UserProfile/user_profile_screen.dart';
-import '../view/warranty_management/warranty_detail_screen.dart';
+import '../view/UserProfile/user_details_screen.dart';
+import '../view/warranty_management/all_warranty_detail_screen.dart';
+import '../view/warranty_management/registration_request_detail_screen.dart';
 import '../view/warranty_management/warranty_managment_screen.dart';
+import '../view/warranty_management/warrenty_request_details_screen.dart';
 
 class DashboardMenuProvider with ChangeNotifier {
   int _selectedIndex = 0;
@@ -21,13 +23,22 @@ class DashboardMenuProvider with ChangeNotifier {
   bool get isUserDetailsScreen => _isUserDetailsScreen;
 
   final List<Widget> _screens = [
+
     DashboardScreen(),
-    UserProfileScreen(),
-    WarrantyManagementScreen(),
+    UserManagementScreen(),
+    WarrantyManagmentScreen(),
+
     NotificationScreen(),
+
     AdminProfileScreen(),
+
+    AllWarrantyDetailScreen(),
+
     UserDetailsScreen(),
-    WarrantyDetailScreen(),
+
+    RegistrationRequestDetailScreen(),
+
+    WarrentyRequestDetailsScreen(),
   ];
 
   List<Widget> get screens => _screens;
@@ -35,16 +46,19 @@ class DashboardMenuProvider with ChangeNotifier {
   void setSelectedIndex(int index) {
     _selectedIndex = index;
     _showNotificationContent = false;
+    _isUserDetailsScreen = false;
     notifyListeners();
   }
+
+
 
   void toggleNotificationContent() {
     _showNotificationContent = !_showNotificationContent;
     notifyListeners();
   }
 
-  void toggleIsUserDetailScreen() {
-    _isUserDetailsScreen = !_isUserDetailsScreen;
+  void toggleIsUserDetailScreen(bool value) {
+    _isUserDetailsScreen = value;
     notifyListeners();
   }
 

@@ -19,6 +19,13 @@ class BodyHeader extends StatelessWidget {
       },
       children: [
         TableRow(
+          decoration: BoxDecoration(
+            color: Color(0xFFF6F8FA),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
           children: [
             Padding(
               padding: const EdgeInsets.only(
