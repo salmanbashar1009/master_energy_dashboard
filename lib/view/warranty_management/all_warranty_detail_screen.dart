@@ -18,6 +18,42 @@ class AllWarrantyDetailScreen extends StatelessWidget {
         children: [
 
           SizedBox(height: 36.h,),
+          OverflowBar(
+            alignment: MainAxisAlignment.start, // Align children to the left
+            children: [
+              Icon(Icons.arrow_back_ios_new_outlined,size: 16,),
+              SizedBox(width: 5,),
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    color: Colors.black, // Default text color
+                    fontSize: 16, // Default font size
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'Warranty Management ',
+                      style: TextStyle(
+                        fontSize: 14,
+
+                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        color: Color(0xffA5A5AB), // Blue color for "Hello"
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/ Warranty Details.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        color: Color(0xff1D1F2C), // Red color for the second part
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 38,),
+
           Align(
             alignment: Alignment.topLeft,
 
@@ -48,9 +84,9 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                     Text(
                       userProfileProvider.warranty?.batteryName ?? "",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 24.sp,
-                          color: Color(0xff1D1F2C),
-                          fontWeight: FontWeight.w500),
+                        fontSize: 20.sp,
+                        color: Color(0xff070707),
+                        fontWeight: FontWeight.w600,),
                     ),
                     SizedBox(height: 16.h),
                     RichText(
@@ -67,9 +103,9 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                           TextSpan(
                             text: "${userProfileProvider.warranty?.serialNumber}",
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],
@@ -89,11 +125,11 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                           ),
                           TextSpan(
                             text:
-                            "${userProfileProvider.warranty?.serialNumber}",
+                            "${userProfileProvider.warranty?.requestDate}",
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],
@@ -104,7 +140,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                       "Remaining Warranty (12-month warranty)",
                       style: TextStyle(
                         fontSize: 14.sp,
-                        color: Color(0xff000000),
+                        color: Color(0xff070707),
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -112,9 +148,9 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                     Text(
                       "${userProfileProvider.warranty?.requestDate}",
                       style: TextStyle(
-                        fontSize: 16.sp,
-                        color: Color(0xffE11E1B),
-                        fontWeight: FontWeight.w500,
+                        fontSize: 14.sp,
+                        color: Color(0xff070707),
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -146,9 +182,9 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                                 TextSpan(
                                   text: "Robert Fox ",
                                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    fontSize: 16.sp,
-                                    color: Color(0xff1D1F2C),
-                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14.sp,
+                                    color: Color(0xff070707),
+                                    fontWeight: FontWeight.w400,
                                   )
 
                                 ),
@@ -178,7 +214,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                                       text: " robar@gmail.com ",
                                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                         fontSize: 14.sp,
-                                        color: Color(0xff1D1F2C),
+                                        color: Color(0xff070707),
                                         fontWeight: FontWeight.w400,
                                       )
 

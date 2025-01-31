@@ -69,6 +69,7 @@ debugPrint("\n${warranty.toString()}\n");
   // Controllers for TextFields
   TextEditingController batteryNameController = TextEditingController();
   TextEditingController serialNumberController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
 
   // Toggle Filter UI
 
@@ -131,6 +132,28 @@ debugPrint("\n${warranty.toString()}\n");
     return filteredList.sublist(
         startIndex, endIndex > filteredList.length ? filteredList.length : endIndex);
   }
+  List<Warranties>? _warrantyList;
+  List<Warranties>? get warrantyList => _warrantyList;
+
+  List<Warranties>? _filteredWarrantyList ;
+  List<Warranties>? get filteredWarrantyList => _filteredWarrantyList;
+
+
+
+  void globalSearchAllWarranty(String searchText) {
+    debugPrint("-------------------${searchText}");
+    if (_warrantyList != null && _warrantyList!.isNotEmpty) {
+      // Filter the paginatedUsers list
+      _filteredWarrantyList = paginatedBatteries.where((warranty) {
+        return warranty.batteryName!.toLowerCase().contains(searchText.toLowerCase()) ||
+            warranty.serialNumber!.toLowerCase().contains(searchText.toLowerCase());
+      }).toList();
+    }
+
+    notifyListeners();
+  }
+
+
 
   // Pagination Methods
   int get totalPages => (filteredBatteries.length / _itemsPerPage).ceil();
@@ -168,6 +191,9 @@ debugPrint("\n${warranty.toString()}\n");
       if (response.isSuccess) {
         // Parse response data into BatteryModel
         _allUsersModel = AllUsersModel.fromJson(response.responseData);
+        _warrantyList=_allUsersModel.warranties ?? [];
+        _filteredWarrantyList = _warrantyList ?? [];
+
         debugPrint("\nAllUser Model Data: ${_allUsersModel.users}\n");
 
         notifyListeners(); // Notify listeners of data update
@@ -204,70 +230,6 @@ debugPrint("\n${warranty.toString()}\n");
     notifyListeners(); // Notify listeners about the change
   }
 
-  //
-  // TextEditingController nameController = TextEditingController();
-  // TextEditingController emailController = TextEditingController();
-  //
-  // String _usernameFilter = '';
-  // String _emailFilter = '';
-  //
-  // String get usernameFilter => _usernameFilter;
-  // String get emailFilter => _emailFilter;
-  //
-  //
-  // void setCurrentPage(int page) {
-  //   _currentPage = page;
-  //   notifyListeners();
-  // }
-  //
-  // void setItemsPerPage(int items) {
-  //   _currentPage = 1; // Reset to the first page
-  //   notifyListeners();
-  // }
-  // void updateNameFilter(String value) {
-  //   _usernameFilter = value;
-  //   _currentPage = 1; // Reset to the first page
-  //   notifyListeners();
-  // }
-  //
-  // void updateEmailFilter(String value) {
-  //   _emailFilter = value;
-  //   _currentPage = 1; // Reset to the first page
-  //   notifyListeners();
-  // }
-  // // Getters for paginated and filtered data
-  // List<Map<String, dynamic>> get _filteredData {
-  //   return _userData.where((user) {
-  //     final matchesName = _usernameFilter.isEmpty ||
-  //         user['name'].toLowerCase().contains(_usernameFilter.toLowerCase());
-  //     final matchesEmail = _emailFilter.isEmpty ||
-  //         user['email'].toLowerCase().contains(_emailFilter.toLowerCase());
-  //     return matchesName && matchesEmail;
-  //   }).toList();
-  // }
-  //
-  // //user filter end
-  //
-  //
-  //
-  // // Filter variables
-  //
-  // // Getters for pagination
-  // int get currentPage => _currentPage;
-  // int get itemsPerPage => _itemsPerPage;
-  // int get totalItems => _filteredData.length;
-  //
-  // // Getters for filter
-  //
-  //
-  //
-  //
-  // List<Map<String, dynamic>> get paginatedData {
-  //   return _filteredData
-  //       .skip((_currentPage - 1) * _itemsPerPage)
-  //       .take(_itemsPerPage)
-  //       .toList();
-  // }
 
 
 }

@@ -63,8 +63,10 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                               ), // Label for Name
                               SizedBox(
                                 child: TextField(
-                                  controller: warrantProviderTabOne.batteryNameController,
-                                  onChanged: warrantProviderTabOne.updateBatteryFilter,
+                                  // controller: warrantProviderTabOne.batteryNameController,
+                                  // onChanged: warrantProviderTabOne.updateBatteryFilter,
+                                  controller:context.read<WarrantProviderTabOne>().batteryNameController,
+                                  onChanged:(value){context.read<WarrantProviderTabOne>().globalSearchAllWarranty(context.read<WarrantProviderTabOne>().batteryNameController.text);},
                                   decoration: InputDecoration(
                                     fillColor: Color(0xffFFFFFF),
                                     suffixIcon: warrantProviderTabOne.batteryNameFilter.isNotEmpty
@@ -127,8 +129,10 @@ class AllWarrentyRequestScreen extends StatelessWidget {
 
                               SizedBox(
                                 child: TextField(
-                                  controller: warrantProviderTabOne.serialNumberController,
-                                  onChanged: warrantProviderTabOne.updateSerialFilter,
+                                  // controller: warrantProviderTabOne.serialNumberController,
+                                  // onChanged: warrantProviderTabOne.updateSerialFilter,
+                                  controller:context.read<WarrantProviderTabOne>().serialNumberController,
+                                  onChanged:(value){context.read<WarrantProviderTabOne>().globalSearchAllWarranty(context.read<WarrantProviderTabOne>().serialNumberController.text);},
                                   decoration: InputDecoration(
                                     fillColor: Color(0xffFFFFFF),
                                     suffixIcon: warrantProviderTabOne.serialFilter.isNotEmpty
@@ -223,7 +227,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             ],
                           ),
                           // Check if batteries are available
-                          ...warrantProviderTabOne.paginatedBatteries.map((warranty) {
+                          ...?warrantProviderTabOne.filteredWarrantyList?.map((warranty) {
 
                             return TableRow(
                               decoration: BoxDecoration(
