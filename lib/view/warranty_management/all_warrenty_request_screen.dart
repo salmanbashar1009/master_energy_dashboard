@@ -326,7 +326,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                       ),
                       // Pagination controls (if needed)
                       SizedBox(height: 10),
-                      Row(
+                      warrantProviderTabOne.paginatedBatteries.length > 10 ? Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Page ${warrantProviderTabOne.currentPage} of ${warrantProviderTabOne.totalPages}"),
@@ -345,7 +345,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                             ],
                           ),
                         ],
-                      ),
+                      ):Text(""),
                     ],
                   ),
                 ),

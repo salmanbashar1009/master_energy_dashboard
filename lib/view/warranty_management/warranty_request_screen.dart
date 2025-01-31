@@ -331,7 +331,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                           ),
                           // Pagination controls (if needed)
                           SizedBox(height: 10),
-                          Row(
+                        warentyRequestProvider.paginatedWarranties.length >10 ? Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text("Page ${warentyRequestProvider.currentPage} of ${warentyRequestProvider.totalPages}"),
@@ -350,7 +350,7 @@ class WarrantyRequestScreen extends StatelessWidget {
                                 ],
                               ),
                             ],
-                          ),
+                          ):Text(""),
                         ],
                       ),
                     ),
