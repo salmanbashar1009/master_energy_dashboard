@@ -13,7 +13,7 @@ class DashboardMenuProvider with ChangeNotifier {
   int? _hoverIndex;
   bool _showNotificationContent = false;
 
-bool _isUserDetailsScreen = false;
+  bool _isUserDetailsScreen = false;
 
   int get selectedIndex => _selectedIndex;
   int? get hoverIndex => _hoverIndex;
