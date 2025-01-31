@@ -218,8 +218,8 @@ class WarrantyRequestScreen extends StatelessWidget {
                                   _buildHeaderCell('Product Name'),
                                   _buildHeaderCell('Serial Number'),
                                   _buildHeaderCell('Purchase Date'),
-                                  _buildHeaderCell('Warranty Left'),
-                                  _buildHeaderCell('Status'),
+                                //  _buildHeaderCell('Warranty Left'),
+                                 // _buildHeaderCell('Status'),
                                   _buildHeaderCell('Action'),
                                 ],
                               ),
@@ -234,96 +234,98 @@ class WarrantyRequestScreen extends StatelessWidget {
                                     ),
                                   ),
                                   children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text(warranty.battery?.name ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12)),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text("${warranty.battery?.purchaseDate}", style: TextStyle(fontSize: 12)),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text("${warranty.battery?.warrantyLeft}", style: TextStyle(fontSize: 12)),
+                                    Container(
+                                      width: 120,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 16.h,
+                                        //  horizontal: 8.w,
+                                      ),
+                                      child: Center(child: Text(warranty.battery?.name ?? 'N/A', style: TextStyle(fontSize: 12))),
                                     ),
 
-                                    Row(
-                                      children: [
-                                        ClipOval(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: warranty.status == "Active"
-                                                  ? Colors.green
-                                                  : Colors.amberAccent,
-                                            ),
-                                            padding: const EdgeInsets.all(4.0),
-                                          ),
-                                        ),
-                                        SizedBox(width: 8.0),
-                                        Text("${warranty.status}",style: TextStyle(
-                                            color: Color(0xff1D1F2C),
-                                            fontSize: 10,fontWeight: FontWeight.w500
-                                        ),),
-                                      ],
+                                    Container(
+                                      width: 120,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 16.h,
+                                        //  horizontal: 8.w,
+                                      ),
+                                      child: Center(child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 12))),
                                     ),
-                                    Row(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            debugPrint("\n Warranty ID : ${warranty.id}\n");
+                                    Container(
+                                      width: 120,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 16.h,
+                                        //  horizontal: 8.w,
+                                      ),
+                                      child: Center(child: Text("${warranty.battery?.purchaseDate}", style: TextStyle(fontSize: 12))),
+                                    ),
+                                    // Padding(
+                                    //   padding: const EdgeInsets.all(8.0),
+                                    //   child: Text("${warranty.battery?.warrantyLeft}", style: TextStyle(fontSize: 12)),
+                                    // ),
+
+                                    // Row(
+                                    //   children: [
+                                    //     ClipOval(
+                                    //       child: Container(
+                                    //         decoration: BoxDecoration(
+                                    //           color: warranty.status == "Active"
+                                    //               ? Colors.green
+                                    //               : Colors.amberAccent,
+                                    //         ),
+                                    //         padding: const EdgeInsets.all(4.0),
+                                    //       ),
+                                    //     ),
+                                    //     SizedBox(width: 8.0),
+                                    //     Text("${warranty.status}",style: TextStyle(
+                                    //         color: Color(0xff1D1F2C),
+                                    //         fontSize: 10,fontWeight: FontWeight.w500
+                                    //     ),),
+                                    //   ],
+                                    // ),
+                                    Container(
+                                      width: 120,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 16.h,
+                                        //  horizontal: 8.w,
+                                      ),
+                                      child: Center(
+                                        child: OverflowBar(
+                                          children: [
+                                            IconButton(
+                                              onPressed: (){
+                                                debugPrint("\n Warranty ID : ${warranty.id}\n");
 
 
-                                            debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
-                                            warentyRequestProvider.warrantRequestDetail(warranty.id!);
+                                                debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
+                                                warentyRequestProvider.warrantRequestDetail(warranty.id!);
 
-                                            Provider.of<DashboardMenuProvider>(
-                                              context,listen: false
-                                            ).setSelectedIndex(8);
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF6F8FA),
-                                              borderRadius: BorderRadius.circular(8),
-                                            ),
-                                            child: Icon(
-                                              Icons.visibility_outlined,
+                                                Provider.of<DashboardMenuProvider>(
+                                                    context,listen: false
+                                                ).setSelectedIndex(8);
+                                              },
+                                              icon: Icon(Icons.visibility_outlined),
                                               color: Color(0xFF4A4C56),
-                                              size: 20.0,
+
                                             ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 8.0),
-                                        GestureDetector(
-                                          onTap: () {
+
+                                          //  SizedBox(width: 8.0),
+
+                                            IconButton(
+                                              onPressed: (){
 
 
 
-                                            warentyRequestProvider.warrantyRequestDeleteByIndex(warranty.id!);
+                                                warentyRequestProvider.warrantyRequestDeleteByIndex(warranty.id!);
 
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.all(6),
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF6F8FA),
-                                              borderRadius: BorderRadius.circular(8),
-                                            ),
-                                            child: Icon(
-                                              Icons.delete,
+                                              },
+                                             icon: Icon( Icons.delete),
                                               color: Colors.redAccent,
-                                              size: 20.0,
+
                                             ),
-                                          ),
+                                          ],
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ],
                                 );
@@ -367,16 +369,15 @@ class WarrantyRequestScreen extends StatelessWidget {
 
   // Build Header Cell Widget
   Widget _buildHeaderCell(String text) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 14,
-          color: Color(0xff1D1F2C),
-          fontWeight: FontWeight.w500,
+    return Container(
+      width: 120,
+      padding: EdgeInsets.all(8.0),
+      child: Center(
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          textAlign: TextAlign.left,
         ),
-        textAlign: TextAlign.left,
       ),
     );
   }
