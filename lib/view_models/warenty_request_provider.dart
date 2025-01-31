@@ -8,6 +8,7 @@ import 'login_provider.dart';
 class WarentyRequestProvider extends ChangeNotifier {
   final LoginProvider loginProvider;
 
+
   WarentyRequestProvider(this.loginProvider) {
     fetchregisterrequestData();
   }
@@ -36,17 +37,24 @@ class WarentyRequestProvider extends ChangeNotifier {
     _selectedWarranty = warrantyList.firstWhere(
           (warranty) => warranty.id == id,
       orElse: () => Warranties(), // Returns an empty object if not found
+
     );
     notifyListeners();
   }
-
-  /// **Delete Warranty by ID**
   void warrantyRequestDeleteByIndex(int id) {
     if (_warentyRequestModel.warranties != null) {
-      _warentyRequestModel.warranties!.removeWhere((warranty) => warranty.id == id);
+      _warentyRequestModel.warranties!.removeWhere((battery) => battery.id == id);
       notifyListeners();
     }
   }
+
+  /// **Delete Warranty by ID**
+  // void warrantyRequestDeleteByIndex(int id) {
+  //   if (_warentyRequestModel.warranties != null) {
+  //     _warentyRequestModel.warranties!.removeWhere((warranty) => warranty.id == id);
+  //     notifyListeners();
+  //   }
+  // }
 
   /// **Filtering Variables**
   String _serialFilter = '';
@@ -198,6 +206,7 @@ class WarentyRequestProvider extends ChangeNotifier {
   }
 
   /// **Fetch Warranty Requests**
+
   Future<void> fetchregisterrequestData() async {
     debugPrint("\nUser token: ${loginProvider.userData?.token}\n");
 
