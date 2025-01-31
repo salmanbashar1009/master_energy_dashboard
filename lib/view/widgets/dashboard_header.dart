@@ -55,6 +55,8 @@ class DashboardHeader extends StatelessWidget {
 
                           if(dashboardMenuProvider.selectedIndex == 0){
                         context.read<UserManagementProvider>().globalSearch(context.read<UserManagementProvider>().searchController.text);
+                        context.read<UserManagementProvider>().globalSearchWarranty(context.read<UserManagementProvider>().searchController.text);
+
                           }
 
                           if(dashboardMenuProvider.selectedIndex == 1){

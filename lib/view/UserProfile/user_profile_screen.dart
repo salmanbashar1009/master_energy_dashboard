@@ -125,9 +125,10 @@ class UserProfileScreen extends StatelessWidget {
                                         ), // Label for Name
                                         SizedBox(
                                           child: TextField(
-                                            controller: userManagementProvider.nameController,
-                                            onChanged: userManagementProvider.updateNameFilter,
-                                            decoration: InputDecoration(
+                                            controller:context.read<UserManagementProvider>().nameController,
+                                            onChanged:(value){context.read<UserManagementProvider>().globalSearchUserManagement(context.read<UserManagementProvider>().nameController.text);},
+
+                                              decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
                                               suffixIcon: userManagementProvider.nameFilter.isNotEmpty
                                                   ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
@@ -189,9 +190,10 @@ class UserProfileScreen extends StatelessWidget {
 
                                         SizedBox(
                                           child: TextField(
-                                            controller: userManagementProvider.emailController,
-                                            onChanged: userManagementProvider.updateEmailFilter,
-                                            decoration: InputDecoration(
+                                            controller: context.read<UserManagementProvider>().emailController,
+                                            onChanged: (value){context.read<UserManagementProvider>().globalSearchUserManagement(context.read<UserManagementProvider>().emailController.text);},
+
+                                              decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
                                               suffixIcon: userManagementProvider.emailFilter.isNotEmpty
                                                   ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
@@ -287,7 +289,7 @@ class UserProfileScreen extends StatelessWidget {
                             ],
                           ),
                           // Dynamic Data Rows
-                          ...userManagementProvider.paginatedUsers.map((user) {
+                          ...?userManagementProvider.filteredUserList?.map((user) {
                             final activeBatteries = user.activeBatteries ?? 0;
                             final totalBatteries = user.totalBatteries ?? 0;
 
