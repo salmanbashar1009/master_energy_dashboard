@@ -30,31 +30,31 @@ class AdminOverviewScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 1440, maxHeight: 1080),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MediaQuery.of(context).size.width > 900
-                  ? DrawerMenu()
-                  : SizedBox(),
-              Expanded(
-                child: Column(
+          child: Scrollbar(
+            thumbVisibility: true,
+            controller: _scrollController,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              controller: _scrollController,
+              child: SizedBox(
+                width: dashboardProvider.isSidebarSelected ? 1150 : 1440,
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.all(32.r),
-                      child: DashboardHeader(),
-                    ),
+                    MediaQuery.of(context).size.width > 900
+                        ? DrawerMenu()
+                        : SizedBox(),
                     Expanded(
-                      child: Scrollbar(
-                        thumbVisibility: true,
-                        controller: _scrollController,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                          controller: _scrollController,
-                          child: SizedBox(
-                            width: 1087,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(32.r),
+                            child: DashboardHeader(),
+                          ),
+                          Expanded(
                             child: SizedBox(
                              height: double.infinity,
                               width: double.infinity,
@@ -62,13 +62,13 @@ class AdminOverviewScreen extends StatelessWidget {
                                   .screens[dashboardProvider.selectedIndex],
                             ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
