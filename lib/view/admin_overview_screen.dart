@@ -7,7 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class AdminOverviewScreen extends StatelessWidget {
-  const AdminOverviewScreen({super.key});
+   AdminOverviewScreen({super.key});
+
+  ScrollController _scrollController = ScrollController();
 
 //you can delete this if u want.....
   void showreject(BuildContext context) {
@@ -20,6 +22,7 @@ class AdminOverviewScreen extends StatelessWidget {
 //=======================================================
 
 //------------------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
     final dashboardProvider = context.watch<DashboardMenuProvider>();
@@ -27,30 +30,45 @@ class AdminOverviewScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 1440, maxHeight: 1080),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MediaQuery.of(context).size.width > 900
-                  ? DrawerMenu()
-                  : SizedBox(),
-              Expanded(
-                child: Column(
+          child: Scrollbar(
+            thumbVisibility: true,
+            controller: _scrollController,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              controller: _scrollController,
+              child: SizedBox(
+                width: dashboardProvider.isSidebarSelected ? 1150 : 1440,
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.all(32.r),
-                      child: DashboardHeader(),
-                    ),
+                    MediaQuery.of(context).size.width > 900
+                        ? DrawerMenu()
+                        : SizedBox(),
                     Expanded(
-                      child: dashboardProvider
-                          .screens[dashboardProvider.selectedIndex],
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(32.r),
+                            child: DashboardHeader(),
+                          ),
+                          Expanded(
+                            child: SizedBox(
+                             height: double.infinity,
+                              width: double.infinity,
+                              child: dashboardProvider
+                                  .screens[dashboardProvider.selectedIndex],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
