@@ -25,8 +25,10 @@ class RegistrationRequestProvider extends ChangeNotifier{
   Batteries? get battery => _batteries;
 
   void registrationWarrantyDetail(int id) {
-    _batteries = registerdWarantyModel?.batteries?.firstWhere(
-          (warrantyId) => warrantyId.id == id,
+    debugPrint("\n\n\n\n user ID :  ${id}");
+    debugPrint("\n\n\n\n user ID data type :  ${id} (Type: ${id.runtimeType})");
+    _batteries = registerdWarantyModel.batteries?.firstWhere(
+          (warrantyId) => warrantyId.userId == id,
 
     );
     debugPrint("\n${battery.toString()}\n");

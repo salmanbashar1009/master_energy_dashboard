@@ -73,13 +73,20 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: Image.asset(
-                  alignment: Alignment.topLeft,
-                  'assets/images/motor.png',
-                  height: 400.h,
-                  width: 482.w,
+                child: Image(
+                  image: warentyRequestProvider.selectedWarranty?.battery?.image != null &&
+                      (warentyRequestProvider.selectedWarranty!.battery!.image!.startsWith('http'))
+                      ? NetworkImage(warentyRequestProvider.selectedWarranty!.battery!.image!)
+                      : AssetImage(warentyRequestProvider.selectedWarranty?.battery?.image ?? "assets/images/default.png") as ImageProvider,
+                  errorBuilder: (context, error, stackTrace) {
+                    debugPrint(" Error loading image: ${warentyRequestProvider.selectedWarranty?.battery?.image}");
+                    return Image.asset("assets/images/default.png"); // Fallback image
+                  },
+                  fit: BoxFit.cover,
+                  height: 270,
                 ),
               ),
+
               SizedBox(
                 width: 22.w,
               ),

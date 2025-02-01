@@ -341,9 +341,11 @@ class RegistrationRequestScreen extends StatelessWidget {
                                                //   size: 30.r,
                                                   Icons.visibility_outlined),
                                               onPressed: () {
+                                                debugPrint("Data type of id: ${warranty.id.runtimeType}, Value: ${warranty.id}");
+
                                                 registrationRequestProvider
                                                     .registrationWarrantyDetail(
-                                                        warranty.id!);
+                                                        warranty.userId!);
                                                 Provider.of<DashboardMenuProvider>(
                                                         context,
                                                         listen: false)

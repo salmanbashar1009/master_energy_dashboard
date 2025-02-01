@@ -64,7 +64,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
           Align(
             alignment: Alignment.topLeft,
 
-            child: Text("Warranty Details",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            child: Text("Registration Details",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Color(0xff1D1F2C),
                 fontSize: 24.sp
             ),),
@@ -75,11 +75,17 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: Image.asset(
-                  alignment: Alignment.topLeft,
-                  'assets/images/motor.png',
-                  height: 400.h,
-                  width: 482.w,
+                child: Image(
+                  image: registrationRequestProvider.battery?.image != null &&
+                      registrationRequestProvider.battery!.image!.startsWith('http')
+                      ? NetworkImage(registrationRequestProvider.battery!.image!)
+                      : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/default.png") as ImageProvider,
+                  errorBuilder: (context, error, stackTrace) {
+                    debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
+                    return Image.asset("assets/images/default.png"); // Fallback image
+                  },
+                  fit: BoxFit.cover,
+                  height: 270,
                 ),
               ),
               SizedBox(
