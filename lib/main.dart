@@ -2,6 +2,7 @@ import 'package:battary_warranty_dashboard/Utils/route_name.dart';
 import 'package:battary_warranty_dashboard/services/notification_services.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/user_details_screen.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/user_profile_screen.dart';
+import 'package:battary_warranty_dashboard/view/UserProfile/widgets/product_info.dart';
 import 'package:battary_warranty_dashboard/view/UserProfile/widgets/user_info_tile.dart';
 import 'package:battary_warranty_dashboard/view/admin_overview_screen.dart';
 import 'package:battary_warranty_dashboard/view/admin_profile_screen.dart';
@@ -9,6 +10,7 @@ import 'package:battary_warranty_dashboard/view/dashboard/dashboard_battarydata_
 import 'package:battary_warranty_dashboard/view/dashboard/dashboard_screen.dart';
 import 'package:battary_warranty_dashboard/view/dashboard/dashboard_userdata_screen.dart';
 import 'package:battary_warranty_dashboard/view/login_page/login_screen.dart';
+import 'package:battary_warranty_dashboard/view/logout/logout.dart';
 import 'package:battary_warranty_dashboard/view/notification_screen.dart';
 import 'package:battary_warranty_dashboard/view/splash_screen/splash_screen.dart';
 import 'package:battary_warranty_dashboard/view/temp_tabbar/table_screen.dart';
@@ -17,6 +19,7 @@ import 'package:battary_warranty_dashboard/view/warranty_management/all_warranty
 import 'package:battary_warranty_dashboard/view/warranty_management/warranty_managment_screen.dart';
 import 'package:battary_warranty_dashboard/view_models/all_warranty_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/dashboard_menu_provider.dart';
+import 'package:battary_warranty_dashboard/view_models/datePicker_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/global_search_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/login_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/notification_provider.dart';
@@ -29,6 +32,7 @@ import 'package:battary_warranty_dashboard/view_models/usert_detail_provider.dar
 import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/adapters.dart';
@@ -91,38 +95,46 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProxyProvider<LoginProvider, AllWarrantyProvider>(
           create: (_) => AllWarrantyProvider(LoginProvider()),
-          update: (_, loginProvider, allWarrantyProvider) => AllWarrantyProvider(loginProvider),
+          update: (_, loginProvider, allWarrantyProvider) =>
+              AllWarrantyProvider(loginProvider),
         ),
 
         ChangeNotifierProxyProvider<LoginProvider, NotificationProvider>(
           create: (_) => NotificationProvider(LoginProvider()),
           update: (_, loginProvider, notificationProvider) => NotificationProvider(loginProvider),
         ),
-
-        ChangeNotifierProxyProvider<LoginProvider,WarrantProviderTabOne>(
+        ChangeNotifierProxyProvider<LoginProvider, WarrantProviderTabOne>(
           create: (_) => WarrantProviderTabOne(LoginProvider()),
-          update: (_, loginProvider, warrantProviderTabOne) => WarrantProviderTabOne(loginProvider),
+          update: (_, loginProvider, warrantProviderTabOne) =>
+              WarrantProviderTabOne(loginProvider),
         ),
-        ChangeNotifierProxyProvider<LoginProvider,UsertDetailProvider>(
+        ChangeNotifierProxyProvider<LoginProvider, UsertDetailProvider>(
           create: (_) => UsertDetailProvider(LoginProvider()),
-          update: (_, loginProvider, usertDetailProvider) => UsertDetailProvider(loginProvider),
+          update: (_, loginProvider, usertDetailProvider) =>
+              UsertDetailProvider(loginProvider),
         ),
-        ChangeNotifierProxyProvider<LoginProvider,RegistrationRequestProvider>(
+        ChangeNotifierProxyProvider<LoginProvider, RegistrationRequestProvider>(
           create: (_) => RegistrationRequestProvider(LoginProvider()),
-          update: (_, loginProvider, uegistrationRequestProvider) => RegistrationRequestProvider(loginProvider),
+          update: (_, loginProvider, uegistrationRequestProvider) =>
+              RegistrationRequestProvider(loginProvider),
         ),
-        ChangeNotifierProxyProvider<LoginProvider,WarentyRequestProvider>(
+        ChangeNotifierProxyProvider<LoginProvider, WarentyRequestProvider>(
           create: (_) => WarentyRequestProvider(LoginProvider()),
-          update: (_, loginProvider, warentyRequestProvider) => WarentyRequestProvider(loginProvider),
+          update: (_, loginProvider, warentyRequestProvider) =>
+              WarentyRequestProvider(loginProvider),
         ),
-  ChangeNotifierProxyProvider2<LoginProvider,DashboardMenuProvider,UserManagementProvider>(
-          create: (_) => UserManagementProvider(LoginProvider(),DashboardMenuProvider()),
-          update: (_, loginProvider,dashboardMenuProvider, userManagementProvider) => UserManagementProvider(loginProvider,dashboardMenuProvider),
+        ChangeNotifierProxyProvider2<LoginProvider, DashboardMenuProvider,
+            UserManagementProvider>(
+          create: (_) =>
+              UserManagementProvider(LoginProvider(), DashboardMenuProvider()),
+          update: (_, loginProvider, dashboardMenuProvider,
+                  userManagementProvider) =>
+              UserManagementProvider(loginProvider, dashboardMenuProvider),
         ),
-
         ChangeNotifierProvider<GlobalSearchProvider>(
           create: (_) => GlobalSearchProvider(),
         ),
+        ChangeNotifierProvider(create: (_) => DatepickerProvider())
       ],
       child: ScreenUtilInit(
           designSize: Size(deviceWidth, deviceHeight),
