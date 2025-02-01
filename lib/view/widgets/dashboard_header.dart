@@ -14,7 +14,7 @@ class DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final globalSearchProvider = context.watch<GlobalSearchProvider>();
     return Row(
-      mainAxisAlignment:  MainAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
         MediaQuery.of(context).size.width >= 900
             ? SizedBox()
@@ -26,7 +26,11 @@ class DashboardHeader extends StatelessWidget {
                   Icons.menu,
                   color: Colors.grey,
                 )),
-        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.h,) : Spacer(),
+        MediaQuery.of(context).size.width < 600
+            ? SizedBox(
+                width: 16.h,
+              )
+            : Spacer(),
         Expanded(
           child: Container(
 
@@ -48,60 +52,63 @@ class DashboardHeader extends StatelessWidget {
                       : SizedBox(),
                   Expanded(
                     child: Consumer<DashboardMenuProvider>(
-                      builder: (context, dashboardMenuProvider, child) {
-                        return TextFormField(
-                          controller: globalSearchProvider
-                              .searchController, // Link the controller
-                          onChanged: (value) {
-
-                          if(dashboardMenuProvider.selectedIndex == 0){
-                        context.read<UserManagementProvider>().globalSearch(globalSearchProvider
-                            .searchController.text);
+                        builder: (context, dashboardMenuProvider, child) {
+                      return TextFormField(
+                        controller: globalSearchProvider
+                            .searchController, // Link the controller
+                        onChanged: (value) {
+                          if (dashboardMenuProvider.selectedIndex == 0) {
+                            context.read<UserManagementProvider>().globalSearch(
+                                globalSearchProvider.searchController.text);
                           }
 
-                            // globalSearchProvider.searchData(value); // Perform search
-                          },
-                          decoration: InputDecoration(
-                            contentPadding: EdgeInsets.only(left: 10),
-                            hintText: "Search anything…",
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium!
-                                .copyWith(
-                                    fontSize: 14,
-                                    color: Colors.grey,
-                                    fontWeight: FontWeight.w400),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.transparent,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.transparent,
-                              ),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.transparent,
-                              ),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.transparent,
-                              ),
+                          // globalSearchProvider.searchData(value); // Perform search
+                        },
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.only(left: 10),
+                          hintText: "Search anything…",
+                          hintStyle: Theme.of(context)
+                              .textTheme
+                              .bodyMedium!
+                              .copyWith(
+                                  fontSize: 14,
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.w400),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.transparent,
                             ),
                           ),
-                        );
-                      }
-                    ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.transparent,
+                            ),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.transparent,
+                            ),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.transparent,
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
                   ),
                 ],
               )),
         ),
-        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.w,) : SizedBox(width: 20.w,),
+        MediaQuery.of(context).size.width < 600
+            ? SizedBox(
+                width: 16.w,
+              )
+            : SizedBox(
+                width: 20.w,
+              ),
         FittedBox(child: CustomNotificationIcon()),
-        
         SizedBox(
           width: 16.w,
         ),
@@ -114,10 +121,8 @@ class DashboardHeader extends StatelessWidget {
             child: Container(
               width: 30,
               height: 30,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.black
-              ),
+              decoration:
+                  BoxDecoration(shape: BoxShape.circle, color: Colors.black),
               child: Icon(
                 Icons.person_rounded,
                 size: 18,

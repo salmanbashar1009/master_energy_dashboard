@@ -20,15 +20,24 @@ class DrawerMenu extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(left: 32, top: 32, right: 32),
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxWidth: 300
-        ),
-        child:  Container(
+        constraints: BoxConstraints(maxWidth: 300),
+        child: Container(
           color: Colors.white,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Align(
+                  alignment: Alignment.topRight,
+                  child: GestureDetector(
+                      onTap: () {
+                        Scaffold.of(context).openEndDrawer();
+                      },
+                      child: Icon(
+                        Icons.chevron_left_rounded,
+                        color: Colors.grey,
+                      ))),
+
               Container(
                 width: 150,
                 height: 50,
