@@ -14,6 +14,7 @@ class DashboardMenuProvider with ChangeNotifier {
   int _selectedIndex = 0;
   int? _hoverIndex;
   bool _showNotificationContent = false;
+  bool _isSidebarSelected = false;
 
   bool _isUserDetailsScreen = false;
 
@@ -21,6 +22,7 @@ class DashboardMenuProvider with ChangeNotifier {
   int? get hoverIndex => _hoverIndex;
   bool get showNotificationContent => _showNotificationContent;
   bool get isUserDetailsScreen => _isUserDetailsScreen;
+  bool get isSidebarSelected => _isSidebarSelected;
 
   final List<Widget> _screens = [
 
@@ -64,6 +66,11 @@ class DashboardMenuProvider with ChangeNotifier {
 
   void setHoveredIndex(int? index) {
     _hoverIndex = index;
+    notifyListeners();
+  }
+
+  void sidebarToggle() {
+    _isSidebarSelected = !_isSidebarSelected;
     notifyListeners();
   }
 }
