@@ -209,7 +209,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                       )),
                               TextSpan(
                                   text:
-                                      "${warentyRequestProvider.selectedWarranty?.user?.name ?? ""}",
+                                      "${warentyRequestProvider.selectedWarranty?.user?.email ?? ""}",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -229,36 +229,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                       height: 50.h,
                     ),
 
-// you work here date pick
-                    TextField(
-                      decoration: InputDecoration(
-                        fillColor: Color(0xffFFFFFF),
-                        hintText: "Enter months",
-                        hintStyle: TextStyle(
-                            color: Color(0xffD2D2D5),
-                            fontWeight: FontWeight.w400,
-                            fontSize: 16),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
-                        ),
-                      ),
-                    ),
-// you work here
 
-                    SizedBox(height: 48.h),
-
-                    SizedBox(
-                      height: 20,
-                    ),
 
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

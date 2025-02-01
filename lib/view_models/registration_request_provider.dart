@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -170,31 +172,68 @@ class RegistrationRequestProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+  Future<void> refreshData() async {
+    await fetchregisterrequestData();
+  }
 
-  Future<void> requestAccept(int id) async {
-    try {
-      // Define the API endpoint
-      final url = Uri.parse(
-          'http://192.168.40.47:3000/battery/registration/accept/$id');
+  String _selectDate = "";
+  String get selectDate => _selectDate;
 
-      // Define headers with Authorization token
-      final headers = {
-        'Authorization': ' ${loginProvider.userData?.token}',
-      };
+  final TextEditingController dateController = TextEditingController();
 
-      // Make PATCH request
-      final response = await http.patch(url, headers: headers);
+  /// ✅ Date Picker Function
+  Future<void> selectDatePick(BuildContext context) async {
+    DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2100),
+    );
 
-      // Check if request was successful
-      if (response.statusCode == 200) {
-        print("✅ Request Accepted Successfully: accepted");
-      } else {
-        print(" Request Failed: ${response.statusCode} - ${response.body}");
-      }
-    } catch (err) {
-      print("Error in requestAccept(): $err");
+    if (picked != null) {
+      _selectDate = picked.toIso8601String().split("T")[0]; // Format properly
+      dateController.text = _selectDate;
+      notifyListeners(); // ✅ Notify UI to update
     }
   }
+
+  /// ✅ API Call Function
+  /// ✅ API Call Function
+  Future<void> requestAccept(int id) async {
+    if (dateController.text.isEmpty) {
+      debugPrint("❌ Error: Date is not selected");
+      return;
+    }
+
+    try {
+      final url = Uri.parse(
+        'http://192.168.40.47:3000/battery/registration/accept/$id',
+      );
+
+      final headers = {
+        'Authorization': '${loginProvider.userData?.token}',
+        'Content-Type': 'application/json',
+      };
+
+      // ✅ Ensure the correct key name and format
+      final body = jsonEncode({
+        'warrantyEndDate': dateController.text.trim(), // ✅ Corrected key name
+      });
+
+      debugPrint("\n📅 Sending Date: ${dateController.text} (Type: ${dateController.text.runtimeType}) to API\n");
+
+      final response = await http.patch(url, headers: headers, body: body);
+
+      if (response.statusCode == 200) {
+        debugPrint("✅ Request Accepted Successfully: ${response.body}");
+      } else {
+        debugPrint("❌ Request Failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (err) {
+      debugPrint("❌ Error in requestAccept(): $err");
+    }
+  }
+
 
   Future<void> requestRejected(int id) async {
     try {
@@ -250,24 +289,5 @@ class RegistrationRequestProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> refreshData() async {
-    await fetchregisterrequestData();
-  }
 
-  String _selectDate = "";
-  String get selectDate => _selectDate;
-  final TextEditingController datecontroller = TextEditingController();
-  Future<void> selectDatePick(BuildContext context) async {
-    DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime.now(),
-        lastDate: DateTime(2100));
-
-    if (picked != null) {
-      _selectDate = picked.toString().split(" ")[0];
-      datecontroller.text = _selectDate;
-      notifyListeners();
-    }
-  }
 }
