@@ -6,9 +6,52 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/user_mangment_provider.dart';
+import '../../view_models/warrant_provider_tab_one.dart';
 
-class DashboardHeader extends StatelessWidget {
+class DashboardHeader extends StatefulWidget {
   const DashboardHeader({super.key});
+
+  @override
+  State<DashboardHeader> createState() => _DashboardHeaderState();
+}
+
+class _DashboardHeaderState extends State<DashboardHeader> {
+  late TextEditingController _searchController;
+  late DashboardMenuProvider _dashboardMenuProvider;
+
+  @override
+  void initState() {
+    _searchController = TextEditingController();
+    _searchController.clear();
+
+    // Listen for changes in the selectedIndex
+    _dashboardMenuProvider =
+        Provider.of<DashboardMenuProvider>(context, listen: false);
+    _dashboardMenuProvider.addListener(_onSelectedIndexChanged);
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchController.clear();
+
+    // Remove the listener when the widget is disposed
+    _dashboardMenuProvider.removeListener(_onSelectedIndexChanged);
+    super.dispose();
+  }
+
+  // Callback for when selectedIndex changes
+  void _onSelectedIndexChanged() {
+    // Clear the search field when the selectedIndex changes
+    _searchController.clear();
+
+    // Optionally, you can also clear the search results in the providers
+    context.read<UserManagementProvider>().globalSearch('');
+    context.read<UserManagementProvider>().globalSearchWarranty('');
+    context.read<WarrantProviderTabOne>().globalSearchAllWarranty('');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,68 +68,65 @@ class DashboardHeader extends StatelessWidget {
                 icon: Icon(
                   Icons.menu,
                   color: Colors.grey,
-                )),
+                ),
+              ),
         MediaQuery.of(context).size.width < 600
-            ? SizedBox(
-                width: 16.h,
-              )
+            ? SizedBox(width: 16.h)
             : Spacer(),
         Expanded(
           child: Container(
-
-              // width: MediaQuery.of(context).size.width < 400 ? 200 : 300,
-              height: 48,
-              padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Color(0xFFDFE1E7)),
-                  borderRadius: BorderRadius.circular(10)),
-              child: Row(
-                children: [
-                  MediaQuery.of(context).size.width > 375
-                      ? Image.asset(
-                          "assets/images/search.png",
-                          width: 18,
-                          height: 18,
-                          fit: BoxFit.contain,
-                        )
-                      : SizedBox(),
-                  Expanded(
-                    child: Consumer<DashboardMenuProvider>(
-                        builder: (context, dashboardMenuProvider, child) {
+            height: 48,
+            padding: EdgeInsets.only(left: 16, top: 8, right: 8, bottom: 8),
+            decoration: BoxDecoration(
+              border: Border.all(color: Color(0xFFDFE1E7)),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              children: [
+                MediaQuery.of(context).size.width > 375
+                    ? Image.asset(
+                        "assets/images/search.png",
+                        width: 18,
+                        height: 18,
+                        fit: BoxFit.contain,
+                      )
+                    : SizedBox(),
+                Expanded(
+                  child: Consumer<DashboardMenuProvider>(
+                    builder: (context, dashboardMenuProvider, child) {
                       return TextFormField(
-                        controller: context
-                            .read<UserManagementProvider>()
-                            .searchController, // Link the controller
+                        controller: _searchController,
                         onChanged: (value) {
                           if (dashboardMenuProvider.selectedIndex == 0) {
-                            context.read<UserManagementProvider>().globalSearch(
-                                context
-                                    .read<UserManagementProvider>()
-                                    .searchController
-                                    .text);
+                            context
+                                .read<UserManagementProvider>()
+                                .globalSearch(value);
+                            context
+                                .read<UserManagementProvider>()
+                                .globalSearchWarranty(value);
                           }
 
                           if (dashboardMenuProvider.selectedIndex == 1) {
                             context
                                 .read<UserManagementProvider>()
-                                .globalSearchUserManagement(context
-                                    .read<UserManagementProvider>()
-                                    .searchController
-                                    .text);
+                                .globalSearchUserManagement(value);
                           }
 
-                          // globalSearchProvider.searchData(value); // Perform search
+                          if (dashboardMenuProvider.selectedIndex == 2) {
+                            context
+                                .read<WarrantProviderTabOne>()
+                                .globalSearchAllWarranty(value);
+                          }
                         },
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.only(left: 10),
                           hintText: "Search anything…",
-                          hintStyle: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(
-                                  fontSize: 14,
-                                  color: Colors.grey,
-                                  fontWeight: FontWeight.w400),
+                          hintStyle:
+                              Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                    fontSize: 14,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w400,
+                                  ),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: Colors.transparent,
@@ -109,18 +149,16 @@ class DashboardHeader extends StatelessWidget {
                           ),
                         ),
                       );
-                    }),
+                    },
                   ),
-                ],
-              )),
+                ),
+              ],
+            ),
+          ),
         ),
         MediaQuery.of(context).size.width < 600
-            ? SizedBox(
-                width: 16.w,
-              )
-            : SizedBox(
-                width: 20.w,
-              ),
+            ? SizedBox(width: 16.w)
+            : SizedBox(width: 20.w),
         FittedBox(child: CustomNotificationIcon()),
         SizedBox(
           width: 16.w,
@@ -134,8 +172,10 @@ class DashboardHeader extends StatelessWidget {
             child: Container(
               width: 30,
               height: 30,
-              decoration:
-                  BoxDecoration(shape: BoxShape.circle, color: Colors.black),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.black,
+              ),
               child: Icon(
                 Icons.person_rounded,
                 size: 18,

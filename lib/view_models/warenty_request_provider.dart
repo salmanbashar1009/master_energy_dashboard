@@ -74,6 +74,7 @@ class WarentyRequestProvider extends ChangeNotifier {
   // Controllers for TextFields
   TextEditingController batteryNameController = TextEditingController();
   TextEditingController serialNumberController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
 
   /// **Toggle Filter UI**
   void toggleFilter() {
@@ -211,8 +212,8 @@ class WarentyRequestProvider extends ChangeNotifier {
     }
   }
 
-  /// **Fetch Warranty Requests**
-
+  List<Warranties>? _warranty;
+  List<Warranties>? get warranty => _warranty;
   Future<void> fetchregisterrequestData() async {
     debugPrint("\nUser token: ${loginProvider.userData?.token}\n");
 
@@ -224,13 +225,17 @@ class WarentyRequestProvider extends ChangeNotifier {
 
       debugPrint(
           "\n Warranty request Data Fetch Response d: ${response.responseData}\n");
+      debugPrint(
+          "\n Warranty request Data Fetch Response d: ${response.responseData}\n");
       debugPrint("Status Code: ${response.statusCode}");
 
       if (response.isSuccess) {
         _warentyRequestModel =
             WarentyRequestModel.fromJson(response.responseData);
+        _warranty = _warentyRequestModel.warranties;
+
         debugPrint(
-            "\nWarranty Data Fetch Successful: ${_warentyRequestModel.warranties?[0].serialNumber}\n");
+            "\n Warranty request Data Fetch Response d serial: ${_warranty?[0].battery?.name}\n");
         notifyListeners();
       } else {
         debugPrint(
