@@ -77,6 +77,7 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
                     },
                     controller: _tabController,
                     unselectedLabelColor: const Color(0xff070707),
+
                     dividerColor: Colors.transparent,
                     isScrollable: true,
                     indicatorPadding: const EdgeInsets.symmetric(

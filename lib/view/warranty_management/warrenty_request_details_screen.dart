@@ -174,15 +174,28 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                     ),
 
 // you work here date pick
-                    Text("asdfasdfasf"),
-
-                    //  prefixIcon: Icon(
-                    //       Icons.date_range_outlined,
-                    //     ),
-                    //                     onTap: () {
-                    //   Provider.of<DatepickerProvider>(context, listen: false)
-                    //       .showDate(context);
-                    // },
+                    TextField(
+                      decoration: InputDecoration(
+                        fillColor: Color(0xffFFFFFF),
+                        hintText: "Enter months",
+                        hintStyle: TextStyle(
+                            color: Color(0xffD2D2D5),
+                            fontWeight: FontWeight.w400,
+                            fontSize: 16),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(color: Color(0xffDFE1E7)),
+                        ),
+                      ),
+                    ),
 // you work here
 
                     SizedBox(height: 48.h),
@@ -209,117 +222,124 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                         ),
                         Row(
                           children: [
-                            GestureDetector(
-                              onTap: () async {
-                                int? warrantyId =
-                                    warentyRequestProvider.selectedWarranty?.id;
-                                if (warrantyId != null) {
-                                  // Show Confirmation Dialog before approving
-                                  bool confirmApprove = await showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        title: Row(
-                                          children: [
-                                            Icon(Icons.info,
-                                                color: Colors.blue),
-                                            SizedBox(width: 8),
-                                            Text("Confirm Approval"),
-                                          ],
-                                        ),
-                                        content: Text(
-                                            "Are you sure you want to approve this warranty request?"),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.of(context).pop(
-                                                  false); // Cancel approval
-                                            },
-                                            child: Text("Cancel"),
-                                          ),
-                                          TextButton(
-                                            onPressed: () {
-                                              Provider.of<
-                                                  DashboardMenuProvider>(
-                                                context,
-                                                listen: false,
-                                              ).setSelectedIndex(2);
-                                            },
-                                            child: Text("Approve",
-                                                style: TextStyle(
-                                                    color: Colors.green)),
-                                          ),
-                                        ],
-                                      );
-                                    },
-                                  );
-
-                                  // If user confirms, proceed with approval
-                                  if (confirmApprove == true) {
-                                    await warentyRequestProvider
-                                        .warrantyRequstAccept(warrantyId);
-
-                                    // Show Success Alert Dialog after approval
-                                    if (context.mounted) {
-                                      showDialog(
-                                        context: context,
-                                        builder: (BuildContext context) {
-                                          return AlertDialog(
-                                            title: Row(
-                                              children: [
-                                                Icon(Icons.check_circle,
-                                                    color: Colors.green),
-                                                SizedBox(width: 8),
-                                                Text("Approval Successful"),
-                                              ],
-                                            ),
-                                            content: Text(
-                                                "The warranty request has been approved successfully."),
-                                            actions: [
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context).pop(
-                                                      true); // Confirm rejection
-                                                  Provider.of<
-                                                      DashboardMenuProvider>(
-                                                    context,
-                                                    listen: false,
-                                                  ).setSelectedIndex(2);
-                                                },
-                                                child: Text("OK"),
-                                              ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  int? warrantyId = warentyRequestProvider
+                                      .selectedWarranty?.id;
+                                  if (warrantyId != null) {
+                                    // Show Confirmation Dialog before approving
+                                    bool confirmApprove = await showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return AlertDialog(
+                                          title: Row(
+                                            children: [
+                                              Icon(Icons.info,
+                                                  color: Colors.blue),
+                                              SizedBox(width: 8),
+                                              Text("Confirm Approval"),
                                             ],
-                                          );
-                                        },
-                                      );
+                                          ),
+                                          content: Text(
+                                              "Are you sure you want to approve this warranty request?"),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () {
+                                                Navigator.of(context).pop(
+                                                    false); // Cancel approval
+                                              },
+                                              child: Text("Cancel"),
+                                            ),
+                                            TextButton(
+                                              onPressed: () {
+                                                Provider.of<
+                                                    DashboardMenuProvider>(
+                                                  context,
+                                                  listen: false,
+                                                ).setSelectedIndex(2);
+                                              },
+                                              child: Text("Approve",
+                                                  style: TextStyle(
+                                                      color: Colors.green)),
+                                            ),
+                                          ],
+                                        );
+                                      },
+                                    );
+
+                                    // If user confirms, proceed with approval
+                                    if (confirmApprove == true) {
+                                      await warentyRequestProvider
+                                          .warrantyRequstAccept(warrantyId);
+
+                                      // Show Success Alert Dialog after approval
+                                      if (context.mounted) {
+                                        showDialog(
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return AlertDialog(
+                                              title: Row(
+                                                children: [
+                                                  Icon(Icons.check_circle,
+                                                      color: Colors.green),
+                                                  SizedBox(width: 8),
+                                                  Text("Approval Successful"),
+                                                ],
+                                              ),
+                                              content: Text(
+                                                  "The warranty request has been approved successfully."),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.of(context).pop(
+                                                        true); // Confirm rejection
+                                                    Provider.of<
+                                                        DashboardMenuProvider>(
+                                                      context,
+                                                      listen: false,
+                                                    ).setSelectedIndex(2);
+                                                  },
+                                                  child: Text("OK"),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        );
+                                      }
                                     }
                                   }
-                                }
-                              },
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 12, horizontal: 60),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(99),
-                                  color: Color(0xffECFAF2),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(Icons.check, color: Color(0xff00B96B)),
-                                    SizedBox(width: 8),
-                                    Text(
-                                      "Approve",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
-                                            color: Color(0xff067647),
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                    ),
-                                  ],
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 12, horizontal: 60),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(99),
+                                    color: Color(0xffECFAF2),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "assets/icons/check.png",
+                                        height: 12,
+                                        width: 12,
+                                        color: Color(0xff00B96B),
+                                      ),
+                                      SizedBox(width: 8.w),
+                                      Text(
+                                        "Approve",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: Color(0xff067647),
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -439,7 +459,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                           .bodySmall
                                           ?.copyWith(
                                             color: Color(0xffFF6161),
-                                            fontSize: 16,
+                                            fontSize: 16.sp,
                                             fontWeight: FontWeight.w400,
                                           ),
                                     ),
