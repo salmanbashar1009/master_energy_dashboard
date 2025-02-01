@@ -65,7 +65,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
                         ],
                       ),
                       // Check if batteries are available
-                      ...warrenty.take(5).map((warranty) {
+                      ...?userManagementProvider.filteredWarrantyList?.take(5).map((warranty) {
                         // final activeBatteries = warranty.activeBatteries ?? 0;
                         // final totalBatteries = warranty.totalBatteries ?? 0;
 

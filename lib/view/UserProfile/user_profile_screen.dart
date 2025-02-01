@@ -37,43 +37,50 @@ class UserProfileScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("User Management",
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 20,
-                          color: Color(0xff070707),
-                          fontWeight: FontWeight.w800)),
-                  GestureDetector(
-                    onTap: () {
-                      userManagementProvider.toggleFilter();
-                    },
-                    child: Container(
-                      padding: EdgeInsets.only(
-                          top: 10, bottom: 10, right: 24, left: 16),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Color(0xffD8D6F8)),
-                        borderRadius: BorderRadius.circular(99),
-                        color: const Color(0xffFFFFFF),
-                      ),
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            'assets/icons/filter.png',
-                            height: 13,
-                            width: 13,
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            "Filters",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    color: Color(0xff1D1F2C), fontSize: 14),
-                          )
-                        ],
+                  Expanded(
+                    child: Text("User Management",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: 20,
+                            color: Color(0xff070707),
+                            fontWeight: FontWeight.w800)),
+                  ),
+
+                    GestureDetector(
+                      onTap: () {
+                        userManagementProvider.toggleFilter();
+                      },
+                      child: Container(
+                        width: 120,
+                        padding: EdgeInsets.only(
+                            top: 10, bottom: 10, right: 24, left: 16),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Color(0xffD8D6F8)),
+                          borderRadius: BorderRadius.circular(99),
+                          color: const Color(0xffFFFFFF),
+                        ),
+                        child: Row(
+                          children: [
+                            Image.asset(
+                              'assets/icons/filter.png',
+                              height: 13,
+                              width: 13,
+                            ),
+                            SizedBox(width: 6.w),
+                            Expanded(
+                              child: Text(
+                                "Filters",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                        color: Color(0xff1D1F2C), fontSize: 14),
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
-                  ),
+
                 ],
               ),
             ),
@@ -118,9 +125,10 @@ class UserProfileScreen extends StatelessWidget {
                                         ), // Label for Name
                                         SizedBox(
                                           child: TextField(
-                                            controller: userManagementProvider.nameController,
-                                            onChanged: userManagementProvider.updateNameFilter,
-                                            decoration: InputDecoration(
+                                            controller:context.read<UserManagementProvider>().nameController,
+                                            onChanged:(value){context.read<UserManagementProvider>().globalSearchUserManagement(context.read<UserManagementProvider>().nameController.text);},
+
+                                              decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
                                               suffixIcon: userManagementProvider.nameFilter.isNotEmpty
                                                   ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
@@ -182,9 +190,10 @@ class UserProfileScreen extends StatelessWidget {
 
                                         SizedBox(
                                           child: TextField(
-                                            controller: userManagementProvider.emailController,
-                                            onChanged: userManagementProvider.updateEmailFilter,
-                                            decoration: InputDecoration(
+                                            controller: context.read<UserManagementProvider>().emailController,
+                                            onChanged: (value){context.read<UserManagementProvider>().globalSearchUserManagement(context.read<UserManagementProvider>().emailController.text);},
+
+                                              decoration: InputDecoration(
                                               fillColor: Color(0xffFFFFFF),
                                               suffixIcon: userManagementProvider.emailFilter.isNotEmpty
                                                   ? IconButton(icon: Icon(Icons.cancel), onPressed: userManagementProvider.clearFilters)
@@ -280,7 +289,7 @@ class UserProfileScreen extends StatelessWidget {
                             ],
                           ),
                           // Dynamic Data Rows
-                          ...userManagementProvider.paginatedUsers.map((user) {
+                          ...?userManagementProvider.filteredUserList?.map((user) {
                             final activeBatteries = user.activeBatteries ?? 0;
                             final totalBatteries = user.totalBatteries ?? 0;
 
@@ -348,7 +357,7 @@ class UserProfileScreen extends StatelessWidget {
                       ),
                       // Pagination controls (if needed)
                       SizedBox(height: 10),
-                      Row(
+                     userManagementProvider.paginatedUsers.length >10 ? Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Page ${userManagementProvider.currentPage} of ${userManagementProvider.totalPages}"),
@@ -367,7 +376,7 @@ class UserProfileScreen extends StatelessWidget {
                             ],
                           ),
                         ],
-                      ),
+                      ):Text(""),
                     ],
                   ),
                 ),

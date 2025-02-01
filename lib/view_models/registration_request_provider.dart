@@ -240,5 +240,9 @@ class RegistrationRequestProvider extends ChangeNotifier{
       debugPrint('Error Fetching Battery Data: $e');
     }
   }
+
+  Future<void> refreshData() async {
+    await fetchregisterrequestData();
+  }
 }
 

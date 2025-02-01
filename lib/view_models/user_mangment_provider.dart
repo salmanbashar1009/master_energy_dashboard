@@ -1,7 +1,3 @@
-
-
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 
 import '../Utils/api_services/api_end_point.dart';
@@ -23,6 +19,7 @@ class UserManagementProvider extends ChangeNotifier {
 
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
 
   String _nameFilter = '';
   String _emailFilter = '';
@@ -107,6 +104,19 @@ class UserManagementProvider extends ChangeNotifier {
         startIndex,
         endIndex > filteredList.length ? filteredList.length : endIndex);
   }
+  void globalSearchUserManagement(String searchText) {
+    debugPrint("-------------------${searchText}");
+
+    if (_allUsersModel.users != null && _allUsersModel.users!.isNotEmpty) {
+      // Filter the paginatedUsers list
+      _filteredUserList = paginatedUsers.where((user) {
+        return user.name!.toLowerCase().contains(searchText.toLowerCase()) ||
+            user.email!.toLowerCase().contains(searchText.toLowerCase());
+      }).toList();
+    }
+
+    notifyListeners();
+  }
 
   int get totalPages => (filteredUsers.length / _itemsPerPage).ceil();
 
@@ -139,6 +149,10 @@ class UserManagementProvider extends ChangeNotifier {
       if (response.isSuccess) {
         _allUsersModel = AllUsersModel.fromJson(response.responseData);
         debugPrint("\nAllUser Model Data: \${_allUsersModel.users}\n");
+
+
+        _warrantyList = _allUsersModel.warranties ?? [];
+        _filteredWarrantyList = _warrantyList ?? [];
 
         _userList = _allUsersModel.users ?? [];
         _filteredUserList = _userList ?? [];
@@ -174,6 +188,28 @@ class UserManagementProvider extends ChangeNotifier {
     debugPrint("Single user data : ${_singleUserData[0]["name"]}");
 
     notifyListeners(); // Notify listeners about the change
+  }
+
+
+  List<Warranties>? _warrantyList;
+  List<Warranties>? get warrantyList => _warrantyList;
+
+  List<Warranties>? _filteredWarrantyList;
+  List<Warranties>? get filteredWarrantyList => _filteredWarrantyList;
+
+  void globalSearchWarranty(String searchText) {
+    if (_warrantyList != null && _warrantyList!.isNotEmpty) {
+      // Perform a case-insensitive search on the warranty list
+      _filteredWarrantyList = _warrantyList!.where((warranty) {
+        return warranty.batteryName?.toLowerCase().contains(searchText.toLowerCase()) == true ||
+            warranty.serialNumber?.toLowerCase().contains(searchText.toLowerCase()) == true;
+      }).toList();
+    } else {
+      // If the warranty list is null or empty, clear the filtered list
+      _filteredWarrantyList = null;
+    }
+
+    notifyListeners();
   }
 
   List<Users>? _userList;
