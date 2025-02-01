@@ -13,7 +13,8 @@ class WarrantyManagmentScreen extends StatefulWidget {
   const WarrantyManagmentScreen({super.key});
 
   @override
-  _WarrantyManagmentScreenState createState() => _WarrantyManagmentScreenState();
+  _WarrantyManagmentScreenState createState() =>
+      _WarrantyManagmentScreenState();
 }
 
 class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
@@ -40,7 +41,8 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
 
   @override
   Widget build(BuildContext context) {
-    final registrationRequestProvider = context.watch<RegistrationRequestProvider>();
+    final registrationRequestProvider =
+        context.watch<RegistrationRequestProvider>();
     final warrantProviderTabOne = context.watch<WarrantProviderTabOne>();
     final warentyRequestProvider = context.watch<WarentyRequestProvider>();
 
@@ -55,7 +57,8 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 3, vertical: 5),
                   alignment: Alignment.topLeft,
                   width: MediaQuery.of(context).size.width * 0.27,
                   decoration: BoxDecoration(
@@ -66,7 +69,9 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
                     onTap: (index) {
                       // Close search bar on tab change
                       context.read<WarrantProviderTabOne>().resetSearchBar();
-                      context.read<RegistrationRequestProvider>().resetSearchBar();
+                      context
+                          .read<RegistrationRequestProvider>()
+                          .resetSearchBar();
                       context.read<WarentyRequestProvider>().resetSearchBar();
                       // searchController.clear(); // Clear search text
                     },
@@ -75,7 +80,8 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
 
                     dividerColor: Colors.transparent,
                     isScrollable: true,
-                    indicatorPadding: const EdgeInsets.symmetric(horizontal: -10, vertical: 3),
+                    indicatorPadding: const EdgeInsets.symmetric(
+                        horizontal: -10, vertical: 3),
                     indicator: BoxDecoration(
                       color: const Color(0xff382F2C),
                       borderRadius: BorderRadius.circular(8),
@@ -93,7 +99,6 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
                   onTap: () {
                     if (selectedIndex == 0) {
                       warrantProviderTabOne.toggleFilter();
-
                     } else if (selectedIndex == 1) {
                       registrationRequestProvider.toggleFilter();
                     } else {
@@ -101,7 +106,8 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
                     }
                   },
                   child: Container(
-                    padding: const EdgeInsets.only(top: 10, bottom: 10, right: 24, left: 16),
+                    padding: const EdgeInsets.only(
+                        top: 10, bottom: 10, right: 24, left: 16),
                     decoration: BoxDecoration(
                       border: Border.all(color: const Color(0xffD8D6F8)),
                       borderRadius: BorderRadius.circular(99),
