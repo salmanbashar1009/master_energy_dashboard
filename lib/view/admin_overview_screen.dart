@@ -7,7 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class AdminOverviewScreen extends StatelessWidget {
-  const AdminOverviewScreen({super.key});
+   AdminOverviewScreen({super.key});
+
+  ScrollController _scrollController = ScrollController();
 
 //you can delete this if u want.....
   void showreject(BuildContext context) {
@@ -20,6 +22,7 @@ class AdminOverviewScreen extends StatelessWidget {
 //=======================================================
 
 //------------------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
     final dashboardProvider = context.watch<DashboardMenuProvider>();
@@ -44,8 +47,23 @@ class AdminOverviewScreen extends StatelessWidget {
                       child: DashboardHeader(),
                     ),
                     Expanded(
-                      child: dashboardProvider
-                          .screens[dashboardProvider.selectedIndex],
+                      child: Scrollbar(
+                        thumbVisibility: true,
+                        controller: _scrollController,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                          controller: _scrollController,
+                          child: SizedBox(
+                            width: 1087,
+                            child: SizedBox(
+                             height: double.infinity,
+                              width: double.infinity,
+                              child: dashboardProvider
+                                  .screens[dashboardProvider.selectedIndex],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
