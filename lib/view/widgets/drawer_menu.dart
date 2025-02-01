@@ -30,24 +30,9 @@ class DrawerMenu extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: 300),
         child: AnimatedContainer(
           color: Colors.white,
-          width: provider.isSidebarSelected ? 40 : 300,
+          width: provider.isSidebarSelected ? 0 : 300,
           duration: Duration(milliseconds: 300),
-          child: provider.isSidebarSelected
-              ? GestureDetector(
-
-                  onTap: () {
-                    provider.sidebarToggle();
-                  },
-                  child: Image.asset(
-
-                    'assets/images/sidebar-open.png',
-                    color: Color(0xFFE11E1B),
-                    width: 32,
-                    height: 32,
-                  ),
-
-                )
-              : Scrollbar(
+          child: Scrollbar(
                   controller: controller,
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -58,30 +43,14 @@ class DrawerMenu extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Container(
-                                width: 150,
-                                height: 50,
-                                decoration: const BoxDecoration(
-                                    image: DecorationImage(
+                          Container(
+                            width: 150,
+                            height: 50,
+                            decoration: const BoxDecoration(
+                                image: DecorationImage(
 
-                                        image: AssetImage(
-                                            "assets/images/logo.png"))),
-                              ),
-                              Spacer(),
-                              GestureDetector(
-                                onTap: () {
-                                  provider.sidebarToggle();
-                                },
-                                child: Image.asset(
-                                  'assets/images/sidebar-close.png',
-                                  color: Color(0xFF382F2C),
-                                  width: 32,
-                                  height: 32,
-                                ),
-                              ),
-                            ],
+                                    image: AssetImage(
+                                        "assets/images/logo.png"))),
                           ),
                           SizedBox(
                             height: 36.h,
@@ -129,3 +98,5 @@ class DrawerMenu extends StatelessWidget {
     );
   }
 }
+
+
