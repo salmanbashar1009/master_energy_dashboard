@@ -80,19 +80,19 @@ class DashboardUserdataScreen extends StatelessWidget {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 12)),
+                              child: Text(user.name ?? 'N/A', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 12)),
+                              child: Text(user.email ?? 'N/A', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text('$activeBatteries', style: TextStyle(fontSize: 12)),
+                              child: Text('$activeBatteries', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text('$totalBatteries', style: TextStyle(fontSize: 12)),
+                              child: Text('$totalBatteries', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
