@@ -78,7 +78,7 @@ class DashboardBattarydataScreen extends StatelessWidget {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(warranty.serialNumber ?? 'N/A', style: TextStyle(fontSize: 13)),
+                              child: Text(warranty.batteryName ?? 'N/A', style: TextStyle(fontSize: 13)),
                             ),
                             Padding(
                               padding: const EdgeInsets.all(8.0),

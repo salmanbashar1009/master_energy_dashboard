@@ -202,7 +202,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                             RichText(
                                 text: TextSpan(children: [
                               TextSpan(
-                                  text: "Robert Fox ",
+                                  text:   "${userProfileProvider.warranty?.user!.name!}",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
@@ -235,7 +235,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                                         fontWeight: FontWeight.w500,
                                       )),
                               TextSpan(
-                                  text: " robar@gmail.com ",
+                                  text:   "${userProfileProvider.warranty!.user!.email}",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall

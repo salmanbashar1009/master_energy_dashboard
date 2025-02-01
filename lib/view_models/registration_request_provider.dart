@@ -181,7 +181,7 @@ class RegistrationRequestProvider extends ChangeNotifier {
 
   final TextEditingController dateController = TextEditingController();
 
-  /// ✅ Date Picker Function
+  ///  Date Picker Function
   Future<void> selectDatePick(BuildContext context) async {
     DateTime? picked = await showDatePicker(
       context: context,
@@ -193,15 +193,15 @@ class RegistrationRequestProvider extends ChangeNotifier {
     if (picked != null) {
       _selectDate = picked.toIso8601String().split("T")[0]; // Format properly
       dateController.text = _selectDate;
-      notifyListeners(); // ✅ Notify UI to update
+      notifyListeners(); //  Notify UI to update
     }
   }
 
-  /// ✅ API Call Function
-  /// ✅ API Call Function
+  /// API Call Function
+  ///  API Call Function
   Future<void> requestAccept(int id) async {
     if (dateController.text.isEmpty) {
-      debugPrint("❌ Error: Date is not selected");
+      debugPrint(" Error: Date is not selected");
       return;
     }
 
@@ -215,22 +215,22 @@ class RegistrationRequestProvider extends ChangeNotifier {
         'Content-Type': 'application/json',
       };
 
-      // ✅ Ensure the correct key name and format
+      //  Ensure the correct key name and format
       final body = jsonEncode({
-        'warrantyEndDate': dateController.text.trim(), // ✅ Corrected key name
+        'warrantyEndDate': dateController.text.trim(), // Corrected key name
       });
 
-      debugPrint("\n📅 Sending Date: ${dateController.text} (Type: ${dateController.text.runtimeType}) to API\n");
+      debugPrint("\n Sending Date: ${dateController.text} (Type: ${dateController.text.runtimeType}) to API\n");
 
       final response = await http.patch(url, headers: headers, body: body);
 
       if (response.statusCode == 200) {
-        debugPrint("✅ Request Accepted Successfully: ${response.body}");
+        debugPrint(" Request Accepted Successfully: ${response.body}");
       } else {
-        debugPrint("❌ Request Failed: ${response.statusCode} - ${response.body}");
+        debugPrint(" Request Failed: ${response.statusCode} - ${response.body}");
       }
     } catch (err) {
-      debugPrint("❌ Error in requestAccept(): $err");
+      debugPrint(" Error in requestAccept(): $err");
     }
   }
 
@@ -251,7 +251,7 @@ class RegistrationRequestProvider extends ChangeNotifier {
 
       // Check if request was successful
       if (response.statusCode == 200) {
-        print("✅ Request rejected Successfully: rejected");
+        print(" Request rejected Successfully: rejected");
       } else {
         print(" Request Failed: ${response.statusCode} - ${response.body}");
       }
