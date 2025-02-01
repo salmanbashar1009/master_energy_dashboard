@@ -24,8 +24,9 @@ class WarrantProviderTabOne extends ChangeNotifier {
   void allWarrantyDeleteByIndex(int id) {
     if (_allUsersModel.warranties != null) {
       _allUsersModel.warranties!.removeWhere((warranty) => warranty.id == id);
-      notifyListeners();
     }
+    notifyListeners();
+
   }
 
 

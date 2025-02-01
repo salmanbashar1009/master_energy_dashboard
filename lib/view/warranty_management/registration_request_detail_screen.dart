@@ -203,12 +203,23 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
 
                         Row(
                           children: [
-                            ClipOval(
-                              child: Image.asset(
-                                "assets/images/user1.png",
-                                width: 50,
+                            Expanded(
+                              flex: 2,
+                              child: Image(
+                                image: registrationRequestProvider.battery?.image != null &&
+                                    registrationRequestProvider.battery!.image!.startsWith('http')
+                                    ? NetworkImage(registrationRequestProvider.battery!.image!)
+                                    : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/other.png") as ImageProvider,
+                                errorBuilder: (context, error, stackTrace) {
+                                  debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
+                                  return Image.asset("assets/images/default.png"); // Fallback image
+                                },
+                                fit: BoxFit.cover,
+                                height: 270,
                               ),
                             ),
+
+
                             SizedBox(width: 17.w),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +289,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                         ),
                         TextField(
                           controller:
-                          registrationRequestProvider.datecontroller,
+                          registrationRequestProvider.dateController,
                           decoration: InputDecoration(
                               filled: true,
                               fillColor: Color(0xFFFFFFFF),
