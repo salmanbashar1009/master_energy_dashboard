@@ -4,7 +4,7 @@ class GlobalSearchProvider extends ChangeNotifier {
   // User data
   late final List<Map<String, dynamic>> _userData = [
     {
-      "name": "tasrif",
+
       "email": "tasrif@gmail.com",
       "battary": [
         {
@@ -58,7 +58,6 @@ class GlobalSearchProvider extends ChangeNotifier {
   List<Map<String, dynamic>> get searchResults => _searchResults;
 
   // Text editing controller for search
-  TextEditingController searchController = TextEditingController();
 
   // Search function
   void searchData(String query) {
@@ -106,7 +105,7 @@ class GlobalSearchProvider extends ChangeNotifier {
 
   // Clear search results
   void clearSearchResults() {
-    searchController.clear(); // Clear the text field
+   // searchController.clear(); // Clear the text field
     _searchResults = [];
     notifyListeners();
   }
