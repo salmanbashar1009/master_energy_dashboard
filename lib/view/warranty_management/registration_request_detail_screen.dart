@@ -12,7 +12,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final registrationRequestProvider =
-        context.watch<RegistrationRequestProvider>();
+    context.watch<RegistrationRequestProvider>();
 
     return Container(
       child: Padding(
@@ -84,11 +84,17 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     flex: 2,
-                    child: Image.asset(
-                      alignment: Alignment.topLeft,
-                      'assets/images/motor.png',
-                      height: 400.h,
-                      width: 482.w,
+                    child: Image(
+                      image: registrationRequestProvider.battery?.image != null &&
+                          registrationRequestProvider.battery!.image!.startsWith('http')
+                          ? NetworkImage(registrationRequestProvider.battery!.image!)
+                          : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/default.png") as ImageProvider,
+                      errorBuilder: (context, error, stackTrace) {
+                        debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
+                        return Image.asset("assets/images/default.png"); // Fallback image
+                      },
+                      fit: BoxFit.cover,
+                      height: 270,
                     ),
                   ),
                   SizedBox(
@@ -105,9 +111,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               .textTheme
                               .bodySmall
                               ?.copyWith(
-                                  fontSize: 24,
-                                  color: Color(0xff1D1F2C),
-                                  fontWeight: FontWeight.w600),
+                              fontSize: 24,
+                              color: Color(0xff1D1F2C),
+                              fontWeight: FontWeight.w600),
                         ),
                         SizedBox(height: 14.h),
                         RichText(
@@ -123,7 +129,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               ),
                               TextSpan(
                                 text:
-                                    "${registrationRequestProvider.battery?.serialNumber}",
+                                "${registrationRequestProvider.battery?.serialNumber}",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Color(0xff070707),
@@ -173,9 +179,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               TextSpan(
                                 text: DateFormat('yyyy-MM-dd').format(
                                   registrationRequestProvider
-                                          .battery?.purchaseDate is DateTime
+                                      .battery?.purchaseDate is DateTime
                                       ? registrationRequestProvider
-                                          .battery?.purchaseDate as DateTime
+                                      .battery?.purchaseDate as DateTime
                                       : DateTime.now(),
                                 ),
                                 style: TextStyle(
@@ -209,46 +215,46 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               children: [
                                 RichText(
                                     text: TextSpan(children: [
-                                  TextSpan(
-                                      text:
+                                      TextSpan(
+                                          text:
                                           "${registrationRequestProvider.battery?.user?.name}",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
                                             fontSize: 16,
                                             color: Color(0xff1D1F2C),
                                             fontWeight: FontWeight.w500,
                                           )),
-                                ])),
+                                    ])),
 
                                 SizedBox(
                                   height: 12,
                                 ),
                                 RichText(
                                     text: TextSpan(children: [
-                                  TextSpan(
-                                      text: "E-mail: ",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
+                                      TextSpan(
+                                          text: "E-mail: ",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
                                             fontSize: 14,
                                             color: Color(0xff070707),
                                             fontWeight: FontWeight.w500,
                                           )),
-                                  TextSpan(
-                                      text:
+                                      TextSpan(
+                                          text:
                                           "${registrationRequestProvider.battery?.user?.email}",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
                                             fontSize: 14,
                                             color: Color(0xff4A4C56),
                                             fontWeight: FontWeight.w400,
                                           ))
-                                ])),
+                                    ])),
 
                                 // Text("${allWarrantyProvider.singleBattery['Status']} months remaining")
                               ],
@@ -272,7 +278,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                         ),
                         TextField(
                           controller:
-                              registrationRequestProvider.datecontroller,
+                          registrationRequestProvider.datecontroller,
                           decoration: InputDecoration(
                               filled: true,
                               fillColor: Color(0xFFFFFFFF),
@@ -282,11 +288,11 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                               ),
                               enabledBorder: OutlineInputBorder(
                                   borderSide:
-                                      BorderSide(color: Color(0xFFD0D5DD)),
+                                  BorderSide(color: Color(0xFFD0D5DD)),
                                   borderRadius: BorderRadius.circular(8)),
                               focusedBorder: OutlineInputBorder(
                                   borderSide:
-                                      BorderSide(color: Color(0xFFD0D5DD)))),
+                                  BorderSide(color: Color(0xFFD0D5DD)))),
                           readOnly: true,
                           onTap: () {
                             registrationRequestProvider.selectDatePick(context);
@@ -315,9 +321,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                   .textTheme
                                   .bodySmall
                                   ?.copyWith(
-                                      color: Color(0xff000000),
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500),
+                                  color: Color(0xff000000),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500),
                             ),
                             SizedBox(
                               height: 20.h,
@@ -384,7 +390,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                       ),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        MainAxisAlignment.center,
                                         children: [
                                           Image.asset(
                                             "assets/icons/check.png",
@@ -399,10 +405,10 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                 .textTheme
                                                 .bodySmall
                                                 ?.copyWith(
-                                                  color: Color(0xff067647),
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
+                                              color: Color(0xff067647),
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -479,23 +485,23 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                               builder: (BuildContext context) {
                                                 return AlertDialog(
                                                   backgroundColor:
-                                                      Color(0xFFFFFFFF),
+                                                  Color(0xFFFFFFFF),
                                                   shape: RoundedRectangleBorder(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
+                                                    BorderRadius.circular(
+                                                        12),
                                                   ),
                                                   contentPadding:
-                                                      EdgeInsets.only(
-                                                          top: 50,
-                                                          left: 32,
-                                                          right: 32,
-                                                          bottom: 32),
+                                                  EdgeInsets.only(
+                                                      top: 50,
+                                                      left: 32,
+                                                      right: 32,
+                                                      bottom: 32),
                                                   content: Container(
                                                     width: 500.w,
                                                     child: Column(
                                                       mainAxisSize:
-                                                          MainAxisSize.min,
+                                                      MainAxisSize.min,
                                                       children: [
                                                         Image.asset(
                                                           "assets/icons/logout.png",
@@ -506,21 +512,21 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                         ),
                                                         Align(
                                                           alignment:
-                                                              Alignment.center,
+                                                          Alignment.center,
                                                           child: Text(
                                                             "Reject Warranty Request",
                                                             style: Theme.of(
-                                                                    context)
+                                                                context)
                                                                 .textTheme
                                                                 .displayMedium
                                                                 ?.copyWith(
-                                                                  fontSize: 24,
-                                                                  color: Color(
-                                                                      0xff1D1F2C),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                ),
+                                                              fontSize: 24,
+                                                              color: Color(
+                                                                  0xff1D1F2C),
+                                                              fontWeight:
+                                                              FontWeight
+                                                                  .w500,
+                                                            ),
                                                           ),
                                                         ),
                                                         SizedBox(
@@ -528,40 +534,40 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                         ),
                                                         Align(
                                                           alignment:
-                                                              Alignment.center,
+                                                          Alignment.center,
                                                           child: Text(
                                                             "This action will permanently deny the request and",
                                                             style: Theme.of(
-                                                                    context)
+                                                                context)
                                                                 .textTheme
                                                                 .displayMedium
                                                                 ?.copyWith(
-                                                                  fontSize: 16,
-                                                                  color: Color(
-                                                                      0xff1D1F2C),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w400,
-                                                                ),
+                                                              fontSize: 16,
+                                                              color: Color(
+                                                                  0xff1D1F2C),
+                                                              fontWeight:
+                                                              FontWeight
+                                                                  .w400,
+                                                            ),
                                                           ),
                                                         ),
                                                         Align(
                                                           alignment:
-                                                              Alignment.center,
+                                                          Alignment.center,
                                                           child: Text(
                                                             "prevent further processing. Please confirm your decision.",
                                                             style: Theme.of(
-                                                                    context)
+                                                                context)
                                                                 .textTheme
                                                                 .displayMedium
                                                                 ?.copyWith(
-                                                                  fontSize: 16,
-                                                                  color: Color(
-                                                                      0xff1D1F2C),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w400,
-                                                                ),
+                                                              fontSize: 16,
+                                                              color: Color(
+                                                                  0xff1D1F2C),
+                                                              fontWeight:
+                                                              FontWeight
+                                                                  .w400,
+                                                            ),
                                                           ),
                                                         ),
                                                         SizedBox(
@@ -569,23 +575,23 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                         ),
                                                         Row(
                                                           mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
+                                                          MainAxisAlignment
+                                                              .center,
                                                           children: [
                                                             Container(
                                                               height: 56.h,
                                                               width: 210.w,
                                                               decoration:
-                                                                  BoxDecoration(
+                                                              BoxDecoration(
                                                                 borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            10),
+                                                                BorderRadius
+                                                                    .circular(
+                                                                    10),
                                                                 color: Color(
                                                                     0xFFF6F8FA),
                                                               ),
                                                               child:
-                                                                  MaterialButton(
+                                                              MaterialButton(
                                                                 onPressed: () {
                                                                   Navigator.pop(
                                                                       context);
@@ -593,17 +599,17 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                                 child: Text(
                                                                   "cancel",
                                                                   style: Theme.of(
-                                                                          context)
+                                                                      context)
                                                                       .textTheme
                                                                       .displayMedium
                                                                       ?.copyWith(
-                                                                        fontSize:
-                                                                            16,
-                                                                        color: Color(
-                                                                            0xff1D1F2C),
-                                                                        fontWeight:
-                                                                            FontWeight.w500,
-                                                                      ),
+                                                                    fontSize:
+                                                                    16,
+                                                                    color: Color(
+                                                                        0xff1D1F2C),
+                                                                    fontWeight:
+                                                                    FontWeight.w500,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
@@ -614,32 +620,32 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                               height: 56.h,
                                                               width: 210.w,
                                                               decoration:
-                                                                  BoxDecoration(
+                                                              BoxDecoration(
                                                                 borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            10),
+                                                                BorderRadius
+                                                                    .circular(
+                                                                    10),
                                                                 color: Color(
                                                                     0xffEB3D4D),
                                                               ),
                                                               child:
-                                                                  MaterialButton(
+                                                              MaterialButton(
                                                                 onPressed:
                                                                     () {},
                                                                 child: Text(
                                                                   "Reject",
                                                                   style: Theme.of(
-                                                                          context)
+                                                                      context)
                                                                       .textTheme
                                                                       .displayMedium
                                                                       ?.copyWith(
-                                                                        fontSize:
-                                                                            16,
-                                                                        color: Color(
-                                                                            0xFFFFFFFF),
-                                                                        fontWeight:
-                                                                            FontWeight.w500,
-                                                                      ),
+                                                                    fontSize:
+                                                                    16,
+                                                                    color: Color(
+                                                                        0xFFFFFFFF),
+                                                                    fontWeight:
+                                                                    FontWeight.w500,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             )
@@ -665,7 +671,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                       ),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        MainAxisAlignment.center,
                                         children: [
                                           Image.asset(
                                             "assets/icons/reject.png",
@@ -680,10 +686,10 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                                 .textTheme
                                                 .bodySmall
                                                 ?.copyWith(
-                                                  color: Color(0xffFF6161),
-                                                  fontSize: 16.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
+                                              color: Color(0xffFF6161),
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                             maxLines: 2,
                                           ),
                                         ],

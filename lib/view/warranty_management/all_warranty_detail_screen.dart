@@ -80,16 +80,22 @@ class AllWarrantyDetailScreen extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: Image.asset(
-                  alignment: Alignment.topLeft,
-                  'assets/images/motor.png',
-                  height: 400.h,
-                  width: 482.w,
+                child: Image(
+                  image: userProfileProvider.warranty?.image != null &&
+                      userProfileProvider.warranty!.image!.startsWith('http')
+                      ? NetworkImage(userProfileProvider.warranty!.image!)
+                      : AssetImage(userProfileProvider.warranty?.image ?? "assets/images/default.png") as ImageProvider,
+                  errorBuilder: (context, error, stackTrace) {
+                    debugPrint("Error loading image: ${userProfileProvider.warranty?.image}");
+                    return Image.asset("assets/images/default.png"); // Fallback image
+                  },
+                  fit: BoxFit.cover,
+                  height: 270,
                 ),
               ),
-              SizedBox(
-                width: 22.w,
-              ),
+
+              SizedBox(width: 22.w,),
+
               Expanded(
                 flex: 2,
                 child: Column(

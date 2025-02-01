@@ -34,7 +34,9 @@ class WarentyRequestProvider extends ChangeNotifier {
   /// **Find Warranty by ID**
   void warrantRequestDetail(int id) {
     _selectedWarranty = warrantyList.firstWhere(
-      (warranty) => warranty.id == id,
+
+          (warranty) => warranty.userId == id,
+
       orElse: () => Warranties(), // Returns an empty object if not found
     );
     notifyListeners();

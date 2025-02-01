@@ -19,6 +19,7 @@ class AppUrls {
   static  String singleUserData(id) => '$baseUrl/users/complete-profile/${id}';
 
 
+  static const String adminNotification = '$baseUrl/notification/admin';
 
 
 

@@ -98,8 +98,10 @@ class MyApp extends StatelessWidget {
           update: (_, loginProvider, allWarrantyProvider) =>
               AllWarrantyProvider(loginProvider),
         ),
-        ChangeNotifierProvider<NotificationProvider>(
-          create: (_) => NotificationProvider(),
+
+        ChangeNotifierProxyProvider<LoginProvider, NotificationProvider>(
+          create: (_) => NotificationProvider(LoginProvider()),
+          update: (_, loginProvider, notificationProvider) => NotificationProvider(loginProvider),
         ),
         ChangeNotifierProxyProvider<LoginProvider, WarrantProviderTabOne>(
           create: (_) => WarrantProviderTabOne(LoginProvider()),
