@@ -1,3 +1,4 @@
+import 'package:battary_warranty_dashboard/view_models/datePicker_provider.dart';
 import 'package:battary_warranty_dashboard/view_models/warenty_request_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,8 +26,13 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
           OverflowBar(
             alignment: MainAxisAlignment.start, // Align children to the left
             children: [
-              Icon(Icons.arrow_back_ios_new_outlined,size: 16,),
-              SizedBox(width: 5,),
+              Icon(
+                Icons.arrow_back_ios_new_outlined,
+                size: 16,
+              ),
+              SizedBox(
+                width: 5,
+              ),
               RichText(
                 text: TextSpan(
                   style: TextStyle(
@@ -39,7 +45,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
 
-                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        fontWeight: FontWeight.w400, // Bold style for "Hello"
                         color: Color(0xffA5A5AB), // Blue color for "Hello"
                       ),
                     ),
@@ -47,8 +53,9 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                       text: '/ Warranty Details.',
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight:FontWeight.w400, // Bold style for "Hello"
-                        color: Color(0xff1D1F2C), // Red color for the second part
+                        fontWeight: FontWeight.w400, // Bold style for "Hello"
+                        color:
+                            Color(0xff1D1F2C), // Red color for the second part
                       ),
                     ),
                   ],
@@ -56,30 +63,41 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 38,),
-
-
+          SizedBox(
+            height: 38,
+          ),
           Align(
             alignment: Alignment.topLeft,
-
-            child: Text("Warranty Details",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Color(0xff1D1F2C),
-                fontSize: 24.sp
-            ),),
+            child: Text(
+              "Warranty Details",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: Color(0xff1D1F2C), fontSize: 24.sp),
+            ),
           ),
-          SizedBox(height: 16,),
+          SizedBox(
+            height: 16,
+          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 flex: 2,
-                child: Image.asset(
-                  alignment: Alignment.topLeft,
-                  'assets/images/motor.png',
-                  height: 400.h,
-                  width: 482.w,
+                child: Image(
+                  image: warentyRequestProvider.selectedWarranty?.battery?.image != null &&
+                      (warentyRequestProvider.selectedWarranty!.battery!.image!.startsWith('http'))
+                      ? NetworkImage(warentyRequestProvider.selectedWarranty!.battery!.image!)
+                      : AssetImage(warentyRequestProvider.selectedWarranty?.battery?.image ?? "assets/images/default.png") as ImageProvider,
+                  errorBuilder: (context, error, stackTrace) {
+                    debugPrint(" Error loading image: ${warentyRequestProvider.selectedWarranty?.battery?.image}");
+                    return Image.asset("assets/images/default.png"); // Fallback image
+                  },
+                  fit: BoxFit.cover,
+                  height: 270,
                 ),
               ),
+
               SizedBox(
                 width: 22.w,
               ),
@@ -131,11 +149,12 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-
                           TextSpan(
                             text: DateFormat('yyyy-MM-dd').format(
-                              warentyRequestProvider.selectedWarranty?.battery?.purchaseDate is DateTime
-                                  ? warentyRequestProvider.selectedWarranty?.battery?.purchaseDate as DateTime
+                              warentyRequestProvider.selectedWarranty?.battery
+                                      ?.purchaseDate is DateTime
+                                  ? warentyRequestProvider.selectedWarranty
+                                      ?.battery?.purchaseDate as DateTime
                                   : DateTime.now(),
                             ),
                             style: TextStyle(
@@ -144,7 +163,6 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-
                         ],
                       ),
                     ),

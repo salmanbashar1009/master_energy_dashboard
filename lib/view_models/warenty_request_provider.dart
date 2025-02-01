@@ -8,7 +8,6 @@ import 'login_provider.dart';
 class WarentyRequestProvider extends ChangeNotifier {
   final LoginProvider loginProvider;
 
-
   WarentyRequestProvider(this.loginProvider) {
     fetchregisterrequestData();
   }
@@ -35,15 +34,18 @@ class WarentyRequestProvider extends ChangeNotifier {
   /// **Find Warranty by ID**
   void warrantRequestDetail(int id) {
     _selectedWarranty = warrantyList.firstWhere(
-          (warranty) => warranty.id == id,
-      orElse: () => Warranties(), // Returns an empty object if not found
 
+          (warranty) => warranty.userId == id,
+
+      orElse: () => Warranties(), // Returns an empty object if not found
     );
     notifyListeners();
   }
+
   void warrantyRequestDeleteByIndex(int id) {
     if (_warentyRequestModel.warranties != null) {
-      _warentyRequestModel.warranties!.removeWhere((battery) => battery.id == id);
+      _warentyRequestModel.warranties!
+          .removeWhere((battery) => battery.id == id);
       notifyListeners();
     }
   }
@@ -127,16 +129,19 @@ class WarentyRequestProvider extends ChangeNotifier {
 
   /// **Get Filtered Warranty Data**
   List<Warranties> get filteredWarranties {
-    if (_warentyRequestModel.warranties == null || _warentyRequestModel.warranties!.isEmpty) {
+    if (_warentyRequestModel.warranties == null ||
+        _warentyRequestModel.warranties!.isEmpty) {
       return [];
     }
 
     return _warentyRequestModel.warranties!.where((warranty) {
-      final matchesSerial =
-          _serialFilter.isEmpty || (warranty.serialNumber?.toLowerCase().contains(_serialFilter) ?? false);
+      final matchesSerial = _serialFilter.isEmpty ||
+          (warranty.serialNumber?.toLowerCase().contains(_serialFilter) ??
+              false);
 
       final matchesBatteryName = _batteryNameFilter.isEmpty ||
-          (warranty.battery?.name?.toLowerCase().contains(_batteryNameFilter) ?? false);
+          (warranty.battery?.name?.toLowerCase().contains(_batteryNameFilter) ??
+              false);
 
       return matchesSerial && matchesBatteryName;
     }).toList();
@@ -148,7 +153,8 @@ class WarentyRequestProvider extends ChangeNotifier {
     final endIndex = startIndex + _itemsPerPage;
 
     final filteredList = filteredWarranties;
-    return filteredList.sublist(startIndex, endIndex > filteredList.length ? filteredList.length : endIndex);
+    return filteredList.sublist(startIndex,
+        endIndex > filteredList.length ? filteredList.length : endIndex);
   }
 
   /// **Pagination Methods**
@@ -180,7 +186,8 @@ class WarentyRequestProvider extends ChangeNotifier {
         debugPrint(" Warranty Request Approved Successfully");
         warrantyRequestDeleteByIndex(id);
       } else {
-        debugPrint(" Approval Failed: ${response.statusCode} - ${response.body}");
+        debugPrint(
+            " Approval Failed: ${response.statusCode} - ${response.body}");
       }
     } catch (err) {
       debugPrint("Error in warrantyRequstAccept(): $err");
@@ -199,7 +206,8 @@ class WarentyRequestProvider extends ChangeNotifier {
         debugPrint("Warranty Request Rejected Successfully");
         warrantyRequestDeleteByIndex(id);
       } else {
-        debugPrint("Rejection Failed: ${response.statusCode} - ${response.body}");
+        debugPrint(
+            "Rejection Failed: ${response.statusCode} - ${response.body}");
       }
     } catch (err) {
       debugPrint("Error in warrantyRequstReject(): $err");
@@ -217,18 +225,23 @@ class WarentyRequestProvider extends ChangeNotifier {
         token: loginProvider.userData?.token,
       );
 
-      debugPrint("\n Warranty request Data Fetch Response d: ${response.responseData}\n");
-      debugPrint("\n Warranty request Data Fetch Response d: ${response.responseData}\n");
+      debugPrint(
+          "\n Warranty request Data Fetch Response d: ${response.responseData}\n");
+      debugPrint(
+          "\n Warranty request Data Fetch Response d: ${response.responseData}\n");
       debugPrint("Status Code: ${response.statusCode}");
 
       if (response.isSuccess) {
-        _warentyRequestModel = WarentyRequestModel.fromJson(response.responseData);
-        _warranty =_warentyRequestModel.warranties;
+        _warentyRequestModel =
+            WarentyRequestModel.fromJson(response.responseData);
+        _warranty = _warentyRequestModel.warranties;
 
-        debugPrint("\n Warranty request Data Fetch Response d serial: ${_warranty?[0].battery?.name}\n");
+        debugPrint(
+            "\n Warranty request Data Fetch Response d serial: ${_warranty?[0].battery?.name}\n");
         notifyListeners();
       } else {
-        debugPrint("\n Failed to Fetch Warranty Data: ${response.responseData['message'] ?? 'Unknown error'}\n");
+        debugPrint(
+            "\n Failed to Fetch Warranty Data: ${response.responseData['message'] ?? 'Unknown error'}\n");
       }
     } catch (e) {
       debugPrint('Error Fetching Warranty Data: $e');

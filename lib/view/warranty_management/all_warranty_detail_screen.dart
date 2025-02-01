@@ -16,13 +16,19 @@ class AllWarrantyDetailScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),
       child: Column(
         children: [
-
-          SizedBox(height: 36.h,),
+          SizedBox(
+            height: 36.h,
+          ),
           OverflowBar(
             alignment: MainAxisAlignment.start, // Align children to the left
             children: [
-              Icon(Icons.arrow_back_ios_new_outlined,size: 16,),
-              SizedBox(width: 5,),
+              Icon(
+                Icons.arrow_back_ios_new_outlined,
+                size: 16,
+              ),
+              SizedBox(
+                width: 5,
+              ),
               RichText(
                 text: TextSpan(
                   style: TextStyle(
@@ -35,7 +41,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
 
-                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        fontWeight: FontWeight.w400, // Bold style for "Hello"
                         color: Color(0xffA5A5AB), // Blue color for "Hello"
                       ),
                     ),
@@ -43,8 +49,9 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                       text: '/ Warranty Details.',
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight:FontWeight.w400, // Bold style for "Hello"
-                        color: Color(0xff1D1F2C), // Red color for the second part
+                        fontWeight: FontWeight.w400, // Bold style for "Hello"
+                        color:
+                            Color(0xff1D1F2C), // Red color for the second part
                       ),
                     ),
                   ],
@@ -52,30 +59,43 @@ class AllWarrantyDetailScreen extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 38,),
-
+          SizedBox(
+            height: 38,
+          ),
           Align(
             alignment: Alignment.topLeft,
-
-            child: Text("Warranty Details",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Color(0xff1D1F2C),
-              fontSize: 24.sp
-            ),),
+            child: Text(
+              "Warranty Details",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: Color(0xff1D1F2C), fontSize: 24),
+            ),
           ),
-          SizedBox(height: 16.h,),
+          SizedBox(
+            height: 16.h,
+          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Expanded(
                 flex: 2,
-                child: Image.asset(
-                  alignment: Alignment.topLeft,
-                  'assets/images/motor.png',
-                  height: 400.h,
-                  width: 482.w,
+                child: Image(
+                  image: userProfileProvider.warranty?.image != null &&
+                      userProfileProvider.warranty!.image!.startsWith('http')
+                      ? NetworkImage(userProfileProvider.warranty!.image!)
+                      : AssetImage(userProfileProvider.warranty?.image ?? "assets/images/default.png") as ImageProvider,
+                  errorBuilder: (context, error, stackTrace) {
+                    debugPrint("Error loading image: ${userProfileProvider.warranty?.image}");
+                    return Image.asset("assets/images/default.png"); // Fallback image
+                  },
+                  fit: BoxFit.cover,
+                  height: 270,
                 ),
-              ),SizedBox(width: 22.w,),
+              ),
+
+              SizedBox(width: 22.w,),
+
               Expanded(
                 flex: 2,
                 child: Column(
@@ -84,9 +104,10 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                     Text(
                       userProfileProvider.warranty?.batteryName ?? "",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 20.sp,
-                        color: Color(0xff070707),
-                        fontWeight: FontWeight.w600,),
+                            fontSize: 20,
+                            color: Color(0xff070707),
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                     SizedBox(height: 16.h),
                     RichText(
@@ -95,15 +116,16 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                           TextSpan(
                             text: 'Serial Number: ',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: Color(0xff4A4C56),
                               fontWeight: FontWeight.w400,
                             ),
                           ),
                           TextSpan(
-                            text: "${userProfileProvider.warranty?.serialNumber}",
+                            text:
+                                "${userProfileProvider.warranty?.serialNumber}",
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: Color(0xff070707),
                               fontWeight: FontWeight.w400,
                             ),
@@ -118,16 +140,16 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                           TextSpan(
                             text: 'Issue date: ',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: Color(0xff4A4C56),
                               fontWeight: FontWeight.w400,
                             ),
                           ),
                           TextSpan(
                             text:
-                            "${userProfileProvider.warranty?.requestDate}",
+                                "${userProfileProvider.warranty?.requestDate}",
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: Color(0xff070707),
                               fontWeight: FontWeight.w400,
                             ),
@@ -139,7 +161,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                     Text(
                       "Remaining Warranty (12-month warranty)",
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         color: Color(0xff070707),
                         fontWeight: FontWeight.w400,
                       ),
@@ -148,7 +170,7 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                     Text(
                       "${userProfileProvider.warranty?.requestDate}",
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         color: Color(0xff070707),
                         fontWeight: FontWeight.w400,
                       ),
@@ -177,60 +199,56 @@ class AllWarrantyDetailScreen extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            RichText(text: TextSpan(
-                              children: [
-                                TextSpan(
+                            RichText(
+                                text: TextSpan(children: [
+                              TextSpan(
                                   text: "Robert Fox ",
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    fontSize: 14.sp,
-                                    color: Color(0xff070707),
-                                    fontWeight: FontWeight.w400,
-                                  )
-
-                                ),
-                                TextSpan(
-                                    text: "(user) ",
-                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      fontSize: 14.sp,
-                                      color: Color(0xff1D1F2C),
-                                      fontWeight: FontWeight.w400,
-                                    )
-
-                                )
-                              ]
-                            )),
-                            RichText(text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                      text: "Email: ",
-                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        fontSize: 16.sp,
-                                        color: Color(0xff1D1F2C),
-                                        fontWeight: FontWeight.w500,
-                                      )
-
-                                  ),
-                                  TextSpan(
-                                      text: " robar@gmail.com ",
-                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        fontSize: 14.sp,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        fontSize: 14,
                                         color: Color(0xff070707),
                                         fontWeight: FontWeight.w400,
-                                      )
-
-                                  )
-                                ]
-                            )),
-
-
-                            // Text("${allWarrantyProvider.singleBattery['Status']} months remaining")
-
+                                      )),
+                              TextSpan(
+                                  text: "(user) ",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        fontSize: 14,
+                                        color: Color(0xff1D1F2C),
+                                        fontWeight: FontWeight.w400,
+                                      ))
+                            ])),
+                            RichText(
+                                text: TextSpan(children: [
+                              TextSpan(
+                                  text: "Email: ",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        fontSize: 16,
+                                        color: Color(0xff1D1F2C),
+                                        fontWeight: FontWeight.w500,
+                                      )),
+                              TextSpan(
+                                  text: " robar@gmail.com ",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        fontSize: 14,
+                                        color: Color(0xff070707),
+                                        fontWeight: FontWeight.w400,
+                                      ))
+                            ])),
                           ],
                         )
                       ],
                     ),
-
-
                   ],
                 ),
               ),

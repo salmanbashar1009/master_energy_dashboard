@@ -25,7 +25,8 @@ class _DashboardHeaderState extends State<DashboardHeader> {
     _searchController.clear();
 
     // Listen for changes in the selectedIndex
-    _dashboardMenuProvider = Provider.of<DashboardMenuProvider>(context, listen: false);
+    _dashboardMenuProvider =
+        Provider.of<DashboardMenuProvider>(context, listen: false);
     _dashboardMenuProvider.addListener(_onSelectedIndexChanged);
 
     super.initState();
@@ -61,15 +62,17 @@ class _DashboardHeaderState extends State<DashboardHeader> {
         MediaQuery.of(context).size.width >= 900
             ? SizedBox()
             : IconButton(
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
-          icon: Icon(
-            Icons.menu,
-            color: Colors.grey,
-          ),
-        ),
-        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.h) : Spacer(),
+                onPressed: () {
+                  Scaffold.of(context).openDrawer();
+                },
+                icon: Icon(
+                  Icons.menu,
+                  color: Colors.grey,
+                ),
+              ),
+        MediaQuery.of(context).size.width < 600
+            ? SizedBox(width: 16.h)
+            : Spacer(),
         Expanded(
           child: Container(
             height: 48,
@@ -82,11 +85,11 @@ class _DashboardHeaderState extends State<DashboardHeader> {
               children: [
                 MediaQuery.of(context).size.width > 375
                     ? Image.asset(
-                  "assets/images/search.png",
-                  width: 18,
-                  height: 18,
-                  fit: BoxFit.contain,
-                )
+                        "assets/images/search.png",
+                        width: 18,
+                        height: 18,
+                        fit: BoxFit.contain,
+                      )
                     : SizedBox(),
                 Expanded(
                   child: Consumer<DashboardMenuProvider>(
@@ -95,26 +98,35 @@ class _DashboardHeaderState extends State<DashboardHeader> {
                         controller: _searchController,
                         onChanged: (value) {
                           if (dashboardMenuProvider.selectedIndex == 0) {
-                            context.read<UserManagementProvider>().globalSearch(value);
-                            context.read<UserManagementProvider>().globalSearchWarranty(value);
+                            context
+                                .read<UserManagementProvider>()
+                                .globalSearch(value);
+                            context
+                                .read<UserManagementProvider>()
+                                .globalSearchWarranty(value);
                           }
 
                           if (dashboardMenuProvider.selectedIndex == 1) {
-                            context.read<UserManagementProvider>().globalSearchUserManagement(value);
+                            context
+                                .read<UserManagementProvider>()
+                                .globalSearchUserManagement(value);
                           }
 
                           if (dashboardMenuProvider.selectedIndex == 2) {
-                            context.read<WarrantProviderTabOne>().globalSearchAllWarranty(value);
+                            context
+                                .read<WarrantProviderTabOne>()
+                                .globalSearchAllWarranty(value);
                           }
                         },
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.only(left: 10),
                           hintText: "Search anything…",
-                          hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            fontSize: 14,
-                            color: Colors.grey,
-                            fontWeight: FontWeight.w400,
-                          ),
+                          hintStyle:
+                              Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                    fontSize: 14,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w400,
+                                  ),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: Colors.transparent,
@@ -144,7 +156,9 @@ class _DashboardHeaderState extends State<DashboardHeader> {
             ),
           ),
         ),
-        MediaQuery.of(context).size.width < 600 ? SizedBox(width: 16.w) : SizedBox(width: 20.w),
+        MediaQuery.of(context).size.width < 600
+            ? SizedBox(width: 16.w)
+            : SizedBox(width: 20.w),
         FittedBox(child: CustomNotificationIcon()),
         SizedBox(
           width: 16.w,
@@ -152,7 +166,8 @@ class _DashboardHeaderState extends State<DashboardHeader> {
         FittedBox(
           child: GestureDetector(
             onTap: () {
-              Provider.of<DashboardMenuProvider>(context, listen: false).setSelectedIndex(4);
+              Provider.of<DashboardMenuProvider>(context, listen: false)
+                  .setSelectedIndex(4);
             },
             child: Container(
               width: 30,

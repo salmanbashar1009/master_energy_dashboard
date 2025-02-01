@@ -24,8 +24,6 @@ class SideBarMenu extends StatelessWidget {
           builder: (context, menuProvider, child) {
             final isSelected = menuProvider.selectedIndex == index;
 
-            
-
             return GestureDetector(
               onTap: () {
                 if (menuItems[index].title == 'User Management') {
@@ -51,7 +49,7 @@ class SideBarMenu extends StatelessWidget {
                         width: 24,
                         height: 24,
                         color:
-                            isSelected  ? Color(0xFFE11E1B) : Color(0xFFDFE1E7),
+                            isSelected ? Color(0xFFE11E1B) : Color(0xFFDFE1E7),
                       ),
                       SizedBox(
                         width: 12,
