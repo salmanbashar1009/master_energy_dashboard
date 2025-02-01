@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/all_warranty_provider.dart';
@@ -23,19 +24,52 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
           SizedBox(
             height: 36.h,
           ),
+          OverflowBar(
+            alignment: MainAxisAlignment.start, // Align children to the left
+            children: [
+              Icon(Icons.arrow_back_ios_new_outlined,size: 16,),
+              SizedBox(width: 5,),
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    color: Colors.black, // Default text color
+                    fontSize: 16, // Default font size
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'Warranty Management ',
+                      style: TextStyle(
+                        fontSize: 14,
+
+                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        color: Color(0xffA5A5AB), // Blue color for "Hello"
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/ Warranty Details.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight:FontWeight.w400, // Bold style for "Hello"
+                        color: Color(0xff1D1F2C), // Red color for the second part
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 38,),
+
+
           Align(
             alignment: Alignment.topLeft,
-            child: Text(
-              "Warranty Details",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: Color(0xff1D1F2C), fontSize: 24.sp),
-            ),
+
+            child: Text("Warranty Details",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Color(0xff1D1F2C),
+                fontSize: 24.sp
+            ),),
           ),
-          SizedBox(
-            height: 16.h,
-          ),
+          SizedBox(height: 16,),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -59,9 +93,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                     Text(
                       "${registrationRequestProvider.battery?.name}",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 24.sp,
+                          fontSize: 20,
                           color: Color(0xff1D1F2C),
-                          fontWeight: FontWeight.w900),
+                          fontWeight: FontWeight.w600),
                     ),
                     SizedBox(height: 16.h),
                     RichText(
@@ -79,9 +113,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                             text:
                                 "${registrationRequestProvider.battery?.serialNumber}",
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],
@@ -103,9 +137,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                             text:
                                 "${registrationRequestProvider.battery?.status}",
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],
@@ -124,14 +158,18 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                "${registrationRequestProvider.battery?.purchaseDate}",
+                            text: DateFormat('yyyy-MM-dd').format(
+                              registrationRequestProvider.battery?.purchaseDate is DateTime
+                                  ? registrationRequestProvider.battery?.purchaseDate as DateTime
+                                  : DateTime.now(),
+                            ),
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               color: Color(0xff070707),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
+
                         ],
                       ),
                     ),
@@ -181,9 +219,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                       .textTheme
                                       .bodySmall
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        color: Color(0xff1D1F2C),
-                                        fontWeight: FontWeight.w500,
+                                    fontSize: 14.sp,
+                                    color: Color(0xff070707),
+                                    fontWeight: FontWeight.w400,
                                       )),
                               TextSpan(
                                   text:
@@ -192,9 +230,9 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
                                       .textTheme
                                       .bodySmall
                                       ?.copyWith(
-                                        fontSize: 14.sp,
-                                        color: Color(0xff1D1F2C),
-                                        fontWeight: FontWeight.w400,
+                                    fontSize: 14.sp,
+                                    color: Color(0xff070707),
+                                    fontWeight: FontWeight.w400,
                                       ))
                             ])),
 

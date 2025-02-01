@@ -105,6 +105,8 @@ class UserManagementProvider extends ChangeNotifier {
         endIndex > filteredList.length ? filteredList.length : endIndex);
   }
   void globalSearchUserManagement(String searchText) {
+    debugPrint("-------------------${searchText}");
+
     if (_allUsersModel.users != null && _allUsersModel.users!.isNotEmpty) {
       // Filter the paginatedUsers list
       _filteredUserList = paginatedUsers.where((user) {

@@ -153,7 +153,7 @@ class User {
   int? id;
   String? name;
   String? email;
-  Null? image;
+  String? image;
 
   User({this.id, this.name, this.email, this.image});
 
