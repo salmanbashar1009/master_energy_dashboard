@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class AdminOverviewScreen extends StatelessWidget {
-   AdminOverviewScreen({super.key});
+  AdminOverviewScreen({super.key});
 
   ScrollController _scrollController = ScrollController();
 
@@ -19,6 +19,7 @@ class AdminOverviewScreen extends StatelessWidget {
           return RejectWarrenty();
         });
   }
+
 //=======================================================
 
 //------------------------------------------------------------------------------
@@ -44,8 +45,27 @@ class AdminOverviewScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MediaQuery.of(context).size.width > 900
-                        ? DrawerMenu()
+                        ? Stack(children: [
+                          DrawerMenu(),
+                      Positioned(
+                        top: 40,
+                        right: dashboardProvider.isSidebarSelected ? 0 : 40,
+
+                        child: GestureDetector(
+                          onTap: () {
+                            dashboardProvider.sidebarToggle();
+                          },
+                          child: Image.asset(
+                           dashboardProvider.isSidebarSelected ? 'assets/images/sidebar-open.png' : 'assets/images/sidebar-close.png'   ,
+                            color: dashboardProvider.isSidebarSelected ? Color(0xFFE11E1B) : Color(0xFF382F2C)  ,
+                            width: 32,
+                            height: 32,
+                          ),
+                        ),
+                      )
+                    ])
                         : SizedBox(),
+
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -58,8 +78,10 @@ class AdminOverviewScreen extends StatelessWidget {
                           Expanded(
                             child: Center(
                               child: SizedBox(
-                               height: double.infinity,
-                                width: dashboardProvider.isSidebarSelected ? 1150 : 1087,
+                                height: double.infinity,
+                                width: dashboardProvider.isSidebarSelected
+                                    ? 1150
+                                    : 1087,
                                 child: dashboardProvider
                                     .screens[dashboardProvider.selectedIndex],
                               ),
