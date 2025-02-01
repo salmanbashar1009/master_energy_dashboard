@@ -37,7 +37,8 @@ class AdminOverviewScreen extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               controller: _scrollController,
               child: SizedBox(
-                width: dashboardProvider.isSidebarSelected ? 1150 : 1440,
+                // width: dashboardProvider.isSidebarSelected ? 1150 : 1440
+                width: 1440,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,11 +56,13 @@ class AdminOverviewScreen extends StatelessWidget {
                             child: DashboardHeader(),
                           ),
                           Expanded(
-                            child: SizedBox(
-                             height: double.infinity,
-                              width: double.infinity,
-                              child: dashboardProvider
-                                  .screens[dashboardProvider.selectedIndex],
+                            child: Center(
+                              child: SizedBox(
+                               height: double.infinity,
+                                width: dashboardProvider.isSidebarSelected ? 1150 : 1087,
+                                child: dashboardProvider
+                                    .screens[dashboardProvider.selectedIndex],
+                              ),
                             ),
                           ),
                         ],
