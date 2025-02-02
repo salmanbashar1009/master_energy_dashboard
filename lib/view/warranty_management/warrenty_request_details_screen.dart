@@ -82,21 +82,49 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                flex: 2,
-                child: Image(
-                  image: warentyRequestProvider.selectedWarranty?.battery?.image != null &&
-                      (warentyRequestProvider.selectedWarranty!.battery!.image!.startsWith('http'))
-                      ? NetworkImage(warentyRequestProvider.selectedWarranty!.battery!.image!)
-                      : AssetImage(warentyRequestProvider.selectedWarranty?.battery?.image ?? "assets/images/default.png") as ImageProvider,
-                  errorBuilder: (context, error, stackTrace) {
-                    debugPrint(" Error loading image: ${warentyRequestProvider.selectedWarranty?.battery?.image}");
-                    return Image.asset("assets/images/default.png"); // Fallback image
-                  },
-                  fit: BoxFit.cover,
-                  height: 270,
-                ),
+              Image.network(
+                warentyRequestProvider.selectedWarranty!.battery!.image ?? "",
+                width: 250,
+                height: 270,
+                fit: BoxFit.cover,
+                loadingBuilder:
+                    (context, child, loadingProgress) {
+                  if (loadingProgress == null)
+                    return child; // Image is fully loaded
+                  return Center(
+                    child: CircularProgressIndicator(
+                      value:
+                      loadingProgress.expectedTotalBytes !=
+                          null
+                          ? loadingProgress
+                          .cumulativeBytesLoaded /
+                          (loadingProgress
+                              .expectedTotalBytes ??
+                              1)
+                          : null,
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons
+                      .error); // Show an error icon if the image fails to load
+                },
               ),
+              // Expanded(
+              //   flex: 2,
+              //   child: Image(
+              //     image: warentyRequestProvider.selectedWarranty?.battery?.image != null &&
+              //         (warentyRequestProvider.selectedWarranty!.battery!.image!.startsWith('http'))
+              //         ? NetworkImage(warentyRequestProvider.selectedWarranty!.battery!.image!)
+              //         : AssetImage(warentyRequestProvider.selectedWarranty?.battery?.image ?? "assets/images/default.png") as ImageProvider,
+              //     errorBuilder: (context, error, stackTrace) {
+              //       debugPrint(" Error loading image: ${warentyRequestProvider.selectedWarranty?.battery?.image}");
+              //       return Image.asset("assets/images/default.png"); // Fallback image
+              //     },
+              //     fit: BoxFit.cover,
+              //     height: 270,
+              //   ),
+              // ),
 
               SizedBox(
                 width: 22.w,

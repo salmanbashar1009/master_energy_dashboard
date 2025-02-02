@@ -53,7 +53,8 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
           SizedBox(height: 34.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 30.w),
-            child: Row(
+            child:
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(

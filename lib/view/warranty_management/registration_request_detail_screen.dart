@@ -17,7 +17,7 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
     return Container(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 15.h),
-        child: Column(
+        child: ListView(
           children: [
             SizedBox(
               height: 36.h,
@@ -82,20 +82,18 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    flex: 2,
-                    child: Image(
-                      image: registrationRequestProvider.battery?.image != null &&
-                          registrationRequestProvider.battery!.image!.startsWith('http')
-                          ? NetworkImage(registrationRequestProvider.battery!.image!)
-                          : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/default.png") as ImageProvider,
-                      errorBuilder: (context, error, stackTrace) {
-                        debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
-                        return Image.asset("assets/images/default.png"); // Fallback image
-                      },
-                      fit: BoxFit.cover,
-                      height: 270,
-                    ),
+                  Image(
+                    image: registrationRequestProvider.battery?.image != null &&
+                        registrationRequestProvider.battery!.image!.startsWith('http')
+                        ? NetworkImage(registrationRequestProvider.battery!.image!)
+                        : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/default.png") as ImageProvider,
+                    errorBuilder: (context, error, stackTrace) {
+                      debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
+                      return Image.asset("assets/images/default.png"); // Fallback image
+                    },
+                    fit: BoxFit.cover,
+                    width: 270,
+                    height: 370,
                   ),
                   SizedBox(
                     width: 24.w,
