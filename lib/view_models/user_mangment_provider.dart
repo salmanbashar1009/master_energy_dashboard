@@ -166,25 +166,26 @@ class UserManagementProvider extends ChangeNotifier {
     }
   }
 
-  List<Map<String, dynamic>> _singleUserData = [];
-  List<Map<String, dynamic>> get singleUserData => _singleUserData;
+
+
+
+
+  Users? _singleUserData;
+  Users? get singleUserData => _singleUserData;
 
   void fetchSingleUserData(int id) {
     // Fetch the single user data based on the ID safely
     final _user = allUsersModel.users?.firstWhere((user) => user.id == id);
 
-    if (_user != null) {
       // Update class-level `_singleUserData`
-      _singleUserData = [_user.toJson()]; // Assuming `user` has a `toJson()` method
-    } else {
-      _singleUserData = []; // Clear if no user is found
-    }
-
-    debugPrint(" Single user data: ${_singleUserData.isNotEmpty ? _singleUserData[0]["name"] : "No User Found"}");
-    debugPrint(" Single user email: ${_singleUserData.isNotEmpty ? _singleUserData[0]["email"] : "No Email"}");
-
+      _singleUserData = _user; // Assuming `user` has a `toJson()` method
+      debugPrint("\nUser name : ${_user?.name ?? "N/A"}, ${_singleUserData?.name?? "N/A"}\n");
     notifyListeners(); //  Notify UI about the change
   }
+
+
+
+
 
   List<Warranties>? _warrantyList;
   List<Warranties>? get warrantyList => _warrantyList;

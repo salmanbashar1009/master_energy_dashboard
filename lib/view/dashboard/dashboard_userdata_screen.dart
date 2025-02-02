@@ -100,10 +100,13 @@ class DashboardUserdataScreen extends StatelessWidget {
                                 children: [
                                   GestureDetector(
 
-                                    onTap: ()async {
+                                    onTap: () async {
                                       await  usertDetailProvider.setId(user.id!);
 
+                                      debugPrint("\nUser ID : ${user.id}");
+
                                       userManagementProvider.fetchSingleUserData(user.id!);
+
                                       Provider.of<DashboardMenuProvider>(
                                         context,
                                         listen: false,
