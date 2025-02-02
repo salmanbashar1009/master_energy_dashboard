@@ -336,32 +336,86 @@ class RegistrationRequestScreen extends StatelessWidget {
                                           //  mainAxisAlignment: MainAxisAlignment.center,
 
                                           children: [
-                                            IconButton(
-                                              icon: Icon(
-                                               //   size: 30.r,
-                                                  Icons.visibility_outlined),
-                                              onPressed: () {
+                                            // IconButton(
+                                            //   icon: Icon(
+                                            //    //   size: 30.r,
+                                            //       Icons.visibility_outlined),
+                                            //   onPressed: () {
+                                            //     debugPrint("Data type of id: ${warranty.id.runtimeType}, Value: ${warranty.id}");
+                                            //
+                                            //     registrationRequestProvider
+                                            //         .registrationWarrantyDetail(
+                                            //             warranty.userId!);
+                                            //     Provider.of<DashboardMenuProvider>(
+                                            //             context,
+                                            //             listen: false)
+                                            //         .setSelectedIndex(7);
+                                            //   },
+                                            // ),
+
+                                            GestureDetector(
+                                              onTap: (){
                                                 debugPrint("Data type of id: ${warranty.id.runtimeType}, Value: ${warranty.id}");
 
                                                 registrationRequestProvider
                                                     .registrationWarrantyDetail(
-                                                        warranty.userId!);
+                                                    warranty.userId!);
                                                 Provider.of<DashboardMenuProvider>(
-                                                        context,
-                                                        listen: false)
+                                                    context,
+                                                    listen: false)
                                                     .setSelectedIndex(7);
                                               },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(6),
+                                                width: 30,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(0xFFF6F8FA),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/images/view.png",
+                                                  fit: BoxFit.contain,
+                                                  width: 16,
+                                                  height: 16,
+                                                ),
+                                              ),
                                             ),
-                                            IconButton(
-                                              icon: Icon(
-                                                //  size: 30.r,
-                                                  Icons.delete,
-                                                  color: Colors.redAccent),
-                                              onPressed: () {
+
+                                            // IconButton(
+                                            //   icon: Icon(
+                                            //     //  size: 30.r,
+                                            //       Icons.delete,
+                                            //       color: Colors.redAccent),
+                                            //   onPressed: () {
+                                            //     registrationRequestProvider
+                                            //         .registrationDeleteByIndex(
+                                            //             warranty.id!);
+                                            //   },
+                                            // ),
+
+                                            SizedBox(width: 8,),
+                                            GestureDetector(
+                                              onTap: (){
                                                 registrationRequestProvider
                                                     .registrationDeleteByIndex(
-                                                        warranty.id!);
+                                                    warranty.id!);
                                               },
+                                              child: Container(
+                                                padding: const EdgeInsets.all(6),
+                                                width: 30,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(0xFFF6F8FA),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/images/delete.png",
+                                                  fit: BoxFit.contain,
+                                                  width: 16,
+                                                  height: 16,
+                                                ),
+                                              ),
                                             ),
                                           ],
                                         ),

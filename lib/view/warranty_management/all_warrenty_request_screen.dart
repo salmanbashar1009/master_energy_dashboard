@@ -179,6 +179,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
             ),
           )
               : Text(""),
+      
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 32),
             child: Container(
@@ -223,7 +224,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                         ),
                         // Check if batteries are available
                         ...?warrantProviderTabOne.filteredWarrantyList?.map((warranty) {
-
+                          
                           return TableRow(
                             decoration: BoxDecoration(
                               border: Border(
@@ -263,7 +264,7 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                 ),
                                 child: Center(child: Text("${warranty.requestDate}", style: TextStyle(fontSize: 12),),),
                               ),
-
+                          
                               Container(
                                 width: 120,
                                 padding: EdgeInsets.symmetric(
@@ -314,17 +315,18 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                           ).setSelectedIndex(5);
                                         },
                                         child: Container(
-                                          padding: EdgeInsets.all(6),
+                                          padding: const EdgeInsets.all(6),
                                           width: 30,
                                           height: 30,
                                           decoration: BoxDecoration(
-                                            color: Color(0xFFF6F8FA),
+                                            color: const Color(0xFFF6F8FA),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
-                                          child: Icon(
-                                            Icons.visibility_outlined,
-                                            color: Color(0xFF4A4C56),
-                                            size: 20.0,
+                                          child: Image.asset(
+                                            "assets/images/view.png",
+                                            fit: BoxFit.contain,
+                                            width: 16,
+                                            height: 16,
                                           ),
                                         ),
                                       ),
@@ -332,20 +334,21 @@ class AllWarrentyRequestScreen extends StatelessWidget {
                                       GestureDetector(
                                         onTap: () {
                                           warrantProviderTabOne.allWarrantyDeleteByIndex(warranty.id!) ;
-
+                          
                                         },
                                         child: Container(
-                                          padding: EdgeInsets.all(6),
+                                          padding: const EdgeInsets.all(6),
                                           width: 30,
                                           height: 30,
                                           decoration: BoxDecoration(
-                                            color: Color(0xFFF6F8FA),
+                                            color: const Color(0xFFF6F8FA),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
-                                          child: Icon(
-                                            Icons.delete,
-                                            color: Colors.redAccent,
-                                            size: 20.0,
+                                          child: Image.asset(
+                                            "assets/images/delete.png",
+                                            fit: BoxFit.contain,
+                                            width: 16,
+                                            height: 16,
                                           ),
                                         ),
                                       ),

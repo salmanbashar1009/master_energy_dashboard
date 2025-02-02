@@ -29,8 +29,8 @@ class UserDetailsScreen extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: () {
-                  Provider.of<DashboardMenuProvider>(context, listen: false)
-                      .toggleIsUserDetailScreen(false);
+                  Provider.of<DashboardMenuProvider>(context,listen: false).setSelectedIndex(1);
+                  Provider.of<DashboardMenuProvider>(context,listen: false).toggleIsUserDetailScreen(false);
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
@@ -44,14 +44,14 @@ class UserDetailsScreen extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: "Warranty Management ",
+                        text: "User Management ",
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 14,
                           color: const Color(0xffA5A5AB),
                         ),
                       ),
                       TextSpan(
-                        text: "/ Warranty Details",
+                        text: "/ User Details",
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 14,
                           color: const Color(0xff1D1F2C),
