@@ -24,7 +24,7 @@ class AdminProfileScreen extends StatelessWidget {
               height: 482,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                  color: CupertinoColors.white,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(20.r)),
               child: Padding(
                 padding: EdgeInsets.all(48.r),
@@ -107,7 +107,7 @@ class AdminProfileScreen extends StatelessWidget {
                     const SizedBox(height: 48),
                     buildTextField(
                       label: "Name",
-                      icon: Icons.done_outline_sharp,
+                      icon:  Icons.done_outline_sharp,
                       iconColor: Color(0xFF067647),
                       iconBoxColor: Color(0xFFECFAF2),
                     ),
