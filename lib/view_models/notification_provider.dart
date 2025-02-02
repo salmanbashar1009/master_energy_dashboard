@@ -6,26 +6,24 @@ import 'package:flutter/cupertino.dart';
 import '../Utils/api_services/api_end_point.dart';
 
 class NotificationProvider extends ChangeNotifier {
-  LoginProvider loginProvider;
+  final LoginProvider loginProvider;
 
   NotificationProvider(this.loginProvider) {
     fetchAdminNotification();
   }
 
   bool _isNotificationIconTapped = false;
-
   bool get isNotificationIconTapped => _isNotificationIconTapped;
 
   void onTapNotification() {
     _isNotificationIconTapped = !_isNotificationIconTapped;
+    notifyListeners(); //  Notify UI to update
   }
 
   AdminNotificationModel _adminNotificationModel = AdminNotificationModel();
-
   AdminNotificationModel get adminNotificationModel => _adminNotificationModel;
 
   List<Notifications>? _notification;
-
   List<Notifications>? get notification => _notification;
 
   Future<void> fetchAdminNotification() async {
@@ -36,13 +34,23 @@ class NotificationProvider extends ChangeNotifier {
       );
 
       if (response.isSuccess) {
+        //  Ensure `notifications` is not null before accessing length
         _adminNotificationModel = AdminNotificationModel.fromJson(response.responseData);
         _notification = _adminNotificationModel.notifications ?? [];
-        debugPrint("\n\n Notification data  ${_adminNotificationModel.notifications?[0].title}");
+
+        if (_notification != null && _notification!.isNotEmpty) {
+          debugPrint("\n Notification fetched successfully: ${_notification!.length}");
+          debugPrint("\n First notification title: ${_notification![0].title}");
+        } else {
+          debugPrint("\n No notifications found.");
+        }
+
         notifyListeners();
+      } else {
+        debugPrint("\n Failed to fetch notifications.");
       }
     } catch (e) {
-      debugPrint("\n\n Error fetching notifications: $e");
+      debugPrint("\n Error fetching notifications: $e");
     }
   }
 }

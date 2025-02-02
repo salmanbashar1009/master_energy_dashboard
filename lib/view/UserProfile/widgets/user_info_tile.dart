@@ -3,16 +3,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../view_models/user_mangment_provider.dart';
-import '../../../view_models/warrant_provider_tab_one.dart';
 
 class UserInfoTile extends StatelessWidget {
-  const UserInfoTile({
-    super.key,
-  });
+  const UserInfoTile({super.key});
 
   @override
   Widget build(BuildContext context) {
     final userManagementProvider = context.watch<UserManagementProvider>();
+
+    //  Ensure user data exists before accessing [0]
+    final hasUserData = userManagementProvider.singleUserData.isNotEmpty;
+    final userData = hasUserData ? userManagementProvider.singleUserData[0] : null;
+
     return Container(
       width: double.infinity,
       height: 120,
@@ -48,75 +50,85 @@ class UserInfoTile extends StatelessWidget {
                   'assets/images/user1.png',
                   width: 72,
                   height: 72,
-                  fit: BoxFit.contain, // Add your logo asset
+                  fit: BoxFit.contain, // Placeholder image
                 ),
               ),
             ),
           ),
           SizedBox(width: 16.w),
+
           // Title and Subtitle
           Expanded(
             flex: 10,
-            child: SizedBox(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${userManagementProvider.singleUserData[0]["name"]}',
-                    softWrap: true,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: const Color(0xFF1D1F2C),
-                    ),
+            child: hasUserData
+                ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  userData?['name'] ?? "Unknown User", //  Handle null values
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: const Color(0xFF1D1F2C),
                   ),
-                  SizedBox(height: 12.h),
-                  RichText(
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: true,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: "E-mail: ",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF070707),
-                          ),
+                ),
+                SizedBox(height: 12.h),
+                RichText(
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "E-mail: ",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFF070707),
                         ),
-                        TextSpan(
-                          text:
-                          '${userManagementProvider.singleUserData[0]["email"]}',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF4A4C56),
-                          ),
+                      ),
+                      TextSpan(
+                        text: userManagementProvider.singleUserData[0]["name"] ?? "N/A", //  Handle missing email
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFF4A4C56),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 12.h),
-                  RichText(
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: true,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: "Joined: ",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF070707),
-                          ),
+                ),
+                SizedBox(height: 12.h),
+                RichText(
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Joined: ",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFF070707),
                         ),
-                        TextSpan(
-                          text: " 10 December 2020",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF4A4C56),
-                          ),
+                      ),
+                      TextSpan(
+                        text: " 10 December 2020",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFF4A4C56),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
+              ],
+            )
+                : Center(
+              child: Text(
+                "No user data available",
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Colors.grey,
+                ),
               ),
-            ),
+            ), //  Show message when user data is empty
           ),
+
           const Spacer(),
+
+          // Delete Action
           GestureDetector(
             onTap: () {
               debugPrint("Delete action tapped");

@@ -107,7 +107,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "${warentyRequestProvider.selectedWarranty?.battery?.name ?? ""}",
+                      "${warentyRequestProvider.selectedWarranty!.serialNumber ?? ""}",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 24.sp,
                           color: Color(0xff1D1F2C),
@@ -171,12 +171,18 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        ClipOval(
-                          child: Image.asset(
-                            "assets/images/user1.png",
-                            width: 50,
-                          ),
+                        CircleAvatar(
+                          radius: 36.r,
+                          backgroundImage: warentyRequestProvider.selectedWarranty?.user?.image != null &&
+                              warentyRequestProvider.selectedWarranty!.user!.image!.startsWith('http')
+                              ? NetworkImage(warentyRequestProvider.selectedWarranty!.user!.image!) as ImageProvider
+                              : const AssetImage('assets/default_avatar.png') as ImageProvider, // Ensure a default image
+
+                          onBackgroundImageError: (_, __) {
+                            debugPrint("Error loading image: ${warentyRequestProvider.selectedWarranty?.user?.image}");
+                          },
                         ),
+
                         SizedBox(width: 17.w),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +191,7 @@ class WarrentyRequestDetailsScreen extends StatelessWidget {
                                 text: TextSpan(children: [
                               TextSpan(
                                   text:
-                                      "${warentyRequestProvider.selectedWarranty?.battery?.status ?? ""}",
+                                      "${warentyRequestProvider.selectedWarranty?.user?.name ?? ""}",
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall

@@ -203,21 +203,18 @@ class RegistrationRequestDetailScreen extends StatelessWidget {
 
                         Row(
                           children: [
-                            Expanded(
-                              flex: 2,
-                              child: Image(
-                                image: registrationRequestProvider.battery?.image != null &&
-                                    registrationRequestProvider.battery!.image!.startsWith('http')
-                                    ? NetworkImage(registrationRequestProvider.battery!.image!)
-                                    : AssetImage(registrationRequestProvider.battery?.image ?? "assets/images/other.png") as ImageProvider,
-                                errorBuilder: (context, error, stackTrace) {
-                                  debugPrint("Error loading image: ${registrationRequestProvider.battery?.image}");
-                                  return Image.asset("assets/images/default.png"); // Fallback image
-                                },
-                                fit: BoxFit.cover,
-                                height: 270,
-                              ),
+                            CircleAvatar(
+                              radius: 36.r,
+                              backgroundImage: (registrationRequestProvider?.battery?.user?.image != null &&
+                                  registrationRequestProvider!.battery!.user!.image!.startsWith('http'))
+                                  ? NetworkImage(registrationRequestProvider!.battery!.user!.image!) as ImageProvider
+                                  : const AssetImage('assets/default_avatar.png') as ImageProvider, // Ensure a default image
+
+                              onBackgroundImageError: (_, __) {
+                                debugPrint("Error loading image: ${registrationRequestProvider?.battery?.user?.image}");
+                              },
                             ),
+
 
 
                             SizedBox(width: 17.w),
