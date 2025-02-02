@@ -85,7 +85,8 @@ class DrawerMenu extends StatelessWidget {
                                     .textTheme
                                     .bodyMedium!
                                     .copyWith(color: const Color(0xFF1F1F1F)),
-                              ))
+                              )),
+                          SizedBox(height: 30,),
                         ],
                       ),
 
