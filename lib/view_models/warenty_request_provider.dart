@@ -31,11 +31,16 @@ class WarentyRequestProvider extends ChangeNotifier {
 
   List<Warranties> get warrantyList => _warentyRequestModel.warranties ?? [];
 
+
   /// **Find Warranty by ID**
   void warrantRequestDetail(int id) {
+    debugPrint("\n\n\n\n user ID :  ${id}");
+    debugPrint("\n\n\n\n user ID data type :  ${id} (Type: ${id.runtimeType})");
+
+
     _selectedWarranty = warrantyList.firstWhere(
 
-          (warranty) => warranty.userId == id,
+          (warranty) => warranty.id == id,
 
       orElse: () => Warranties(), // Returns an empty object if not found
     );
