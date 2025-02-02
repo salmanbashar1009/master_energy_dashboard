@@ -292,8 +292,25 @@ class WarrantyRequestScreen extends StatelessWidget {
                                       child: Center(
                                         child: OverflowBar(
                                           children: [
-                                            IconButton(
-                                              onPressed: (){
+                                            // IconButton(
+                                            //   onPressed: (){
+                                            //     debugPrint("\n Warranty ID : ${warranty.id}\n");
+                                            //
+                                            //
+                                            //     debugPrint("\n Warranty serial number : ${warranty.serialNumber}\n");
+                                            //     warentyRequestProvider.warrantRequestDetail(warranty.id!);
+                                            //
+                                            //     Provider.of<DashboardMenuProvider>(
+                                            //         context,listen: false
+                                            //     ).setSelectedIndex(8);
+                                            //   },
+                                            //   icon: Icon(Icons.visibility_outlined),
+                                            //   color: Color(0xFF4A4C56),
+                                            //
+                                            // ),
+
+                                            GestureDetector(
+                                              onTap: (){
                                                 debugPrint("\n Warranty ID : ${warranty.id}\n");
 
 
@@ -304,25 +321,54 @@ class WarrantyRequestScreen extends StatelessWidget {
                                                     context,listen: false
                                                 ).setSelectedIndex(8);
                                               },
-                                              icon: Icon(Icons.visibility_outlined),
-                                              color: Color(0xFF4A4C56),
-
+                                              child: Container(
+                                                padding: const EdgeInsets.all(6),
+                                                width: 30,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(0xFFF6F8FA),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/images/view.png",
+                                                  fit: BoxFit.contain,
+                                                  width: 16,
+                                                  height: 16,
+                                                ),
+                                              ),
                                             ),
 
-                                          //  SizedBox(width: 8.0),
+                                           SizedBox(width: 8.0),
 
-                                            IconButton(
-                                              onPressed: (){
+                                            // IconButton(
+                                            //   onPressed: (){
+                                            //     warentyRequestProvider.warrantyRequestDeleteByIndex(warranty.id!);
+                                            //   },
+                                            //  icon: Icon( Icons.delete),
+                                            //   color: Colors.redAccent,
+                                            // ),
 
-
-
+                                            GestureDetector(
+                                              onTap: (){
                                                 warentyRequestProvider.warrantyRequestDeleteByIndex(warranty.id!);
-
                                               },
-                                             icon: Icon( Icons.delete),
-                                              color: Colors.redAccent,
-
+                                              child: Container(
+                                                padding: const EdgeInsets.all(6),
+                                                width: 30,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(0xFFF6F8FA),
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/images/delete.png",
+                                                  fit: BoxFit.contain,
+                                                  width: 16,
+                                                  height: 16,
+                                                ),
+                                              ),
                                             ),
+
                                           ],
                                         ),
                                       ),

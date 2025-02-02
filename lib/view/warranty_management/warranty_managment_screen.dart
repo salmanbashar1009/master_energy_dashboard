@@ -130,6 +130,7 @@ class _WarrantyManagmentScreenState extends State<WarrantyManagmentScreen>
               ],
             ),
           ),
+          SizedBox(height: 16,),
           Expanded(
             child: TabBarView(
               controller: _tabController,

@@ -339,10 +339,11 @@ class UserProfileScreen extends StatelessWidget {
                                             color: const Color(0xFFF6F8FA),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
-                                          child: const Icon(
-                                            Icons.visibility_outlined,
-                                            color: Color(0xFF4A4C56),
-                                            size: 20.0,
+                                          child: Image.asset(
+                                            "assets/images/view.png",
+                                            fit: BoxFit.contain,
+                                            width: 16,
+                                            height: 16,
                                           ),
                                         ),
                                       ),
