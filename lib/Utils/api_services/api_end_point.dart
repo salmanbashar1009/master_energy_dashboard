@@ -20,6 +20,7 @@ class AppUrls {
 
 
   static const String adminNotification = '$baseUrl/notification/admin';
+  static const String updateUserProfile = '$baseUrl/users/edit-profile';
 
 
 
