@@ -75,7 +75,11 @@ class UserDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+
+
            UserInfoTile(),
+
+
           const SizedBox(height: 32),
           Text(
             "All Batteries",

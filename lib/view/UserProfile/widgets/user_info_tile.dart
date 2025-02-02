@@ -3,17 +3,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../view_models/user_mangment_provider.dart';
+import '../../../view_models/usert_detail_provider.dart';
 
 class UserInfoTile extends StatelessWidget {
   const UserInfoTile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final userManagementProvider = context.watch<UserManagementProvider>();
+
+    final userManagementProvider = context.watch<UsertDetailProvider>();
+
+    debugPrint("\n\nUser name : ${userManagementProvider.singleUserData.data?.user?.name ?? "N/A"}");
 
     //  Ensure user data exists before accessing [0]
-    final hasUserData = userManagementProvider.singleUserData.isNotEmpty;
-    final userData = hasUserData ? userManagementProvider.singleUserData[0] : null;
+  //  final hasUserData = userManagementProvider.singleUserData != null;
+    //final userData = hasUserData ? userManagementProvider.singleUserData;
 
     return Container(
       width: double.infinity,
@@ -46,11 +50,33 @@ class UserInfoTile extends StatelessWidget {
                 ],
               ),
               child: Center(
-                child: Image.asset(
-                  'assets/images/user1.png',
-                  width: 72,
-                  height: 72,
-                  fit: BoxFit.contain, // Placeholder image
+                child: Image.network(
+                  userManagementProvider.singleUserData.data?.user?.image ?? "",
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                  loadingBuilder:
+                      (context, child, loadingProgress) {
+                    if (loadingProgress == null)
+                      return child; // Image is fully loaded
+                    return Center(
+                      child: CircularProgressIndicator(
+                        value:
+                        loadingProgress.expectedTotalBytes !=
+                            null
+                            ? loadingProgress
+                            .cumulativeBytesLoaded /
+                            (loadingProgress
+                                .expectedTotalBytes ??
+                                1)
+                            : null,
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(Icons
+                        .error); // Show an error icon if the image fails to load
+                  },
                 ),
               ),
             ),
@@ -60,12 +86,11 @@ class UserInfoTile extends StatelessWidget {
           // Title and Subtitle
           Expanded(
             flex: 10,
-            child: hasUserData
-                ? Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  userData?['name'] ?? "Unknown User", //  Handle null values
+                  userManagementProvider.singleUserData.data?.user?.name ?? "Unknown User", //  Handle null values
                   softWrap: true,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyLarge!.copyWith(
@@ -85,7 +110,7 @@ class UserInfoTile extends StatelessWidget {
                         ),
                       ),
                       TextSpan(
-                        text: userManagementProvider.singleUserData[0]["name"] ?? "N/A", //  Handle missing email
+                        text: userManagementProvider.singleUserData.data?.user?.email ?? "N/A", //  Handle missing email
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: const Color(0xFF4A4C56),
                         ),
@@ -116,14 +141,6 @@ class UserInfoTile extends StatelessWidget {
                 ),
               ],
             )
-                : Center(
-              child: Text(
-                "No user data available",
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Colors.grey,
-                ),
-              ),
-            ), //  Show message when user data is empty
           ),
 
           const Spacer(),
