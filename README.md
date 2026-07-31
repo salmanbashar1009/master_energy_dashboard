@@ -99,7 +99,6 @@ flutter pub get
 - **Documentation:** Detailed `README.md` has been added. However, `CONTRIBUTING.md` and `LICENSE` files are still missing from the top-level, leaving licensing and contribution guidelines unclear.
 - **CI / automation:** There is no obvious CI/workflow in the top-level (`.github/workflows`) — automated tests and linting are not yet wired into the repository.
 - **Tests:** The `test` directory exists, but test coverage for business logic and critical UI flows needs to be verified and expanded.
-- **Security / secrets risk:** `firebase_options.dart` and `firebase.json` have been added to `.gitignore`. While these are now excluded from future commits, ensure no private service account keys or hardcoded secrets (such as VAPID keys) remain in the codebase.
 - **Backend coupling and configuration steps:** Firebase platform files (`google-services.json` / `GoogleService-Info.plist`) are now ignored and not present in the repo; manual configuration is required to run on Android/iOS.
 - **Unknown error handling & resiliency:** It remains unclear if services and UI gracefully handle offline states, API errors, and partial data scenarios without a deeper code review.
 - **Potential missing accessibility/localization:** There is no evidence yet of localization (`l10n`) or comprehensive accessibility support (semantic roles, screen reader labels).
